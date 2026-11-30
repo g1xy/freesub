@@ -57,12 +57,27 @@
       "tag": "block"
     },
     {
-      "type": "shadowsocks",
+      "type": "vless",
       "tag": "🇯🇵 日本 (Japan) 01 - xiaohe",
-      "server": "149.22.87.240",
+      "server": "188.114.98.0",
       "server_port": 443,
-      "method": "aes-128-gcm",
-      "password": "shadowsocks"
+      "uuid": "53bbdad4-2f4e-45db-8df4-fa491a6a7227",
+      "packet_encoding": "xudp",
+      "tls": {
+        "enabled": true,
+        "server_name": "freeceshi6.frii.site",
+        "insecure": true,
+        "alpn": [
+          "http%2F1.1"
+        ]
+      },
+      "transport": {
+        "type": "ws",
+        "path": "/proxyip=ProxyIP.JP.CMLiussss.net",
+        "headers": {
+          "Host": "freeceshi6.frii.site"
+        }
+      }
     },
     {
       "type": "shadowsocks",
@@ -75,36 +90,23 @@
     {
       "type": "shadowsocks",
       "tag": "🇯🇵 日本 (Japan) 03 - xiaohe",
+      "server": "149.22.87.240",
+      "server_port": 443,
+      "method": "aes-128-gcm",
+      "password": "shadowsocks"
+    },
+    {
+      "type": "shadowsocks",
+      "tag": "🇯🇵 日本 (Japan) 04 - xiaohe",
       "server": "149.22.87.204",
       "server_port": 443,
       "method": "aes-128-gcm",
       "password": "shadowsocks"
     },
     {
-      "type": "vless",
-      "tag": "🇯🇵 日本 (Japan) 04 - xiaohe",
-      "server": "104.19.28.32",
-      "server_port": 443,
-      "uuid": "8344360f-0349-4784-a19f-33fd92e89389",
-      "packet_encoding": "xudp",
-      "tls": {
-        "enabled": true,
-        "server_name": "sync.2ml.bid",
-        "insecure": true,
-        "alpn": [
-          "h2",
-          "http/1.1"
-        ]
-      },
-      "transport": {
-        "type": "grpc",
-        "service_name": "v3-direct"
-      }
-    },
-    {
       "type": "shadowsocks",
       "tag": "🇯🇵 日本 (Japan) 05 - xiaohe",
-      "server": "8.216.19.169",
+      "server": "8.216.3.160",
       "server_port": 5555,
       "method": "aes-256-gcm",
       "password": "123456"
@@ -112,7 +114,7 @@
     {
       "type": "shadowsocks",
       "tag": "🇯🇵 日本 (Japan) 06 - xiaohe",
-      "server": "8.216.18.173",
+      "server": "47.245.32.129",
       "server_port": 5555,
       "method": "aes-256-gcm",
       "password": "123456"
@@ -120,7 +122,7 @@
     {
       "type": "shadowsocks",
       "tag": "🇯🇵 日本 (Japan) 07 - xiaohe",
-      "server": "8.209.249.205",
+      "server": "8.216.8.185",
       "server_port": 5555,
       "method": "aes-256-gcm",
       "password": "123456"
@@ -128,26 +130,43 @@
     {
       "type": "shadowsocks",
       "tag": "🇯🇵 日本 (Japan) 08 - xiaohe",
-      "server": "8.216.18.167",
+      "server": "47.91.2.13",
       "server_port": 5555,
       "method": "aes-256-gcm",
       "password": "123456"
     },
     {
-      "type": "shadowsocks",
+      "type": "hysteria2",
       "tag": "🇯🇵 日本 (Japan) 09 - xiaohe",
-      "server": "47.74.0.207",
-      "server_port": 5555,
-      "method": "aes-256-gcm",
-      "password": "123456"
+      "server": "8.211.175.236",
+      "server_port": 8443,
+      "up_mbps": 100,
+      "down_mbps": 100,
+      "password": "u63SxILNwtrQZ7Y1ZrFaZfsA",
+      "tls": {
+        "enabled": true,
+        "server_name": "8.211.175.236",
+        "insecure": true,
+        "alpn": [
+          "h3"
+        ]
+      }
     },
     {
-      "type": "shadowsocks",
+      "type": "vmess",
       "tag": "🇯🇵 日本 (Japan) 10 - xiaohe",
-      "server": "47.74.40.77",
-      "server_port": 5555,
-      "method": "aes-256-gcm",
-      "password": "123456"
+      "server": "168.138.43.75",
+      "server_port": 80,
+      "uuid": "11c3627f-31e8-4695-dfbd-34076e2f1f5d",
+      "alter_id": 0,
+      "security": "auto",
+      "transport": {
+        "type": "ws",
+        "path": "/cctv13.m3u8",
+        "headers": {
+          "Host": "168.138.43.75"
+        }
+      }
     }
   ],
   "route": {
