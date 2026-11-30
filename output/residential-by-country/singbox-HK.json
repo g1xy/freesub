@@ -41,25 +41,20 @@
       "tag": "block"
     },
     {
-      "type": "vless",
+      "type": "hysteria2",
       "tag": "🇭🇰 中国香港 (Hong Kong) 01 (家宽) - xiaohe",
-      "server": "210.0.244.192",
+      "server": "0fd83b77-tmm5c0-tuklme-ueq.nw4.hyhuawei.com",
       "server_port": 443,
-      "uuid": "bce79198-02ad-498a-82a1-cbf913a70bf3",
-      "packet_encoding": "xudp",
+      "up_mbps": 100,
+      "down_mbps": 100,
+      "password": "91df5a86-fcdd-11ef-94aa-f23c913c8d2b",
       "tls": {
         "enabled": true,
-        "server_name": "cloudflare.com",
+        "server_name": "0fd83b77-tmm5c0-tuklme-ueq.nw4.hyhuawei.com",
         "insecure": true,
-        "reality": {
-          "enabled": true,
-          "public_key": "GJKLu2oIjaK0pWBB5Xlfu3lKUj8uZktESogwQlLVJTw",
-          "short_id": "d9f3337cac6cfb"
-        },
-        "utls": {
-          "enabled": true,
-          "fingerprint": "random"
-        }
+        "alpn": [
+          "h3"
+        ]
       }
     },
     {
