@@ -5,12 +5,12 @@ mode: rule
 log-level: info
 proxies:
 - name: 🇭🇰 中国香港 (Hong Kong) 01 (家宽) - xiaohe
-  server: 0fd83b77-tmm5c0-tuklme-ueq.nw4.hyhuawei.com
+  server: 232e1831-tpneo0-truoje-1uni.hk3.hyhuawei.com
   port: 443
   udp: true
   type: hysteria2
-  password: 91df5a86-fcdd-11ef-94aa-f23c913c8d2b
-  sni: 0fd83b77-tmm5c0-tuklme-ueq.nw4.hyhuawei.com
+  password: adbd0a82-3336-11ed-bd7c-f23c913c8d2b
+  sni: 232e1831-tpneo0-truoje-1uni.hk3.hyhuawei.com
   alpn:
   - h3
   skip-cert-verify: true
@@ -24,7 +24,17 @@ proxies:
   alpn:
   - h3
   skip-cert-verify: true
-- name: 🇺🇸 美国 (United States) 03 (家宽) - xiaohe
+- name: 🇭🇰 中国香港 (Hong Kong) 03 (家宽) - xiaohe
+  server: 1a89d2c7-tpneo0-tv7zgh-1ijh5.nw4.hyhuawei.com
+  port: 443
+  udp: true
+  type: hysteria2
+  password: f7d95364-607b-11ee-93af-f23c91369f2d
+  sni: 1a89d2c7-tpneo0-tv7zgh-1ijh5.nw4.hyhuawei.com
+  alpn:
+  - h3
+  skip-cert-verify: true
+- name: 🇺🇸 美国 (United States) 04 (家宽) - xiaohe
   server: 179.254.94.184
   port: 443
   udp: true
@@ -44,7 +54,8 @@ proxy-groups:
   - AUTO
   - 🇭🇰 中国香港 (Hong Kong) 01 (家宽) - xiaohe
   - 🇭🇰 中国香港 (Hong Kong) 02 (家宽) - xiaohe
-  - 🇺🇸 美国 (United States) 03 (家宽) - xiaohe
+  - 🇭🇰 中国香港 (Hong Kong) 03 (家宽) - xiaohe
+  - 🇺🇸 美国 (United States) 04 (家宽) - xiaohe
 - name: AUTO
   type: url-test
   url: https://www.google.com/generate_204
@@ -52,6 +63,7 @@ proxy-groups:
   proxies:
   - 🇭🇰 中国香港 (Hong Kong) 01 (家宽) - xiaohe
   - 🇭🇰 中国香港 (Hong Kong) 02 (家宽) - xiaohe
-  - 🇺🇸 美国 (United States) 03 (家宽) - xiaohe
+  - 🇭🇰 中国香港 (Hong Kong) 03 (家宽) - xiaohe
+  - 🇺🇸 美国 (United States) 04 (家宽) - xiaohe
 rules:
 - MATCH,PROXIES
