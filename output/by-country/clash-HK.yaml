@@ -5,42 +5,6 @@ mode: rule
 log-level: info
 proxies:
 - name: 🇭🇰 中国香港 (Hong Kong) 01 - xiaohe
-  server: 213.176.92.148
-  port: 40647
-  udp: true
-  type: ss
-  cipher: aes-256-gcm
-  password: DgMywXKqojHXeuXY8hOJaYGPFcjweCIJeD5cdg/cUUY=
-- name: 🇭🇰 中国香港 (Hong Kong) 02 - xiaohe
-  server: 186.243.168.87
-  port: 443
-  udp: true
-  type: vless
-  uuid: b8c6e0f8-f614-42d0-ab3f-e6e4b077d382
-  tls: true
-  skip-cert-verify: true
-  reality-opts:
-    public-key: Bh7fbtpq1jbZONLhpX9bC_Y-vofhK6hj0_SeRl6Ux18
-  servername: fi01.sonicservice.digital
-  client-fingerprint: firefox
-  network: grpc
-  grpc-opts:
-    grpc-service-name: api.v2.SyncService
-    grpc-multi-mode: true
-- name: 🇭🇰 中国香港 (Hong Kong) 03 - xiaohe
-  server: 162.159.141.236
-  port: 8443
-  udp: true
-  type: vless
-  uuid: 1d0e8e53-6999-4752-ac21-c0c54ff5bc09
-  tls: true
-  skip-cert-verify: true
-  servername: hktk.210z.dev
-  network: xhttp
-  xhttp-opts:
-    path: /tiktok
-    host: hktk.210z.dev
-- name: 🇭🇰 中国香港 (Hong Kong) 04 - xiaohe
   server: 172.66.1.232
   port: 8443
   udp: true
@@ -53,41 +17,83 @@ proxies:
   xhttp-opts:
     path: /tiktok
     host: hktk.210z.dev
-- name: 🇭🇰 中国香港 (Hong Kong) 05 - xiaohe
-  server: 8.210.92.38
-  port: 443
+- name: 🇭🇰 中国香港 (Hong Kong) 02 - xiaohe
+  server: 91.149.237.230
+  port: 8388
   udp: true
-  type: vless
-  uuid: 4fc9dc3d-0d57-49e7-9bc0-e323165241bf
-  tls: true
-  skip-cert-verify: true
-  flow: xtls-rprx-vision
-  reality-opts:
-    public-key: vhu6gifBQ8-hRzW1gqKFkEXDlQbf6Ex8kKj1FcxhmzA
-  servername: www.ebay.com
-  client-fingerprint: chrome
-- name: 🇭🇰 中国香港 (Hong Kong) 06 - xiaohe
-  server: eaadc64b-tpneo0-tpw4i4-1pckg.hk3.hyhuawei.com
+  type: ss
+  cipher: aes-256-gcm
+  password: jXV1ou66sussshY0
+- name: 🇭🇰 中国香港 (Hong Kong) 03 - xiaohe
+  server: 211220a2-tpneo0-u7lsyt-1khwf.hk3.hyhuawei.com
   port: 443
   udp: true
   type: hysteria2
-  password: 526a1128-7487-11ee-9bca-f23c913c8d2b
-  sni: eaadc64b-tpneo0-tpw4i4-1pckg.hk3.hyhuawei.com
+  password: 92bd8c68-6434-11ee-b644-f23c91cfbbc9
+  sni: 211220a2-tpneo0-u7lsyt-1khwf.hk3.hyhuawei.com
+  alpn:
+  - h3
+  skip-cert-verify: true
+- name: 🇭🇰 中国香港 (Hong Kong) 04 - xiaohe
+  server: 31cde195-tpneo0-trg4wh-z65w.hk3.hyhuawei.com
+  port: 443
+  udp: true
+  type: hysteria2
+  password: a2313fba-74a6-11ed-a8bf-f23c91cfbbc9
+  sni: 31cde195-tpneo0-trg4wh-z65w.hk3.hyhuawei.com
+  alpn:
+  - h3
+  skip-cert-verify: true
+- name: 🇭🇰 中国香港 (Hong Kong) 05 - xiaohe
+  server: 3385f1dd-tpneo0-tqrm5y-1rnrp.hk3.hyhuawei.com
+  port: 443
+  udp: true
+  type: hysteria2
+  password: 989aa406-ea9b-11ef-97da-f23c91cfbbc9
+  sni: 3385f1dd-tpneo0-tqrm5y-1rnrp.hk3.hyhuawei.com
+  alpn:
+  - h3
+  skip-cert-verify: true
+- name: 🇭🇰 中国香港 (Hong Kong) 06 - xiaohe
+  server: e310c2d4-tpneo0-tsr0am-z93q.hk3.hyhuawei.com
+  port: 443
+  udp: true
+  type: hysteria2
+  password: 40639730-e027-11ea-87ad-f23c913c8d2b
+  sni: e310c2d4-tpneo0-tsr0am-z93q.hk3.hyhuawei.com
   alpn:
   - h3
   skip-cert-verify: true
 - name: 🇭🇰 中国香港 (Hong Kong) 07 - xiaohe
-  server: 152.32.254.68
-  port: 5010
+  server: a51e1808-tpneo0-tpda83-1lkbs.hk3.hyhuawei.com
+  port: 443
   udp: true
   type: hysteria2
-  password: eBTe6Ax2pUts8oMEWoYVDfnSlHfkLffQ
-  sni: nas.aizhzo.com
+  password: 5a4c13ae-6673-11ee-a149-f23c9164ca5d
+  sni: a51e1808-tpneo0-tpda83-1lkbs.hk3.hyhuawei.com
   alpn:
   - h3
   skip-cert-verify: true
-  obfs: salamander
-  obfs-password: 7M4RXPFcQyQEGbkxBPfXo4bilMhCW2U9
+- name: 🇭🇰 中国香港 (Hong Kong) 08 - xiaohe
+  server: 2e0c62b2-tpneo0-tvh2gy-1qzi1.hk3.hyhuawei.com
+  port: 443
+  udp: true
+  type: hysteria2
+  password: 8f99107c-f091-11ee-9935-f23c9164ca5d
+  sni: 2e0c62b2-tpneo0-tvh2gy-1qzi1.hk3.hyhuawei.com
+  alpn:
+  - h3
+  skip-cert-verify: true
+- name: 🇭🇰 中国香港 (Hong Kong) 09 - xiaohe
+  server: 31.57.248.176
+  port: 50160
+  udp: true
+  type: hysteria2
+  password: b0917015b656b3dd2286b5633af0c5c1
+  sni: www.bing.com#馃嚟馃嚢|hk|@wxgqlfx|147
+  alpn:
+  - h3
+  skip-cert-verify: true
 proxy-groups:
 - name: PROXIES
   type: select
@@ -100,6 +106,8 @@ proxy-groups:
   - 🇭🇰 中国香港 (Hong Kong) 05 - xiaohe
   - 🇭🇰 中国香港 (Hong Kong) 06 - xiaohe
   - 🇭🇰 中国香港 (Hong Kong) 07 - xiaohe
+  - 🇭🇰 中国香港 (Hong Kong) 08 - xiaohe
+  - 🇭🇰 中国香港 (Hong Kong) 09 - xiaohe
 - name: AUTO
   type: url-test
   url: https://www.google.com/generate_204
@@ -112,5 +120,7 @@ proxy-groups:
   - 🇭🇰 中国香港 (Hong Kong) 05 - xiaohe
   - 🇭🇰 中国香港 (Hong Kong) 06 - xiaohe
   - 🇭🇰 中国香港 (Hong Kong) 07 - xiaohe
+  - 🇭🇰 中国香港 (Hong Kong) 08 - xiaohe
+  - 🇭🇰 中国香港 (Hong Kong) 09 - xiaohe
 rules:
 - MATCH,PROXIES

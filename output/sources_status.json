@@ -1,85 +1,85 @@
 {
-  "updated_at": "2026-12-01T00:13:39+00:00",
+  "updated_at": "2026-12-01T06:09:51+00:00",
   "sources": {
     "https://wild-cloud-9893.heleimail.workers.dev": {
       "total_success": 0,
-      "total_failure": 179,
-      "consecutive_failures": 179,
+      "total_failure": 180,
+      "consecutive_failures": 180,
       "last_node_count": 0,
       "last_error": "HTTP 404",
       "last_success_at": ""
     },
     "https://github.com/Au1rxx/free-vpn-subscriptions/raw/main/output/by-country/v2ray-base64-TW.txt": {
-      "total_success": 178,
+      "total_success": 179,
       "total_failure": 1,
       "consecutive_failures": 0,
-      "last_node_count": 31,
+      "last_node_count": 35,
       "last_error": "ConnectionError: HTTPSConnectionPool(host='github.com', port=443): Max retries exceeded with url: /Au1rxx/free-vpn-subscriptions/raw/main/output/by-country/v2ray-base64-TW.txt (Caused by ReadTimeoutEr",
-      "last_success_at": "2026-12-01T00:13:39+00:00"
+      "last_success_at": "2026-12-01T06:09:51+00:00"
     },
     "https://raw.githubusercontent.com/ShatakVPN/ConfigForge-V2Ray/main/configs/all.txt": {
-      "total_success": 179,
+      "total_success": 180,
       "total_failure": 0,
       "consecutive_failures": 0,
       "last_node_count": 749,
       "last_error": "",
-      "last_success_at": "2026-12-01T00:13:39+00:00"
+      "last_success_at": "2026-12-01T06:09:51+00:00"
     },
     "https://raw.githubusercontent.com/10ium/HiN-VPN/main/subscription/base64/mix": {
-      "total_success": 179,
+      "total_success": 180,
       "total_failure": 0,
       "consecutive_failures": 0,
       "last_node_count": 664,
       "last_error": "",
-      "last_success_at": "2026-12-01T00:13:39+00:00"
+      "last_success_at": "2026-12-01T06:09:51+00:00"
     },
     "https://raw.githubusercontent.com/10ium/telegram-configs-collector/main/protocols/hysteria": {
-      "total_success": 179,
+      "total_success": 180,
       "total_failure": 0,
       "consecutive_failures": 0,
       "last_node_count": 17,
       "last_error": "",
-      "last_success_at": "2026-12-01T00:13:39+00:00"
+      "last_success_at": "2026-12-01T06:09:51+00:00"
     },
     "https://raw.githubusercontent.com/10ium/telegram-configs-collector/main/security/tls": {
-      "total_success": 179,
+      "total_success": 180,
       "total_failure": 0,
       "consecutive_failures": 0,
       "last_node_count": 2138,
       "last_error": "",
-      "last_success_at": "2026-12-01T00:13:39+00:00"
+      "last_success_at": "2026-12-01T06:09:51+00:00"
     },
     "https://github.com/Au1rxx/free-vpn-subscriptions/raw/main/output/v2ray-base64.txt": {
-      "total_success": 178,
+      "total_success": 179,
       "total_failure": 1,
       "consecutive_failures": 0,
-      "last_node_count": 1832,
+      "last_node_count": 1814,
       "last_error": "ConnectionError: HTTPSConnectionPool(host='github.com', port=443): Max retries exceeded with url: /Au1rxx/free-vpn-subscriptions/raw/main/output/v2ray-base64.txt (Caused by ReadTimeoutError(\"HTTPSConn",
-      "last_success_at": "2026-12-01T00:13:39+00:00"
+      "last_success_at": "2026-12-01T06:09:51+00:00"
     },
     "https://raw.githubusercontent.com/freefq/free/master/v2": {
-      "total_success": 179,
+      "total_success": 180,
       "total_failure": 0,
       "consecutive_failures": 0,
       "last_node_count": 15,
       "last_error": "",
-      "last_success_at": "2026-12-01T00:13:39+00:00"
+      "last_success_at": "2026-12-01T06:09:51+00:00"
     },
     "https://open.heleimail.workers.dev/": {
       "total_success": 0,
-      "total_failure": 179,
-      "consecutive_failures": 179,
+      "total_failure": 180,
+      "consecutive_failures": 180,
       "last_node_count": 0,
       "last_error": "HTTP 404",
       "last_success_at": ""
     },
     "https://www.ermao.net/sub/v2ray/ermao.net": {
-      "total_success": 179,
+      "total_success": 180,
       "total_failure": 0,
       "consecutive_failures": 0,
-      "last_node_count": 398,
+      "last_node_count": 385,
       "last_error": "",
-      "last_success_at": "2026-12-01T00:13:39+00:00"
+      "last_success_at": "2026-12-01T06:09:51+00:00"
     }
   }
 }
