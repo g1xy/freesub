@@ -5,89 +5,74 @@ mode: rule
 log-level: info
 proxies:
 - name: 🇭🇰 中国香港 (Hong Kong) 01 - xiaohe
-  server: 172.66.1.232
-  port: 8443
+  server: 213.176.92.148
+  port: 40647
   udp: true
-  type: vless
-  uuid: 1d0e8e53-6999-4752-ac21-c0c54ff5bc09
-  tls: true
-  skip-cert-verify: true
-  servername: hktk.210z.dev
-  network: xhttp
-  xhttp-opts:
-    path: /tiktok
-    host: hktk.210z.dev
-    mode: auto
+  type: ss
+  cipher: aes-256-gcm
+  password: DgMywXKqojHXeuXY8hOJaYGPFcjweCIJeD5cdg/cUUY=
 - name: 🇭🇰 中国香港 (Hong Kong) 02 - xiaohe
-  server: 162.159.141.236
-  port: 8443
+  server: 47.244.120.197
+  port: 44867
   udp: true
-  type: vless
-  uuid: 1d0e8e53-6999-4752-ac21-c0c54ff5bc09
-  tls: true
+  type: vmess
+  uuid: 845e6b08-2919-4290-ade0-5dc7dcea59ca
+  alterId: 0
+  cipher: auto
+  tls: false
   skip-cert-verify: true
-  servername: hktk.210z.dev
-  network: xhttp
-  xhttp-opts:
-    path: /tiktok
-    host: hktk.210z.dev
+  network: ws
+  ws-opts:
+    path: /arki
+    headers:
+      Host: 47.244.120.197
 - name: 🇭🇰 中国香港 (Hong Kong) 03 - xiaohe
-  server: 42895e4c-tpneo0-trpvht-1ey07.hk3.hyhuawei.com
+  server: 116.48.34.227
   port: 443
   udp: true
   type: hysteria2
-  password: 203d1d64-3313-11ed-bb74-f23c9164ca5d
-  sni: 42895e4c-tpneo0-trpvht-1ey07.hk3.hyhuawei.com
+  password: 1cce7df2-251c-11ee-9409-f23c9164ca5d
+  sni: 19b31441-tpneo0-ttx5yr-1j0y6.hk3.hyhuawei.com
   alpn:
   - h3
   skip-cert-verify: true
 - name: 🇭🇰 中国香港 (Hong Kong) 04 - xiaohe
-  server: 52ce849f-tpneo0-u1q5od-t6fv.hk3.hyhuawei.com
+  server: 3ab59154-tpneo0-u093mf-1mina.hk3.hyhuawei.com
   port: 443
   udp: true
   type: hysteria2
-  password: af7ddbb2-3567-11ec-bd7c-f23c913c8d2b
-  sni: 52ce849f-tpneo0-u1q5od-t6fv.hk3.hyhuawei.com
+  password: 367e233c-2f54-11ee-9ae1-f23c9164ca5d
+  sni: 3ab59154-tpneo0-u093mf-1mina.hk3.hyhuawei.com
   alpn:
   - h3
   skip-cert-verify: true
 - name: 🇭🇰 中国香港 (Hong Kong) 05 - xiaohe
-  server: 3c9aeca5-tpp9c0-tq2wks-zn8y.hk3.hyhuawei.com
+  server: 794d4001-tpneo0-tqc4dn-2rrb.hk3.hyhuawei.com
   port: 443
   udp: true
   type: hysteria2
-  password: 44e76f8c-7362-11ec-bb74-f23c9164ca5d
-  sni: 3c9aeca5-tpp9c0-tq2wks-zn8y.hk3.hyhuawei.com
+  password: ba64cdc5-c79a-326d-8e63-6903be8183a1
+  sni: 794d4001-tpneo0-tqc4dn-2rrb.hk3.hyhuawei.com
   alpn:
   - h3
   skip-cert-verify: true
 - name: 🇭🇰 中国香港 (Hong Kong) 06 - xiaohe
-  server: 14b32788-tpneo0-txfm0f-1qxa1.hk3.hyhuawei.com
+  server: f6ee1f7e-tpneo0-tvk1qn-19les.hk3.hyhuawei.com
   port: 443
   udp: true
   type: hysteria2
-  password: f609abb4-ed17-11ee-9fa2-f23c9164ca5d
-  sni: 14b32788-tpneo0-txfm0f-1qxa1.hk3.hyhuawei.com
+  password: d095ecc6-7b69-11eb-b77b-f23c913c8d2b
+  sni: f6ee1f7e-tpneo0-tvk1qn-19les.hk3.hyhuawei.com
   alpn:
   - h3
   skip-cert-verify: true
 - name: 🇭🇰 中国香港 (Hong Kong) 07 - xiaohe
-  server: 515f6e39-tpneo0-u1dafb-1ro8s.hk3.hyhuawei.com
+  server: 14f9d64f-tlsio0-tr9h64-1f1f1.hk3.hyhuawei.com
   port: 443
   udp: true
   type: hysteria2
-  password: a18ef18e-293a-11ef-b76e-f23c91cfbbc9
-  sni: 515f6e39-tpneo0-u1dafb-1ro8s.hk3.hyhuawei.com
-  alpn:
-  - h3
-  skip-cert-verify: true
-- name: 🇭🇰 中国香港 (Hong Kong) 08 - xiaohe
-  server: 64d3ec36-tpneo0-tw2fdz-1s824.hk3.hyhuawei.com
-  port: 443
-  udp: true
-  type: hysteria2
-  password: 6d4abac0-86e6-11ef-83cc-f23c913c8d2b
-  sni: 64d3ec36-tpneo0-tw2fdz-1s824.hk3.hyhuawei.com
+  password: 61c4be90-6235-11ec-a8bf-f23c91cfbbc9
+  sni: 14f9d64f-tlsio0-tr9h64-1f1f1.hk3.hyhuawei.com
   alpn:
   - h3
   skip-cert-verify: true
@@ -103,7 +88,6 @@ proxy-groups:
   - 🇭🇰 中国香港 (Hong Kong) 05 - xiaohe
   - 🇭🇰 中国香港 (Hong Kong) 06 - xiaohe
   - 🇭🇰 中国香港 (Hong Kong) 07 - xiaohe
-  - 🇭🇰 中国香港 (Hong Kong) 08 - xiaohe
 - name: AUTO
   type: url-test
   url: https://www.google.com/generate_204
@@ -116,6 +100,5 @@ proxy-groups:
   - 🇭🇰 中国香港 (Hong Kong) 05 - xiaohe
   - 🇭🇰 中国香港 (Hong Kong) 06 - xiaohe
   - 🇭🇰 中国香港 (Hong Kong) 07 - xiaohe
-  - 🇭🇰 中国香港 (Hong Kong) 08 - xiaohe
 rules:
 - MATCH,PROXIES
