@@ -5,22 +5,32 @@ mode: rule
 log-level: info
 proxies:
 - name: 🇭🇰 中国香港 (Hong Kong) 01 (家宽) - xiaohe
-  server: 8ba8a203-tpneo0-tzzpok-1sllg.hk3.hyhuawei.com
+  server: 12b8b775-tnlc00-u6l8xy-g43g.nw4.hyhuawei.com
   port: 443
   udp: true
   type: hysteria2
-  password: d6e1207c-f41a-11ef-9495-f23c91cfbbc9
-  sni: 8ba8a203-tpneo0-tzzpok-1sllg.hk3.hyhuawei.com
+  password: 6ddb6a68-d5f5-ca30-3943-cf0c9876d50c
+  sni: 12b8b775-tnlc00-u6l8xy-g43g.nw4.hyhuawei.com
   alpn:
   - h3
   skip-cert-verify: true
 - name: 🇭🇰 中国香港 (Hong Kong) 02 (家宽) - xiaohe
-  server: fb1a8921-tpneo0-tqdv24-19xg1.nw4.hyhuawei.com
+  server: da756a00-tlsio0-u1q5od-t6fv.hk3.hyhuawei.com
   port: 443
   udp: true
   type: hysteria2
-  password: e1dee7c0-cff7-11eb-a8bf-f23c91cfbbc9
-  sni: fb1a8921-tpneo0-tqdv24-19xg1.nw4.hyhuawei.com
+  password: af7ddbb2-3567-11ec-bd7c-f23c913c8d2b
+  sni: da756a00-tlsio0-u1q5od-t6fv.hk3.hyhuawei.com
+  alpn:
+  - h3
+  skip-cert-verify: true
+- name: 🇭🇰 中国香港 (Hong Kong) 03 (家宽) - xiaohe
+  server: quick.634570.xyz
+  port: 34567
+  udp: true
+  type: hysteria2
+  password: alvin9999.com
+  sni: quick.634570.xyz
   alpn:
   - h3
   skip-cert-verify: true
@@ -31,6 +41,7 @@ proxy-groups:
   - AUTO
   - 🇭🇰 中国香港 (Hong Kong) 01 (家宽) - xiaohe
   - 🇭🇰 中国香港 (Hong Kong) 02 (家宽) - xiaohe
+  - 🇭🇰 中国香港 (Hong Kong) 03 (家宽) - xiaohe
 - name: AUTO
   type: url-test
   url: https://www.google.com/generate_204
@@ -38,5 +49,6 @@ proxy-groups:
   proxies:
   - 🇭🇰 中国香港 (Hong Kong) 01 (家宽) - xiaohe
   - 🇭🇰 中国香港 (Hong Kong) 02 (家宽) - xiaohe
+  - 🇭🇰 中国香港 (Hong Kong) 03 (家宽) - xiaohe
 rules:
 - MATCH,PROXIES
