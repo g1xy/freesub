@@ -30,7 +30,7 @@
         "🇭🇰 中国香港 (Hong Kong) 10 - xiaohe",
         "🇺🇸 美国 (United States) 11 (家宽) - xiaohe",
         "🇺🇸 美国 (United States) 12 (家宽) - xiaohe",
-        "🇺🇸 美国 (United States) 13 (家宽) - xiaohe",
+        "🇺🇸 美国 (United States) 13 - xiaohe",
         "🇺🇸 美国 (United States) 14 - xiaohe",
         "🇺🇸 美国 (United States) 15 - xiaohe",
         "🇺🇸 美国 (United States) 16 - xiaohe",
@@ -72,7 +72,7 @@
         "🇭🇰 中国香港 (Hong Kong) 10 - xiaohe",
         "🇺🇸 美国 (United States) 11 (家宽) - xiaohe",
         "🇺🇸 美国 (United States) 12 (家宽) - xiaohe",
-        "🇺🇸 美国 (United States) 13 (家宽) - xiaohe",
+        "🇺🇸 美国 (United States) 13 - xiaohe",
         "🇺🇸 美国 (United States) 14 - xiaohe",
         "🇺🇸 美国 (United States) 15 - xiaohe",
         "🇺🇸 美国 (United States) 16 - xiaohe",
@@ -111,14 +111,14 @@
     {
       "type": "hysteria2",
       "tag": "🇭🇰 中国香港 (Hong Kong) 01 (家宽) - xiaohe",
-      "server": "d16ed1e3-tpneo0-uaf248-1c9em.hk3.hyhuawei.com",
+      "server": "8ba8a203-tpneo0-tzzpok-1sllg.hk3.hyhuawei.com",
       "server_port": 443,
       "up_mbps": 100,
       "down_mbps": 100,
-      "password": "336501b6-51d2-11ee-a993-f23c9164ca5d",
+      "password": "d6e1207c-f41a-11ef-9495-f23c91cfbbc9",
       "tls": {
         "enabled": true,
-        "server_name": "d16ed1e3-tpneo0-uaf248-1c9em.hk3.hyhuawei.com",
+        "server_name": "8ba8a203-tpneo0-tzzpok-1sllg.hk3.hyhuawei.com",
         "insecure": true,
         "alpn": [
           "h3"
@@ -128,14 +128,14 @@
     {
       "type": "hysteria2",
       "tag": "🇭🇰 中国香港 (Hong Kong) 02 (家宽) - xiaohe",
-      "server": "dc5d989c-tmm5c0-tzxeoy-hns7.nw4.hyhuawei.com",
+      "server": "fb1a8921-tpneo0-tqdv24-19xg1.nw4.hyhuawei.com",
       "server_port": 443,
       "up_mbps": 100,
       "down_mbps": 100,
-      "password": "6857f1bc-f27b-11ea-87ad-f23c913c8d2b",
+      "password": "e1dee7c0-cff7-11eb-a8bf-f23c91cfbbc9",
       "tls": {
         "enabled": true,
-        "server_name": "dc5d989c-tmm5c0-tzxeoy-hns7.nw4.hyhuawei.com",
+        "server_name": "fb1a8921-tpneo0-tqdv24-19xg1.nw4.hyhuawei.com",
         "insecure": true,
         "alpn": [
           "h3"
@@ -143,33 +143,24 @@
       }
     },
     {
-      "type": "hysteria2",
+      "type": "shadowsocks",
       "tag": "🇭🇰 中国香港 (Hong Kong) 03 - xiaohe",
-      "server": "202.146.222.29",
-      "server_port": 443,
-      "up_mbps": 100,
-      "down_mbps": 100,
-      "password": "H7mP2xY9kJ4nQ8wR5tF6vB3z",
-      "tls": {
-        "enabled": true,
-        "server_name": "https%3a%2f%2ft.me%2fwangcai2%d1%80%d2%b9%d2%af%d2%b9%d2%af",
-        "insecure": true,
-        "alpn": [
-          "h3"
-        ]
-      }
+      "server": "213.176.92.148",
+      "server_port": 40647,
+      "method": "aes-256-gcm",
+      "password": "DgMywXKqojHXeuXY8hOJaYGPFcjweCIJeD5cdg/cUUY="
     },
     {
       "type": "hysteria2",
       "tag": "🇭🇰 中国香港 (Hong Kong) 04 - xiaohe",
-      "server": "202.146.222.89",
-      "server_port": 443,
+      "server": "31.57.248.176",
+      "server_port": 50160,
       "up_mbps": 100,
       "down_mbps": 100,
-      "password": "H7mP2xY9kJ4nQ8wR5tF6vB3z",
+      "password": "b0917015b656b3dd2286b5633af0c5c1",
       "tls": {
         "enabled": true,
-        "server_name": "https%3a%2f%2ft.me%2fclashv8%5cu0001f1e8%5cu0001f1f3",
+        "server_name": "www.bing.com%23%e9%a6%83%e5%9a%9f%e9%a6%83%e5%9a%a2%7chk%7c%40wxgqlfx%7c147",
         "insecure": true,
         "alpn": [
           "h3"
@@ -179,14 +170,14 @@
     {
       "type": "hysteria2",
       "tag": "🇭🇰 中国香港 (Hong Kong) 05 - xiaohe",
-      "server": "202.146.222.174",
+      "server": "a8ce7db4-tpneo0-u6ibws-wujn.hk3.hyhuawei.com",
       "server_port": 443,
       "up_mbps": 100,
       "down_mbps": 100,
-      "password": "H7mP2xY9kJ4nQ8wR5tF6vB3z",
+      "password": "51362ab6-b5e6-11ea-ad28-f23c913c8d2b",
       "tls": {
         "enabled": true,
-        "server_name": "https%253a%252f%252ft.me%252foneclickvpnkeys",
+        "server_name": "a8ce7db4-tpneo0-u6ibws-wujn.hk3.hyhuawei.com",
         "insecure": true,
         "alpn": [
           "h3"
@@ -196,14 +187,14 @@
     {
       "type": "hysteria2",
       "tag": "🇭🇰 中国香港 (Hong Kong) 06 - xiaohe",
-      "server": "0cf86c58-tpneo0-tpv2b9-1o8ak.hk3.hyhuawei.com",
+      "server": "19b31441-tpneo0-ttx5yr-1j0y6.hk3.hyhuawei.com",
       "server_port": 443,
       "up_mbps": 100,
       "down_mbps": 100,
-      "password": "8bb68d04-6973-11ee-b518-f23c9164ca5d",
+      "password": "1cce7df2-251c-11ee-9409-f23c9164ca5d",
       "tls": {
         "enabled": true,
-        "server_name": "0cf86c58-tpneo0-tpv2b9-1o8ak.hk3.hyhuawei.com",
+        "server_name": "19b31441-tpneo0-ttx5yr-1j0y6.hk3.hyhuawei.com",
         "insecure": true,
         "alpn": [
           "h3"
@@ -213,14 +204,14 @@
     {
       "type": "hysteria2",
       "tag": "🇭🇰 中国香港 (Hong Kong) 07 - xiaohe",
-      "server": "afff177b-tpneo0-tqgocx-1plv4.hk3.hyhuawei.com",
+      "server": "f3535630-tpneo0-ts2s0s-m0b9.hk3.hyhuawei.com",
       "server_port": 443,
       "up_mbps": 100,
       "down_mbps": 100,
-      "password": "28213b50-7ed5-11ee-add6-f23c91369f2d",
+      "password": "bb85e074-b0c2-11ea-ad28-f23c913c8d2b",
       "tls": {
         "enabled": true,
-        "server_name": "afff177b-tpneo0-tqgocx-1plv4.hk3.hyhuawei.com",
+        "server_name": "f3535630-tpneo0-ts2s0s-m0b9.hk3.hyhuawei.com",
         "insecure": true,
         "alpn": [
           "h3"
@@ -230,14 +221,14 @@
     {
       "type": "hysteria2",
       "tag": "🇭🇰 中国香港 (Hong Kong) 08 - xiaohe",
-      "server": "6a134ba3-tpneo0-txkkcl-1fli7.hk3.hyhuawei.com",
+      "server": "0c808228-tpneo0-tug19l-1go3q.hk3.hyhuawei.com",
       "server_port": 443,
       "up_mbps": 100,
       "down_mbps": 100,
-      "password": "0abd5d38-fdf1-11ed-bade-f23c91369f2d",
+      "password": "19dd9c70-e4a5-11ed-8347-f23c9164ca5d",
       "tls": {
         "enabled": true,
-        "server_name": "6a134ba3-tpneo0-txkkcl-1fli7.hk3.hyhuawei.com",
+        "server_name": "0c808228-tpneo0-tug19l-1go3q.hk3.hyhuawei.com",
         "insecure": true,
         "alpn": [
           "h3"
@@ -247,14 +238,14 @@
     {
       "type": "hysteria2",
       "tag": "🇭🇰 中国香港 (Hong Kong) 09 - xiaohe",
-      "server": "3362983f-tpneo0-twuk0i-1hzyr.hk3.hyhuawei.com",
+      "server": "232e1831-tpneo0-truoje-1uni.hk3.hyhuawei.com",
       "server_port": 443,
       "up_mbps": 100,
       "down_mbps": 100,
-      "password": "3be8cba8-b721-11ec-8b04-f23c91cfbbc9",
+      "password": "adbd0a82-3336-11ed-bd7c-f23c913c8d2b",
       "tls": {
         "enabled": true,
-        "server_name": "3362983f-tpneo0-twuk0i-1hzyr.hk3.hyhuawei.com",
+        "server_name": "232e1831-tpneo0-truoje-1uni.hk3.hyhuawei.com",
         "insecure": true,
         "alpn": [
           "h3"
@@ -264,14 +255,14 @@
     {
       "type": "hysteria2",
       "tag": "🇭🇰 中国香港 (Hong Kong) 10 - xiaohe",
-      "server": "31.57.248.176",
-      "server_port": 50160,
+      "server": "64d3ec36-tpneo0-tw2fdz-1s824.hk3.hyhuawei.com",
+      "server_port": 443,
       "up_mbps": 100,
       "down_mbps": 100,
-      "password": "b0917015b656b3dd2286b5633af0c5c1",
+      "password": "6d4abac0-86e6-11ef-83cc-f23c913c8d2b",
       "tls": {
         "enabled": true,
-        "server_name": "31.57.248.176",
+        "server_name": "64d3ec36-tpneo0-tw2fdz-1s824.hk3.hyhuawei.com",
         "insecure": true,
         "alpn": [
           "h3"
@@ -279,31 +270,8 @@
       }
     },
     {
-      "type": "vless",
-      "tag": "🇺🇸 美国 (United States) 11 (家宽) - xiaohe",
-      "server": "66.253.5.140",
-      "server_port": 443,
-      "uuid": "a3539939-c3f7-4d9e-a373-55bb3591f035",
-      "packet_encoding": "xudp",
-      "flow": "xtls-rprx-vision",
-      "tls": {
-        "enabled": true,
-        "server_name": "www.latimes.com",
-        "insecure": true,
-        "reality": {
-          "enabled": true,
-          "public_key": "z1WoBfyDtZcI4DNXp4EA32NQl7n0s44QM9xoGY4S6CY",
-          "short_id": "d0dc4dceed180046"
-        },
-        "utls": {
-          "enabled": true,
-          "fingerprint": "chrome"
-        }
-      }
-    },
-    {
       "type": "trojan",
-      "tag": "🇺🇸 美国 (United States) 12 (家宽) - xiaohe",
+      "tag": "🇺🇸 美国 (United States) 11 (家宽) - xiaohe",
       "server": "12.217.32.106",
       "server_port": 443,
       "password": "5DBEA857D0AAD6AF2D056DC38500E67E",
@@ -319,7 +287,7 @@
     },
     {
       "type": "vless",
-      "tag": "🇺🇸 美国 (United States) 13 (家宽) - xiaohe",
+      "tag": "🇺🇸 美国 (United States) 12 (家宽) - xiaohe",
       "server": "179.254.94.184",
       "server_port": 443,
       "uuid": "2f12e5b5-6ce7-47ab-88b9-6110c1a3fc60",
@@ -336,39 +304,48 @@
         },
         "utls": {
           "enabled": true,
-          "fingerprint": "firefox"
-        }
-      }
-    },
-    {
-      "type": "vmess",
-      "tag": "🇺🇸 美国 (United States) 14 - xiaohe",
-      "server": "129.146.143.80",
-      "server_port": 48111,
-      "uuid": "d4603cc2-e0ee-4651-83f5-1db5b7168177",
-      "alter_id": 0,
-      "security": "auto"
-    },
-    {
-      "type": "vmess",
-      "tag": "🇺🇸 美国 (United States) 15 - xiaohe",
-      "server": "129.146.77.248",
-      "server_port": 39495,
-      "uuid": "f836c736-87fc-4fde-aabc-00857ecdff3e",
-      "alter_id": 0,
-      "security": "auto",
-      "transport": {
-        "type": "ws",
-        "path": "/cctv13.m3u8",
-        "headers": {
-          "Host": "none"
+          "fingerprint": "chrome"
         }
       }
     },
     {
       "type": "shadowsocks",
+      "tag": "🇺🇸 美国 (United States) 13 - xiaohe",
+      "server": "185.230.230.18",
+      "server_port": 19999,
+      "method": "aes-256-gcm",
+      "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
+    },
+    {
+      "type": "shadowsocks",
+      "tag": "🇺🇸 美国 (United States) 14 - xiaohe",
+      "server": "135.148.42.13",
+      "server_port": 8388,
+      "method": "aes-256-gcm",
+      "password": "itzvpn@321"
+    },
+    {
+      "type": "vmess",
+      "tag": "🇺🇸 美国 (United States) 15 - xiaohe",
+      "server": "67.220.95.49",
+      "server_port": 1270,
+      "uuid": "5c040f1d-45db-43bd-8d46-e4950e433735",
+      "alter_id": 0,
+      "security": "auto",
+      "tls": {
+        "enabled": true,
+        "server_name": "xmfhlpy.com",
+        "insecure": true,
+        "alpn": [
+          "h2",
+          "http/1.1"
+        ]
+      }
+    },
+    {
+      "type": "shadowsocks",
       "tag": "🇺🇸 美国 (United States) 16 - xiaohe",
-      "server": "95.215.201.18",
+      "server": "172.111.38.72",
       "server_port": 19999,
       "method": "aes-256-gcm",
       "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
@@ -376,43 +353,34 @@
     {
       "type": "shadowsocks",
       "tag": "🇺🇸 美国 (United States) 17 - xiaohe",
-      "server": "23.150.152.38",
-      "server_port": 19999,
+      "server": "15.204.246.111",
+      "server_port": 5498,
       "method": "aes-256-gcm",
-      "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
+      "password": "lGqs95QkFHo2NV"
     },
     {
       "type": "shadowsocks",
       "tag": "🇺🇸 美国 (United States) 18 - xiaohe",
-      "server": "173.244.56.6",
-      "server_port": 443,
-      "method": "aes-128-gcm",
-      "password": "shadowsocks"
+      "server": "15.204.247.244",
+      "server_port": 4444,
+      "method": "aes-256-gcm",
+      "password": "pKEW8JPByTVTLtM"
     },
     {
       "type": "shadowsocks",
       "tag": "🇺🇸 美国 (United States) 19 - xiaohe",
-      "server": "173.244.56.9",
+      "server": "15.204.247.244",
       "server_port": 443,
-      "method": "aes-128-gcm",
-      "password": "shadowsocks"
+      "method": "aes-256-gcm",
+      "password": "pKEW8JPByTVTLtM"
     },
     {
-      "type": "hysteria2",
+      "type": "shadowsocks",
       "tag": "🇺🇸 美国 (United States) 20 - xiaohe",
-      "server": "64.32.13.230",
-      "server_port": 443,
-      "up_mbps": 100,
-      "down_mbps": 100,
-      "password": "aed1cc24-351d-11ef-ba52-f23c9164ca5d",
-      "tls": {
-        "enabled": true,
-        "server_name": "0a2298d1-tm3mo0-0-1rfon.los.hyhuawei.com",
-        "insecure": true,
-        "alpn": [
-          "h3"
-        ]
-      }
+      "server": "15.204.246.107",
+      "server_port": 8888,
+      "method": "aes-256-gcm",
+      "password": "Y6R9pAtvxxzmGC"
     },
     {
       "type": "shadowsocks",
@@ -425,10 +393,10 @@
     {
       "type": "shadowsocks",
       "tag": "🇯🇵 日本 (Japan) 22 - xiaohe",
-      "server": "149.22.87.241",
-      "server_port": 443,
-      "method": "aes-128-gcm",
-      "password": "shadowsocks"
+      "server": "47.91.18.202",
+      "server_port": 5555,
+      "method": "aes-256-gcm",
+      "password": "123456"
     },
     {
       "type": "shadowsocks",
@@ -441,7 +409,7 @@
     {
       "type": "shadowsocks",
       "tag": "🇯🇵 日本 (Japan) 24 - xiaohe",
-      "server": "8.216.9.41",
+      "server": "8.216.9.151",
       "server_port": 5555,
       "method": "aes-256-gcm",
       "password": "123456"
@@ -449,7 +417,7 @@
     {
       "type": "shadowsocks",
       "tag": "🇯🇵 日本 (Japan) 25 - xiaohe",
-      "server": "8.216.18.173",
+      "server": "8.216.15.46",
       "server_port": 5555,
       "method": "aes-256-gcm",
       "password": "123456"
@@ -457,7 +425,7 @@
     {
       "type": "shadowsocks",
       "tag": "🇯🇵 日本 (Japan) 26 - xiaohe",
-      "server": "8.216.17.19",
+      "server": "8.216.19.169",
       "server_port": 5555,
       "method": "aes-256-gcm",
       "password": "123456"
@@ -465,15 +433,15 @@
     {
       "type": "shadowsocks",
       "tag": "🇯🇵 日本 (Japan) 27 - xiaohe",
-      "server": "8.216.8.84",
-      "server_port": 5555,
-      "method": "aes-256-gcm",
-      "password": "123456"
+      "server": "149.22.87.241",
+      "server_port": 443,
+      "method": "aes-128-gcm",
+      "password": "shadowsocks"
     },
     {
       "type": "shadowsocks",
       "tag": "🇯🇵 日本 (Japan) 28 - xiaohe",
-      "server": "8.216.15.55",
+      "server": "8.216.4.158",
       "server_port": 5555,
       "method": "aes-256-gcm",
       "password": "123456"
@@ -481,7 +449,7 @@
     {
       "type": "shadowsocks",
       "tag": "🇯🇵 日本 (Japan) 29 - xiaohe",
-      "server": "8.216.9.142",
+      "server": "8.216.17.52",
       "server_port": 5555,
       "method": "aes-256-gcm",
       "password": "123456"
@@ -489,65 +457,14 @@
     {
       "type": "shadowsocks",
       "tag": "🇯🇵 日本 (Japan) 30 - xiaohe",
-      "server": "47.91.15.175",
+      "server": "47.74.9.21",
       "server_port": 5555,
       "method": "aes-256-gcm",
       "password": "123456"
     },
     {
-      "type": "hysteria2",
-      "tag": "🇰🇷 韩国 (South Korea) 31 - xiaohe",
-      "server": "152.70.237.123",
-      "server_port": 2053,
-      "up_mbps": 100,
-      "down_mbps": 100,
-      "password": "maintell",
-      "tls": {
-        "enabled": true,
-        "server_name": "bing.comsocks5://152.70.237.238:3128",
-        "insecure": true,
-        "alpn": [
-          "h3"
-        ]
-      }
-    },
-    {
-      "type": "hysteria2",
-      "tag": "🇰🇷 韩国 (South Korea) 32 - xiaohe",
-      "server": "132.226.226.189",
-      "server_port": 50160,
-      "up_mbps": 100,
-      "down_mbps": 100,
-      "password": "1671a252e2a97dc2bda4e515475931da",
-      "tls": {
-        "enabled": true,
-        "server_name": "132.226.226.189",
-        "insecure": true,
-        "alpn": [
-          "h3"
-        ]
-      }
-    },
-    {
-      "type": "hysteria2",
-      "tag": "🇰🇷 韩国 (South Korea) 33 - xiaohe",
-      "server": "152.67.200.82",
-      "server_port": 50160,
-      "up_mbps": 100,
-      "down_mbps": 100,
-      "password": "3d7634af8cb2c6cb4bac1c0efad8b43d",
-      "tls": {
-        "enabled": true,
-        "server_name": "whatsapp.com",
-        "insecure": true,
-        "alpn": [
-          "h3"
-        ]
-      }
-    },
-    {
       "type": "vmess",
-      "tag": "🇰🇷 韩国 (South Korea) 34 - xiaohe",
+      "tag": "🇰🇷 韩国 (South Korea) 31 - xiaohe",
       "server": "140.238.2.250",
       "server_port": 443,
       "uuid": "41a7089a-040b-4538-8b8d-010902405bde",
@@ -555,8 +472,25 @@
       "security": "auto"
     },
     {
+      "type": "hysteria2",
+      "tag": "🇰🇷 韩国 (South Korea) 32 - xiaohe",
+      "server": "152.70.237.123",
+      "server_port": 2053,
+      "up_mbps": 100,
+      "down_mbps": 100,
+      "password": "maintell",
+      "tls": {
+        "enabled": true,
+        "server_name": "bing.comsocks5%3a%2f%2f152.70.237.238%3a3128",
+        "insecure": true,
+        "alpn": [
+          "h3"
+        ]
+      }
+    },
+    {
       "type": "vless",
-      "tag": "🇰🇷 韩国 (South Korea) 35 - xiaohe",
+      "tag": "🇰🇷 韩国 (South Korea) 33 - xiaohe",
       "server": "151.245.106.49",
       "server_port": 2053,
       "uuid": "97b915bb-f536-4565-8044-8c11b6cf8fd7",
@@ -572,17 +506,51 @@
         },
         "utls": {
           "enabled": true,
-          "fingerprint": "chrome"
+          "fingerprint": "ios"
         }
       }
     },
     {
+      "type": "hysteria2",
+      "tag": "🇰🇷 韩国 (South Korea) 34 - xiaohe",
+      "server": "132.226.226.189",
+      "server_port": 50160,
+      "up_mbps": 100,
+      "down_mbps": 100,
+      "password": "1671a252e2a97dc2bda4e515475931da",
+      "tls": {
+        "enabled": true,
+        "server_name": "off",
+        "insecure": true,
+        "alpn": [
+          "h3"
+        ]
+      }
+    },
+    {
       "type": "shadowsocks",
-      "tag": "🇰🇷 韩国 (South Korea) 36 - xiaohe",
+      "tag": "🇰🇷 韩国 (South Korea) 35 - xiaohe",
       "server": "211.233.33.228",
       "server_port": 8388,
       "method": "aes-256-gcm",
       "password": "qpowi_vip_tunnel_2026_secure"
+    },
+    {
+      "type": "hysteria2",
+      "tag": "🇰🇷 韩国 (South Korea) 36 - xiaohe",
+      "server": "152.67.200.82",
+      "server_port": 50160,
+      "up_mbps": 100,
+      "down_mbps": 100,
+      "password": "3d7634af8cb2c6cb4bac1c0efad8b43d",
+      "tls": {
+        "enabled": true,
+        "server_name": "t.me",
+        "insecure": true,
+        "alpn": [
+          "h3"
+        ]
+      }
     }
   ],
   "route": {
