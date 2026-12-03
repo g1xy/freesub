@@ -5,68 +5,85 @@ mode: rule
 log-level: info
 proxies:
 - name: 🇺🇸 美国 (United States) 01 - xiaohe
-  server: 185.230.230.18
+  server: 23.150.152.38
   port: 19999
   udp: true
   type: ss
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
 - name: 🇺🇸 美国 (United States) 02 - xiaohe
-  server: 67.220.95.3
-  port: 18000
+  server: 137.184.89.151
+  port: 19999
   udp: true
-  type: vmess
-  uuid: f8c8dc3d-0d37-46b0-8b34-a7232882fcfe
-  alterId: 0
-  cipher: auto
-  tls: false
-  skip-cert-verify: true
+  type: ss
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
 - name: 🇺🇸 美国 (United States) 03 - xiaohe
-  server: 38.107.226.140
+  server: 169.197.142.68
   port: 19999
   udp: true
   type: ss
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
 - name: 🇺🇸 美国 (United States) 04 - xiaohe
-  server: 172.111.38.72
-  port: 19999
+  server: 38.145.220.193
+  port: 443
   udp: true
-  type: ss
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-- name: 🇺🇸 美国 (United States) 05 - xiaohe
-  server: 172.111.38.246
-  port: 1270
-  udp: true
-  type: vmess
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: 0
-  cipher: auto
+  type: vless
+  uuid: 07a4351f-f5c8-4739-b70a-f76c08c9c9a0
   tls: true
   skip-cert-verify: true
-  servername: xmfhlpy.com
+  flow: xtls-rprx-vision
+  reality-opts:
+    public-key: vVI2d7f6Kor_qq5G9dj9Mgl3uzN0aN9EVndPbP3y5GY
+  servername: www.cloudflare.com
+  client-fingerprint: chrome
+- name: 🇺🇸 美国 (United States) 05 - xiaohe
+  server: 186.241.113.196
+  port: 24605
+  udp: true
+  type: vless
+  uuid: 38a3c008-b730-4b5c-b654-1a5453d24e8e
+  tls: true
+  skip-cert-verify: true
+  flow: xtls-rprx-vision
+  reality-opts:
+    public-key: OMw1bo_JwLG61eycCxczLlK4BUViVp4SHcD8eh2Aol4
+  servername: gateway.icloud.com
+  client-fingerprint: chrome
 - name: 🇺🇸 美国 (United States) 06 - xiaohe
-  server: 15.204.247.244
-  port: 443
+  server: 38.76.150.108
+  port: 36712
   udp: true
-  type: ss
-  cipher: aes-256-gcm
-  password: pKEW8JPByTVTLtM
+  type: hysteria2
+  password: AIcYjw5Oc9Rrrr9SGDUBbBIC
+  sni: 38.76.150.108
+  alpn:
+  - h3
+  skip-cert-verify: true
 - name: 🇺🇸 美国 (United States) 07 - xiaohe
-  server: 37.19.198.243
+  server: 64.32.13.230
   port: 443
   udp: true
-  type: ss
-  cipher: aes-128-gcm
-  password: shadowsocks
+  type: hysteria2
+  password: aed1cc24-351d-11ef-ba52-f23c9164ca5d
+  sni: 0a2298d1-tm3mo0-0-1rfon.los.hyhuawei.com
+  alpn:
+  - h3
+  skip-cert-verify: true
 - name: 🇺🇸 美国 (United States) 08 - xiaohe
-  server: 37.19.198.244
+  server: 18.144.176.31
   port: 443
   udp: true
-  type: ss
-  cipher: aes-128-gcm
-  password: shadowsocks
+  type: vless
+  uuid: 8251213a-d8d8-4386-990e-eb278943292d
+  tls: true
+  skip-cert-verify: true
+  flow: xtls-rprx-vision
+  reality-opts:
+    public-key: fAOK1d0KeJUrQI3bhryt--RaNRETe4Zlv0HBMPovF1o
+  servername: www.amd.com
+  client-fingerprint: firefox
 proxy-groups:
 - name: PROXIES
   type: select
