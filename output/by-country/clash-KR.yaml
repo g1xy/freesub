@@ -20,7 +20,7 @@ proxies:
   udp: true
   type: hysteria2
   password: 1671a252e2a97dc2bda4e515475931da
-  sni: www.bing.com
+  sni: 132.226.226.189
   alpn:
   - h3
   skip-cert-verify: true
@@ -30,7 +30,7 @@ proxies:
   udp: true
   type: hysteria2
   password: maintell
-  sni: bing.comsocks5%3a%2f%2f152.70.237.238%3a3128
+  sni: 152.70.237.123
   alpn:
   - h3
   skip-cert-verify: true
@@ -45,7 +45,7 @@ proxies:
   reality-opts:
     public-key: x5_irOppHeO29eglqk9Nia4vHuYNEtzl6hSaSJlG_nY
   servername: www.cloudflare.com
-  client-fingerprint: edge
+  client-fingerprint: chrome
 - name: 🇰🇷 韩国 (South Korea) 05 - xiaohe
   server: 152.67.200.82
   port: 50160
