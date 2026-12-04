@@ -25,7 +25,8 @@
         "🇭🇰 中国香港 (Hong Kong) 05 - xiaohe",
         "🇭🇰 中国香港 (Hong Kong) 06 - xiaohe",
         "🇭🇰 中国香港 (Hong Kong) 07 - xiaohe",
-        "🇭🇰 中国香港 (Hong Kong) 08 - xiaohe"
+        "🇭🇰 中国香港 (Hong Kong) 08 - xiaohe",
+        "🇭🇰 中国香港 (Hong Kong) 09 - xiaohe"
       ]
     },
     {
@@ -39,7 +40,8 @@
         "🇭🇰 中国香港 (Hong Kong) 05 - xiaohe",
         "🇭🇰 中国香港 (Hong Kong) 06 - xiaohe",
         "🇭🇰 中国香港 (Hong Kong) 07 - xiaohe",
-        "🇭🇰 中国香港 (Hong Kong) 08 - xiaohe"
+        "🇭🇰 中国香港 (Hong Kong) 08 - xiaohe",
+        "🇭🇰 中国香港 (Hong Kong) 09 - xiaohe"
       ],
       "url": "https://www.google.com/generate_204",
       "interval": "3m"
@@ -53,61 +55,67 @@
       "tag": "block"
     },
     {
-      "type": "shadowsocks",
+      "type": "hysteria2",
       "tag": "🇭🇰 中国香港 (Hong Kong) 01 - xiaohe",
-      "server": "213.176.92.148",
-      "server_port": 40647,
-      "method": "aes-256-gcm",
-      "password": "DgMywXKqojHXeuXY8hOJaYGPFcjweCIJeD5cdg/cUUY="
+      "server": "202.146.222.89",
+      "server_port": 443,
+      "up_mbps": 100,
+      "down_mbps": 100,
+      "password": "H7mP2xY9kJ4nQ8wR5tF6vB3z",
+      "tls": {
+        "enabled": true,
+        "server_name": "https://t.me/clashv8\\u0001f1e8\\u0001f1f3",
+        "insecure": true,
+        "alpn": [
+          "h3"
+        ]
+      }
     },
     {
-      "type": "vmess",
+      "type": "hysteria2",
       "tag": "🇭🇰 中国香港 (Hong Kong) 02 - xiaohe",
-      "server": "47.244.120.197",
-      "server_port": 23026,
-      "uuid": "b9de1bc9-baa7-41ac-86f7-ccd59695cb21",
-      "alter_id": 0,
-      "security": "auto",
-      "transport": {
-        "type": "ws",
-        "path": "/arki",
-        "headers": {
-          "Host": "47.244.120.197"
-        }
+      "server": "202.146.222.29",
+      "server_port": 443,
+      "up_mbps": 100,
+      "down_mbps": 100,
+      "password": "H7mP2xY9kJ4nQ8wR5tF6vB3z",
+      "tls": {
+        "enabled": true,
+        "server_name": "https%3a%2f%2ft.me%2fwangcai2%c3%b0%c2%9f%c2%87%c3%b0%c2%9f%c2%87",
+        "insecure": true,
+        "alpn": [
+          "h3"
+        ]
       }
     },
     {
       "type": "hysteria2",
       "tag": "🇭🇰 中国香港 (Hong Kong) 03 - xiaohe",
-      "server": "152.32.254.68",
-      "server_port": 5010,
+      "server": "202.146.222.174",
+      "server_port": 443,
       "up_mbps": 100,
       "down_mbps": 100,
-      "password": "eBTe6Ax2pUts8oMEWoYVDfnSlHfkLffQ",
+      "password": "H7mP2xY9kJ4nQ8wR5tF6vB3z",
       "tls": {
         "enabled": true,
-        "server_name": "nas.aizhzo.com",
+        "server_name": "202.146.222.174",
         "insecure": true,
         "alpn": [
           "h3"
         ]
-      },
-      "obfs": {
-        "type": "salamander",
-        "password": "7M4RXPFcQyQEGbkxBPfXo4bilMhCW2U9"
       }
     },
     {
       "type": "hysteria2",
       "tag": "🇭🇰 中国香港 (Hong Kong) 04 - xiaohe",
-      "server": "81a7b26e-tpsyo0-tsdg75-tlhh.nw4.hyhuawei.com",
+      "server": "baf80640-tmm5c0-to0mym-z93q.nw4.hyhuawei.com",
       "server_port": 443,
       "up_mbps": 100,
       "down_mbps": 100,
-      "password": "bdf3e15e-c64c-11ea-82ef-f23c9164ca5d",
+      "password": "40639730-e027-11ea-87ad-f23c913c8d2b",
       "tls": {
         "enabled": true,
-        "server_name": "81a7b26e-tpsyo0-tsdg75-tlhh.nw4.hyhuawei.com",
+        "server_name": "baf80640-tmm5c0-to0mym-z93q.nw4.hyhuawei.com",
         "insecure": true,
         "alpn": [
           "h3"
@@ -117,23 +125,6 @@
     {
       "type": "hysteria2",
       "tag": "🇭🇰 中国香港 (Hong Kong) 05 - xiaohe",
-      "server": "9f9c0aac-tpneo0-txfm0f-1qxa1.nw4.hyhuawei.com",
-      "server_port": 443,
-      "up_mbps": 100,
-      "down_mbps": 100,
-      "password": "f609abb4-ed17-11ee-9fa2-f23c9164ca5d",
-      "tls": {
-        "enabled": true,
-        "server_name": "9f9c0aac-tpneo0-txfm0f-1qxa1.nw4.hyhuawei.com",
-        "insecure": true,
-        "alpn": [
-          "h3"
-        ]
-      }
-    },
-    {
-      "type": "hysteria2",
-      "tag": "🇭🇰 中国香港 (Hong Kong) 06 - xiaohe",
       "server": "202.146.222.54",
       "server_port": 443,
       "up_mbps": 100,
@@ -150,15 +141,32 @@
     },
     {
       "type": "hysteria2",
-      "tag": "🇭🇰 中国香港 (Hong Kong) 07 - xiaohe",
-      "server": "7fdd21d0-tpneo0-tpsg94-1jbj0.nw4.hyhuawei.com",
+      "tag": "🇭🇰 中国香港 (Hong Kong) 06 - xiaohe",
+      "server": "cf4ac191-tpsyo0-ts3rye-mrtr.nw4.hyhuawei.com",
       "server_port": 443,
       "up_mbps": 100,
       "down_mbps": 100,
-      "password": "b2c6384c-f63d-11ec-b1b3-f23c91cfbbc9",
+      "password": "28a8a4d0-3e02-11eb-a8bf-f23c91cfbbc9",
       "tls": {
         "enabled": true,
-        "server_name": "7fdd21d0-tpneo0-tpsg94-1jbj0.nw4.hyhuawei.com",
+        "server_name": "cf4ac191-tpsyo0-ts3rye-mrtr.nw4.hyhuawei.com",
+        "insecure": true,
+        "alpn": [
+          "h3"
+        ]
+      }
+    },
+    {
+      "type": "hysteria2",
+      "tag": "🇭🇰 中国香港 (Hong Kong) 07 - xiaohe",
+      "server": "d1d96090-tpneo0-tsr0v9-4lg6.nw4.hyhuawei.com",
+      "server_port": 443,
+      "up_mbps": 100,
+      "down_mbps": 100,
+      "password": "a4c9b7cc-a816-11ed-9f65-f23c9164ca5d",
+      "tls": {
+        "enabled": true,
+        "server_name": "d1d96090-tpneo0-tsr0v9-4lg6.nw4.hyhuawei.com",
         "insecure": true,
         "alpn": [
           "h3"
@@ -168,14 +176,31 @@
     {
       "type": "hysteria2",
       "tag": "🇭🇰 中国香港 (Hong Kong) 08 - xiaohe",
-      "server": "a72467d5-tpneo0-u0aht1-1rz5s.nw4.hyhuawei.com",
+      "server": "78a05dda-tpneo0-tzzpok-1sllg.nw4.hyhuawei.com",
       "server_port": 443,
       "up_mbps": 100,
       "down_mbps": 100,
-      "password": "40e084d6-0316-11f0-90e2-f23c913c8d2b",
+      "password": "d6e1207c-f41a-11ef-9495-f23c91cfbbc9",
       "tls": {
         "enabled": true,
-        "server_name": "a72467d5-tpneo0-u0aht1-1rz5s.nw4.hyhuawei.com",
+        "server_name": "78a05dda-tpneo0-tzzpok-1sllg.nw4.hyhuawei.com",
+        "insecure": true,
+        "alpn": [
+          "h3"
+        ]
+      }
+    },
+    {
+      "type": "hysteria2",
+      "tag": "🇭🇰 中国香港 (Hong Kong) 09 - xiaohe",
+      "server": "75a08777-tmm5c0-ttxkqc-e06r.nw4.hyhuawei.com",
+      "server_port": 443,
+      "up_mbps": 100,
+      "down_mbps": 100,
+      "password": "861726bb-c61a-b0e0-99fa-5ddfdcf21902",
+      "tls": {
+        "enabled": true,
+        "server_name": "75a08777-tmm5c0-ttxkqc-e06r.nw4.hyhuawei.com",
         "insecure": true,
         "alpn": [
           "h3"
