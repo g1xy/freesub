@@ -41,14 +41,14 @@
     {
       "type": "hysteria2",
       "tag": "🇭🇰 中国香港 (Hong Kong) 01 (家宽) - xiaohe",
-      "server": "78a05dda-tpneo0-tzzpok-1sllg.nw4.hyhuawei.com",
+      "server": "07f4cef4-tpsyo0-tsvp7t-1kcpe.nw4.hyhuawei.com",
       "server_port": 443,
       "up_mbps": 100,
       "down_mbps": 100,
-      "password": "d6e1207c-f41a-11ef-9495-f23c91cfbbc9",
+      "password": "3f514ea2-4662-11ed-a8bf-f23c91cfbbc9",
       "tls": {
         "enabled": true,
-        "server_name": "78a05dda-tpneo0-tzzpok-1sllg.nw4.hyhuawei.com",
+        "server_name": "07f4cef4-tpsyo0-tsvp7t-1kcpe.nw4.hyhuawei.com",
         "insecure": true,
         "alpn": [
           "h3"
