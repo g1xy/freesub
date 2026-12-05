@@ -5,70 +5,70 @@ mode: rule
 log-level: info
 proxies:
 - name: 🇯🇵 日本 (Japan) 01 - xiaohe
-  server: 8.216.16.98
+  server: 8.216.9.41
   port: 5555
   udp: true
   type: ss
   cipher: aes-256-gcm
   password: '123456'
 - name: 🇯🇵 日本 (Japan) 02 - xiaohe
-  server: 8.216.0.168
-  port: 5555
+  server: 168.138.205.100
+  port: 53758
   udp: true
   type: ss
-  cipher: aes-256-gcm
-  password: '123456'
+  cipher: aes-128-gcm
+  password: Bwlqh7GcFB
 - name: 🇯🇵 日本 (Japan) 03 - xiaohe
-  server: 47.245.54.15
+  server: 8.211.130.59
   port: 5555
   udp: true
   type: ss
   cipher: aes-256-gcm
   password: '123456'
 - name: 🇯🇵 日本 (Japan) 04 - xiaohe
-  server: 47.245.40.193
+  server: 8.209.197.190
   port: 5555
   udp: true
   type: ss
   cipher: aes-256-gcm
   password: '123456'
 - name: 🇯🇵 日本 (Japan) 05 - xiaohe
-  server: 8.216.9.190
-  port: 5555
-  udp: true
-  type: ss
-  cipher: aes-256-gcm
-  password: '123456'
-- name: 🇯🇵 日本 (Japan) 06 - xiaohe
-  server: 8.209.221.90
-  port: 5555
-  udp: true
-  type: ss
-  cipher: aes-256-gcm
-  password: '123456'
-- name: 🇯🇵 日本 (Japan) 07 - xiaohe
   server: 8.209.253.213
   port: 5555
   udp: true
   type: ss
   cipher: aes-256-gcm
   password: '123456'
+- name: 🇯🇵 日本 (Japan) 06 - xiaohe
+  server: 47.74.49.154
+  port: 5555
+  udp: true
+  type: ss
+  cipher: aes-256-gcm
+  password: '123456'
+- name: 🇯🇵 日本 (Japan) 07 - xiaohe
+  server: 8.216.17.86
+  port: 6666
+  udp: true
+  type: ss
+  cipher: aes-256-gcm
+  password: '123456'
 - name: 🇯🇵 日本 (Japan) 08 - xiaohe
-  server: 47.91.2.13
+  server: 47.74.9.21
   port: 5555
   udp: true
   type: ss
   cipher: aes-256-gcm
   password: '123456'
 - name: 🇯🇵 日本 (Japan) 09 - xiaohe
-  server: 103.106.228.33
-  port: 17938
+  server: 8.209.199.75
+  port: 5555
   udp: true
   type: ss
-  cipher: aes-128-gcm
-  password: 2YhnADP7vEcr6f+FAtiZS7Fr801gbcX3
+  cipher: aes-256-gcm
+  password: '123456'
 - name: 🇯🇵 日本 (Japan) 10 - xiaohe
-  server: 8.216.9.151
+  server: 8.216.14.14
   port: 5555
   udp: true
   type: ss

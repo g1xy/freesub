@@ -12,42 +12,51 @@ proxies:
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
 - name: 🇺🇸 美国 (United States) 02 - xiaohe
-  server: 38.107.226.140
+  server: 185.230.230.18
   port: 19999
   udp: true
   type: ss
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
 - name: 🇺🇸 美国 (United States) 03 - xiaohe
-  server: 15.204.246.108
-  port: 8881
+  server: 172.111.38.72
+  port: 19999
   udp: true
   type: ss
   cipher: aes-256-gcm
-  password: kDWvXYZoTBcGkC4
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
 - name: 🇺🇸 美国 (United States) 04 - xiaohe
-  server: 38.107.226.5
-  port: 1270
+  server: 40.160.86.43
+  port: 8388
   udp: true
-  type: vmess
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: 0
-  cipher: auto
-  tls: true
-  skip-cert-verify: true
-  servername: xmfhlpy.com
+  type: ss
+  cipher: aes-256-gcm
+  password: itzvpn@321
 - name: 🇺🇸 美国 (United States) 05 - xiaohe
-  server: 172.111.38.246
-  port: 1270
+  server: 67.220.95.3
+  port: 18000
   udp: true
   type: vmess
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  uuid: f8c8dc3d-0d37-46b0-8b34-a7232882fcfe
   alterId: 0
   cipher: auto
-  tls: true
+  tls: false
   skip-cert-verify: true
-  servername: xmfhlpy.com
 - name: 🇺🇸 美国 (United States) 06 - xiaohe
+  server: 135.148.42.13
+  port: 8388
+  udp: true
+  type: ss
+  cipher: aes-256-gcm
+  password: itzvpn@321
+- name: 🇺🇸 美国 (United States) 07 - xiaohe
+  server: 108.181.133.138
+  port: 443
+  udp: true
+  type: ss
+  cipher: chacha20-ietf-poly1305
+  password: H12pAAJYL
+- name: 🇺🇸 美国 (United States) 08 - xiaohe
   server: 47.253.226.114
   port: 443
   udp: true
@@ -60,34 +69,28 @@ proxies:
     public-key: Svl81isn16RPAFnjtmYw7A6TPnsEPLHuYYaJht65Rzc
   servername: www.cloudflare.com
   client-fingerprint: chrome
-- name: 🇺🇸 美国 (United States) 07 - xiaohe
-  server: 135.148.42.13
-  port: 8388
-  udp: true
-  type: ss
-  cipher: aes-256-gcm
-  password: itzvpn@321
-- name: 🇺🇸 美国 (United States) 08 - xiaohe
-  server: 38.91.100.39
-  port: 19999
-  udp: true
-  type: ss
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
 - name: 🇺🇸 美国 (United States) 09 - xiaohe
-  server: 69.10.61.54
-  port: 18854
+  server: 67.220.95.49
+  port: 1270
   udp: true
-  type: ss
-  cipher: aes-128-gcm
-  password: Ec3+m3PsJxJrUQ7QZ5CLC90NV634egsE
+  type: vmess
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  tls: true
+  skip-cert-verify: true
+  servername: xmfhlpy.com
 - name: 🇺🇸 美国 (United States) 10 - xiaohe
-  server: 193.151.163.18
-  port: 19999
+  server: 38.107.226.5
+  port: 1270
   udp: true
-  type: ss
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  type: vmess
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  tls: true
+  skip-cert-verify: true
+  servername: xmfhlpy.com
 proxy-groups:
 - name: PROXIES
   type: select
