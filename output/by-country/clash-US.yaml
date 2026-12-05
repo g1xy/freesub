@@ -5,28 +5,28 @@ mode: rule
 log-level: info
 proxies:
 - name: 🇺🇸 美国 (United States) 01 - xiaohe
-  server: 67.220.73.247
-  port: 443
-  udp: true
-  type: ss
-  cipher: chacha20-ietf-poly1305
-  password: DGjtV63aPW3E
-- name: 🇺🇸 美国 (United States) 02 - xiaohe
-  server: 108.181.88.2
-  port: 443
-  udp: true
-  type: ss
-  cipher: chacha20-ietf-poly1305
-  password: 6yzcGxLalx0T
-- name: 🇺🇸 美国 (United States) 03 - xiaohe
-  server: 38.64.138.135
+  server: 45.86.51.18
   port: 19999
   udp: true
   type: ss
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+- name: 🇺🇸 美国 (United States) 02 - xiaohe
+  server: 38.107.226.140
+  port: 19999
+  udp: true
+  type: ss
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+- name: 🇺🇸 美国 (United States) 03 - xiaohe
+  server: 15.204.246.108
+  port: 8881
+  udp: true
+  type: ss
+  cipher: aes-256-gcm
+  password: kDWvXYZoTBcGkC4
 - name: 🇺🇸 美国 (United States) 04 - xiaohe
-  server: 38.64.138.135
+  server: 38.107.226.5
   port: 1270
   udp: true
   type: vmess
@@ -37,42 +37,52 @@ proxies:
   skip-cert-verify: true
   servername: xmfhlpy.com
 - name: 🇺🇸 美国 (United States) 05 - xiaohe
-  server: 216.106.178.169
-  port: 19999
+  server: 172.111.38.246
+  port: 1270
   udp: true
-  type: ss
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  type: vmess
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  tls: true
+  skip-cert-verify: true
+  servername: xmfhlpy.com
 - name: 🇺🇸 美国 (United States) 06 - xiaohe
-  server: 38.128.66.32
-  port: 19999
+  server: 47.253.226.114
+  port: 443
   udp: true
-  type: ss
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  type: vless
+  uuid: 055a1ce8-2a16-4a0d-a2c2-22826c9b2413
+  tls: true
+  skip-cert-verify: true
+  flow: xtls-rprx-vision
+  reality-opts:
+    public-key: Svl81isn16RPAFnjtmYw7A6TPnsEPLHuYYaJht65Rzc
+  servername: www.cloudflare.com
+  client-fingerprint: chrome
 - name: 🇺🇸 美国 (United States) 07 - xiaohe
-  server: 193.151.163.18
-  port: 19999
+  server: 135.148.42.13
+  port: 8388
   udp: true
   type: ss
   cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  password: itzvpn@321
 - name: 🇺🇸 美国 (United States) 08 - xiaohe
-  server: 38.121.43.18
+  server: 38.91.100.39
   port: 19999
   udp: true
   type: ss
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
 - name: 🇺🇸 美国 (United States) 09 - xiaohe
-  server: 15.204.247.244
-  port: 443
+  server: 69.10.61.54
+  port: 18854
   udp: true
   type: ss
-  cipher: aes-256-gcm
-  password: pKEW8JPByTVTLtM
+  cipher: aes-128-gcm
+  password: Ec3+m3PsJxJrUQ7QZ5CLC90NV634egsE
 - name: 🇺🇸 美国 (United States) 10 - xiaohe
-  server: 38.22.17.214
+  server: 193.151.163.18
   port: 19999
   udp: true
   type: ss
