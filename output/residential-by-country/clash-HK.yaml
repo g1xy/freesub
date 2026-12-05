@@ -5,22 +5,24 @@ mode: rule
 log-level: info
 proxies:
 - name: 🇭🇰 中国香港 (Hong Kong) 01 (家宽) - xiaohe
-  server: 02054244-tpsyo0-u1vxv2-v3c2.nw4.hyhuawei.com
+  server: 210.0.244.253
   port: 443
   udp: true
-  type: hysteria2
-  password: 5f091cbe-fb34-11ea-9777-f23c9164ca5d
-  sni: 02054244-tpsyo0-u1vxv2-v3c2.nw4.hyhuawei.com
-  alpn:
-  - h3
+  type: vless
+  uuid: 4f802645-ef89-4ad4-8bb9-92304a7dafe5
+  tls: true
   skip-cert-verify: true
+  reality-opts:
+    public-key: LoQ94tKxPFGwG_q9BaiNK8M4O0Hgal7ypDq_k7ViWk4
+  servername: cloudflare.com
+  client-fingerprint: chrome
 - name: 🇭🇰 中国香港 (Hong Kong) 02 (家宽) - xiaohe
-  server: 119.236.249.180
+  server: 07f4cef4-tpsyo0-tsvp7t-1kcpe.nw4.hyhuawei.com
   port: 443
   udp: true
   type: hysteria2
-  password: 28213b50-7ed5-11ee-add6-f23c91369f2d
-  sni: afff177b-tpneo0-tqgocx-1plv4.hk3.hyhuawei.com
+  password: 3f514ea2-4662-11ed-a8bf-f23c91cfbbc9
+  sni: 07f4cef4-tpsyo0-tsvp7t-1kcpe.nw4.hyhuawei.com
   alpn:
   - h3
   skip-cert-verify: true
