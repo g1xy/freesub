@@ -12,63 +12,63 @@ proxies:
   cipher: chacha20-ietf-poly1305
   password: 86d13a1c9e334f6b9e0373de70c51847
 - name: 🇯🇵 日本 (Japan) 02 - xiaohe
-  server: ipv4.ap-northeast-1.aws.proxy.moslb.com
-  port: 8087
+  server: 8.216.18.189
+  port: 5555
   udp: true
   type: ss
-  cipher: chacha20-ietf-poly1305
-  password: fuckfuckxjpgfw
+  cipher: aes-256-gcm
+  password: '123456'
 - name: 🇯🇵 日本 (Japan) 03 - xiaohe
-  server: 47.91.2.13
+  server: 8.216.3.160
   port: 5555
   udp: true
   type: ss
   cipher: aes-256-gcm
   password: '123456'
 - name: 🇯🇵 日本 (Japan) 04 - xiaohe
-  server: jpa.123069.xyz
-  port: 53758
-  udp: true
-  type: ss
-  cipher: aes-128-gcm
-  password: Bwlqh7GcFB
-- name: 🇯🇵 日本 (Japan) 05 - xiaohe
-  server: 103.115.18.88
-  port: 443
-  udp: true
-  type: ss
-  cipher: chacha20-ietf-poly1305
-  password: 0B3jjobcauNj7T9MQvjvls
-- name: 🇯🇵 日本 (Japan) 06 - xiaohe
-  server: 8.216.14.14
-  port: 5555
-  udp: true
-  type: ss
-  cipher: aes-256-gcm
-  password: '123456'
-- name: 🇯🇵 日本 (Japan) 07 - xiaohe
-  server: 8.216.9.41
-  port: 5555
-  udp: true
-  type: ss
-  cipher: aes-256-gcm
-  password: '123456'
-- name: 🇯🇵 日本 (Japan) 08 - xiaohe
-  server: 8.216.8.0
-  port: 5555
-  udp: true
-  type: ss
-  cipher: aes-256-gcm
-  password: '123456'
-- name: 🇯🇵 日本 (Japan) 09 - xiaohe
   server: 138.2.6.122
   port: 10001
   udp: true
   type: ss
   cipher: aes-128-gcm
   password: Vk1Zid3Cjybl80vYCWPk/g==
+- name: 🇯🇵 日本 (Japan) 05 - xiaohe
+  server: 168.138.205.100
+  port: 53758
+  udp: true
+  type: ss
+  cipher: aes-128-gcm
+  password: Bwlqh7GcFB
+- name: 🇯🇵 日本 (Japan) 06 - xiaohe
+  server: 8.216.14.94
+  port: 5555
+  udp: true
+  type: ss
+  cipher: aes-256-gcm
+  password: '123456'
+- name: 🇯🇵 日本 (Japan) 07 - xiaohe
+  server: 8.216.8.84
+  port: 5555
+  udp: true
+  type: ss
+  cipher: aes-256-gcm
+  password: '123456'
+- name: 🇯🇵 日本 (Japan) 08 - xiaohe
+  server: 8.216.9.151
+  port: 5555
+  udp: true
+  type: ss
+  cipher: aes-256-gcm
+  password: '123456'
+- name: 🇯🇵 日本 (Japan) 09 - xiaohe
+  server: 8.216.17.52
+  port: 5555
+  udp: true
+  type: ss
+  cipher: aes-256-gcm
+  password: '123456'
 - name: 🇯🇵 日本 (Japan) 10 - xiaohe
-  server: 8.216.5.230
+  server: 8.209.245.25
   port: 5555
   udp: true
   type: ss
