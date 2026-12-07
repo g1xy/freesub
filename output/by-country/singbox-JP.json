@@ -59,15 +59,15 @@
     {
       "type": "shadowsocks",
       "tag": "🇯🇵 日本 (Japan) 01 - xiaohe",
-      "server": "172.237.13.73",
-      "server_port": 1080,
-      "method": "chacha20-ietf-poly1305",
-      "password": "86d13a1c9e334f6b9e0373de70c51847"
+      "server": "8.209.221.90",
+      "server_port": 5555,
+      "method": "aes-256-gcm",
+      "password": "123456"
     },
     {
       "type": "shadowsocks",
       "tag": "🇯🇵 日本 (Japan) 02 - xiaohe",
-      "server": "8.216.18.189",
+      "server": "8.216.15.30",
       "server_port": 5555,
       "method": "aes-256-gcm",
       "password": "123456"
@@ -75,7 +75,7 @@
     {
       "type": "shadowsocks",
       "tag": "🇯🇵 日本 (Japan) 03 - xiaohe",
-      "server": "8.216.3.160",
+      "server": "8.216.11.25",
       "server_port": 5555,
       "method": "aes-256-gcm",
       "password": "123456"
@@ -83,30 +83,14 @@
     {
       "type": "shadowsocks",
       "tag": "🇯🇵 日本 (Japan) 04 - xiaohe",
-      "server": "138.2.6.122",
-      "server_port": 10001,
-      "method": "aes-128-gcm",
-      "password": "Vk1Zid3Cjybl80vYCWPk/g=="
-    },
-    {
-      "type": "shadowsocks",
-      "tag": "🇯🇵 日本 (Japan) 05 - xiaohe",
-      "server": "168.138.205.100",
-      "server_port": 53758,
-      "method": "aes-128-gcm",
-      "password": "Bwlqh7GcFB"
-    },
-    {
-      "type": "shadowsocks",
-      "tag": "🇯🇵 日本 (Japan) 06 - xiaohe",
-      "server": "8.216.14.94",
+      "server": "8.216.15.46",
       "server_port": 5555,
       "method": "aes-256-gcm",
       "password": "123456"
     },
     {
       "type": "shadowsocks",
-      "tag": "🇯🇵 日本 (Japan) 07 - xiaohe",
+      "tag": "🇯🇵 日本 (Japan) 05 - xiaohe",
       "server": "8.216.8.84",
       "server_port": 5555,
       "method": "aes-256-gcm",
@@ -114,16 +98,32 @@
     },
     {
       "type": "shadowsocks",
-      "tag": "🇯🇵 日本 (Japan) 08 - xiaohe",
-      "server": "8.216.9.151",
+      "tag": "🇯🇵 日本 (Japan) 06 - xiaohe",
+      "server": "8.216.6.223",
       "server_port": 5555,
       "method": "aes-256-gcm",
       "password": "123456"
     },
     {
       "type": "shadowsocks",
+      "tag": "🇯🇵 日本 (Japan) 07 - xiaohe",
+      "server": "8.216.15.55",
+      "server_port": 5555,
+      "method": "aes-256-gcm",
+      "password": "123456"
+    },
+    {
+      "type": "shadowsocks",
+      "tag": "🇯🇵 日本 (Japan) 08 - xiaohe",
+      "server": "172.237.13.73",
+      "server_port": 1080,
+      "method": "chacha20-ietf-poly1305",
+      "password": "86d13a1c9e334f6b9e0373de70c51847"
+    },
+    {
+      "type": "shadowsocks",
       "tag": "🇯🇵 日本 (Japan) 09 - xiaohe",
-      "server": "8.216.17.52",
+      "server": "8.216.17.19",
       "server_port": 5555,
       "method": "aes-256-gcm",
       "password": "123456"
@@ -131,7 +131,7 @@
     {
       "type": "shadowsocks",
       "tag": "🇯🇵 日本 (Japan) 10 - xiaohe",
-      "server": "8.209.245.25",
+      "server": "8.216.8.135",
       "server_port": 5555,
       "method": "aes-256-gcm",
       "password": "123456"
