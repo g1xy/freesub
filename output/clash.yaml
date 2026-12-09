@@ -12,6 +12,39 @@ proxies:
   cipher: chacha20-ietf-poly1305
   password: woHsND8gRnonokyrw9G0NjfOvmd5IWpsEZZWKfHY2jM
 - name: 🇭🇰 中国香港 (Hong Kong) 02 - xiaohe
+  server: 154.64.249.76
+  port: 443
+  udp: true
+  type: vless
+  uuid: 906814df-0fa2-4c20-b061-d5c1a2131bdb
+  tls: true
+  skip-cert-verify: true
+  flow: xtls-rprx-vision
+  servername: liangyan.top
+- name: 🇭🇰 中国香港 (Hong Kong) 03 - xiaohe
+  server: 8.217.1.203
+  port: 8443
+  udp: true
+  type: vless
+  uuid: 8b17beac-b143-447d-aa68-14cbb121a602
+  tls: true
+  skip-cert-verify: true
+  flow: xtls-rprx-vision
+  reality-opts:
+    public-key: 74P0QFvaK6B13rHsxR_t0lqRlg4YLuORD4VaHr5Jd38
+  servername: www.apple.com
+  client-fingerprint: chrome
+- name: 🇭🇰 中国香港 (Hong Kong) 04 - xiaohe
+  server: 31.57.248.176
+  port: 50160
+  udp: true
+  type: hysteria2
+  password: b0917015b656b3dd2286b5633af0c5c1
+  sni: 31.57.248.176
+  alpn:
+  - h3
+  skip-cert-verify: true
+- name: 🇭🇰 中国香港 (Hong Kong) 05 - xiaohe
   server: 202.146.222.54
   port: 443
   udp: true
@@ -21,34 +54,44 @@ proxies:
   alpn:
   - h3
   skip-cert-verify: true
-- name: 🇭🇰 中国香港 (Hong Kong) 03 - xiaohe
-  server: 202.146.222.89
-  port: 443
-  udp: true
-  type: hysteria2
-  password: H7mP2xY9kJ4nQ8wR5tF6vB3z
-  sni: https%3a%2f%2ft.me%2fclashv8%f0%9f%87%a8%f0%9f%87%b3
-  alpn:
-  - h3
-  skip-cert-verify: true
-- name: 🇭🇰 中国香港 (Hong Kong) 04 - xiaohe
+- name: 🇭🇰 中国香港 (Hong Kong) 06 - xiaohe
   server: 202.146.222.174
   port: 443
   udp: true
   type: hysteria2
   password: H7mP2xY9kJ4nQ8wR5tF6vB3z
-  sni: 'off'
+  sni: https://t.me/wangcai2🇨🇳
   alpn:
   - h3
   skip-cert-verify: true
-- name: 🇭🇰 中国香港 (Hong Kong) 05 - xiaohe
+- name: 🇭🇰 中国香港 (Hong Kong) 07 - xiaohe
+  server: 202.146.222.89
+  port: 443
+  udp: true
+  type: hysteria2
+  password: H7mP2xY9kJ4nQ8wR5tF6vB3z
+  sni: t.me
+  alpn:
+  - h3
+  skip-cert-verify: true
+- name: 🇭🇰 中国香港 (Hong Kong) 08 - xiaohe
+  server: 202.146.222.29
+  port: 443
+  udp: true
+  type: hysteria2
+  password: H7mP2xY9kJ4nQ8wR5tF6vB3z
+  sni: https://t.me/wangcai2рҹүҹү
+  alpn:
+  - h3
+  skip-cert-verify: true
+- name: 🇭🇰 中国香港 (Hong Kong) 09 - xiaohe
   server: 213.176.92.148
   port: 40647
   udp: true
   type: ss
   cipher: aes-256-gcm
   password: DgMywXKqojHXeuXY8hOJaYGPFcjweCIJeD5cdg/cUUY=
-- name: 🇭🇰 中国香港 (Hong Kong) 06 - xiaohe
+- name: 🇭🇰 中国香港 (Hong Kong) 10 - xiaohe
   server: 156.226.168.221
   port: 35193
   udp: true
@@ -61,107 +104,8 @@ proxies:
     public-key: d_pn_DMaIxhCkNh80h0Mc7nP94hrlN--I8liOIREDxE
   servername: www.apple.com
   client-fingerprint: chrome
-- name: 🇭🇰 中国香港 (Hong Kong) 07 - xiaohe
-  server: 202.146.222.29
-  port: 443
-  udp: true
-  type: hysteria2
-  password: H7mP2xY9kJ4nQ8wR5tF6vB3z
-  sni: https://t.me/wangcai2≡ƒç
-  alpn:
-  - h3
-  skip-cert-verify: true
-- name: 🇭🇰 中国香港 (Hong Kong) 08 - xiaohe
-  server: 156.245.232.239
-  port: 35043
-  udp: true
-  type: vmess
-  uuid: b15e481d-17e4-41a8-84c2-23d4f0514d9a
-  alterId: 0
-  cipher: auto
-  tls: false
-  skip-cert-verify: true
-  network: ws
-  ws-opts:
-    path: /
-- name: 🇭🇰 中国香港 (Hong Kong) 09 - xiaohe
-  server: 31.57.248.176
-  port: 50160
-  udp: true
-  type: hysteria2
-  password: b0917015b656b3dd2286b5633af0c5c1
-  sni: www.bing.com%23%e9%a6%83%e5%9a%9f%e9%a6%83%e5%9a%a2%7chk%7c%40wxgqlfx%7c147
-  alpn:
-  - h3
-  skip-cert-verify: true
-- name: 🇭🇰 中国香港 (Hong Kong) 10 - xiaohe
-  server: 154.64.249.76
-  port: 443
-  udp: true
-  type: vless
-  uuid: 906814df-0fa2-4c20-b061-d5c1a2131bdb
-  tls: true
-  skip-cert-verify: true
-  flow: xtls-rprx-vision
-  servername: liangyan.top
 - name: 🇺🇸 美国 (United States) 11 - xiaohe
-  server: 23.150.152.38
-  port: 19999
-  udp: true
-  type: ss
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-- name: 🇺🇸 美国 (United States) 12 - xiaohe
-  server: 67.209.189.197
-  port: 443
-  udp: true
-  type: ss
-  cipher: chacha20-ietf-poly1305
-  password: Srkt67-Rebuild-2026
-- name: 🇺🇸 美国 (United States) 13 - xiaohe
-  server: 173.244.56.9
-  port: 443
-  udp: true
-  type: ss
-  cipher: aes-128-gcm
-  password: shadowsocks
-- name: 🇺🇸 美国 (United States) 14 - xiaohe
-  server: 38.145.220.193
-  port: 443
-  udp: true
-  type: vless
-  uuid: 07a4351f-f5c8-4739-b70a-f76c08c9c9a0
-  tls: true
-  skip-cert-verify: true
-  flow: xtls-rprx-vision
-  reality-opts:
-    public-key: vVI2d7f6Kor_qq5G9dj9Mgl3uzN0aN9EVndPbP3y5GY
-  servername: www.cloudflare.com
-  client-fingerprint: firefox
-- name: 🇺🇸 美国 (United States) 15 - xiaohe
-  server: 174.136.207.62
-  port: 8880
-  udp: true
-  type: vmess
-  uuid: ca99c752-b395-4198-a5d8-2f277f69460b
-  alterId: 0
-  cipher: auto
-  tls: false
-  skip-cert-verify: true
-  network: ws
-  ws-opts:
-    path: ca99c752-b395-4198-a5d8-2f277f69460b-vm
-    headers:
-      Host: www.bing.com
-- name: 🇺🇸 美国 (United States) 16 - xiaohe
-  server: 173.244.56.6
-  port: 443
-  udp: true
-  type: ss
-  cipher: aes-128-gcm
-  password: shadowsocks
-- name: 🇺🇸 美国 (United States) 17 - xiaohe
-  server: 23.150.152.65
+  server: 38.143.66.142
   port: 1270
   udp: true
   type: vmess
@@ -171,118 +115,170 @@ proxies:
   tls: true
   skip-cert-verify: true
   servername: xmfhlpy.com
+- name: 🇺🇸 美国 (United States) 12 - xiaohe
+  server: 38.143.66.146
+  port: 19999
+  udp: true
+  type: ss
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+- name: 🇺🇸 美国 (United States) 13 - xiaohe
+  server: 15.204.97.216
+  port: 23576
+  udp: true
+  type: vless
+  uuid: 48ff2b70-e180-582f-8866-d9a2edeed5f5
+  tls: true
+  skip-cert-verify: true
+  flow: xtls-rprx-vision
+  reality-opts:
+    public-key: 1y5h2FGWKXTJ9xLPCqPo6Mw7RxoZzh6fGkEQKNxpZ3s
+  servername: fuck.rkn
+  client-fingerprint: chrome
+- name: 🇺🇸 美国 (United States) 14 - xiaohe
+  server: 15.204.97.219
+  port: 23576
+  udp: true
+  type: vless
+  uuid: 48ff2b70-e180-582f-8866-d9a2edeed5f5
+  tls: true
+  skip-cert-verify: true
+  flow: xtls-rprx-vision
+  reality-opts:
+    public-key: 1y5h2FGWKXTJ9xLPCqPo6Mw7RxoZzh6fGkEQKNxpZ3s
+  servername: fuck.rkn
+  client-fingerprint: chrome
+- name: 🇺🇸 美国 (United States) 15 - xiaohe
+  server: 137.184.89.151
+  port: 19999
+  udp: true
+  type: ss
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+- name: 🇺🇸 美国 (United States) 16 - xiaohe
+  server: 169.197.142.22
+  port: 18000
+  udp: true
+  type: vmess
+  uuid: f8c8dc3d-0d37-46b0-8b34-a7232882fcfe
+  alterId: 0
+  cipher: auto
+  tls: false
+  skip-cert-verify: true
+- name: 🇺🇸 美国 (United States) 17 - xiaohe
+  server: 108.181.9.202
+  port: 443
+  udp: true
+  type: ss
+  cipher: chacha20-ietf-poly1305
+  password: G5p6ww4o67HB
 - name: 🇺🇸 美国 (United States) 18 - xiaohe
-  server: 95.215.201.18
+  server: 23.150.152.38
   port: 19999
   udp: true
   type: ss
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
 - name: 🇺🇸 美国 (United States) 19 - xiaohe
-  server: 154.9.249.77
-  port: 20244
+  server: 64.81.35.177
+  port: 10470
   udp: true
   type: vmess
-  uuid: b085d8e6-42c1-4d24-9d88-f55ec5b68842
+  uuid: 59593319-fa95-426a-de90-ecede7896332
   alterId: 0
   cipher: auto
   tls: false
   skip-cert-verify: true
-  network: ws
-  ws-opts:
-    path: /b085d8e6
-    headers:
-      Host: 154.9.249.77
 - name: 🇺🇸 美国 (United States) 20 - xiaohe
-  server: 38.76.150.108
-  port: 36712
+  server: 95.215.201.18
+  port: 19999
   udp: true
-  type: hysteria2
-  password: AIcYjw5Oc9Rrrr9SGDUBbBIC
-  sni: 38.76.150.108
-  alpn:
-  - h3
-  skip-cert-verify: true
+  type: ss
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
 - name: 🇯🇵 日本 (Japan) 21 - xiaohe
-  server: 8.216.8.0
-  port: 5555
-  udp: true
-  type: ss
-  cipher: aes-256-gcm
-  password: '123456'
-- name: 🇯🇵 日本 (Japan) 22 - xiaohe
-  server: 8.216.8.176
-  port: 5555
-  udp: true
-  type: ss
-  cipher: aes-256-gcm
-  password: '123456'
-- name: 🇯🇵 日本 (Japan) 23 - xiaohe
-  server: 47.74.9.21
-  port: 5555
-  udp: true
-  type: ss
-  cipher: aes-256-gcm
-  password: '123456'
-- name: 🇯🇵 日本 (Japan) 24 - xiaohe
   server: 8.216.16.102
   port: 5555
   udp: true
   type: ss
   cipher: aes-256-gcm
   password: '123456'
+- name: 🇯🇵 日本 (Japan) 22 - xiaohe
+  server: 8.209.249.190
+  port: 5555
+  udp: true
+  type: ss
+  cipher: aes-256-gcm
+  password: '123456'
+- name: 🇯🇵 日本 (Japan) 23 - xiaohe
+  server: 47.74.27.11
+  port: 5555
+  udp: true
+  type: ss
+  cipher: aes-256-gcm
+  password: '123456'
+- name: 🇯🇵 日本 (Japan) 24 - xiaohe
+  server: 8.211.128.146
+  port: 5555
+  udp: true
+  type: ss
+  cipher: aes-256-gcm
+  password: '123456'
 - name: 🇯🇵 日本 (Japan) 25 - xiaohe
-  server: 8.216.15.55
-  port: 5555
-  udp: true
-  type: ss
-  cipher: aes-256-gcm
-  password: '123456'
-- name: 🇯🇵 日本 (Japan) 26 - xiaohe
-  server: 8.209.197.190
-  port: 5555
-  udp: true
-  type: ss
-  cipher: aes-256-gcm
-  password: '123456'
-- name: 🇯🇵 日本 (Japan) 27 - xiaohe
-  server: 8.211.174.60
-  port: 5555
-  udp: true
-  type: ss
-  cipher: aes-256-gcm
-  password: '123456'
-- name: 🇯🇵 日本 (Japan) 28 - xiaohe
   server: 8.216.17.19
   port: 5555
   udp: true
   type: ss
   cipher: aes-256-gcm
   password: '123456'
+- name: 🇯🇵 日本 (Japan) 26 - xiaohe
+  server: 8.209.221.90
+  port: 5555
+  udp: true
+  type: ss
+  cipher: aes-256-gcm
+  password: '123456'
+- name: 🇯🇵 日本 (Japan) 27 - xiaohe
+  server: 47.74.24.29
+  port: 5555
+  udp: true
+  type: ss
+  cipher: aes-256-gcm
+  password: '123456'
+- name: 🇯🇵 日本 (Japan) 28 - xiaohe
+  server: 8.216.7.48
+  port: 5555
+  udp: true
+  type: ss
+  cipher: aes-256-gcm
+  password: '123456'
 - name: 🇯🇵 日本 (Japan) 29 - xiaohe
-  server: 8.216.9.190
+  server: 8.216.9.154
   port: 5555
   udp: true
   type: ss
   cipher: aes-256-gcm
   password: '123456'
 - name: 🇯🇵 日本 (Japan) 30 - xiaohe
-  server: 47.74.18.249
+  server: 8.216.4.158
   port: 5555
   udp: true
   type: ss
   cipher: aes-256-gcm
   password: '123456'
-- name: 🇰🇷 韩国 (South Korea) 31 - xiaohe
-  server: 129.154.61.196
-  port: 800
+- name: 🇰🇷 韩国 (South Korea) 31 (家宽) - xiaohe
+  server: bbwhgwlbcbg.jiedddym.com
+  port: 46055
   udp: true
-  type: vmess
-  uuid: a915b1d6-cf28-4dc8-e4b4-e09c48c37ec0
-  alterId: 0
-  cipher: auto
-  tls: false
+  type: vless
+  uuid: b59b6535-5309-4646-b2ee-b57ed5519c56
+  tls: true
   skip-cert-verify: true
+  flow: xtls-rprx-vision
+  reality-opts:
+    public-key: Cp7TKdme39Ef-MAmZxJJthMbX8YHC2PdDgwnnUAEimQ
+  servername: fastcdn.hoyoverse.com
+  client-fingerprint: ios
 - name: 🇰🇷 韩国 (South Korea) 32 - xiaohe
   server: 132.226.226.189
   port: 50160
@@ -294,16 +290,61 @@ proxies:
   - h3
   skip-cert-verify: true
 - name: 🇰🇷 韩国 (South Korea) 33 - xiaohe
-  server: 152.67.200.82
-  port: 50160
+  server: 129.154.61.196
+  port: 800
+  udp: true
+  type: vmess
+  uuid: a915b1d6-cf28-4dc8-e4b4-e09c48c37ec0
+  alterId: 0
+  cipher: auto
+  tls: false
+  skip-cert-verify: true
+- name: 🇰🇷 韩国 (South Korea) 34 - xiaohe
+  server: 203.227.191.97
+  port: 443
+  udp: true
+  type: vless
+  uuid: a816c16c-e49c-4504-b57c-8b984ba79c65
+  tls: true
+  skip-cert-verify: true
+  flow: xtls-rprx-vision
+  reality-opts:
+    public-key: Q_N-kqitydYrE6X3Z4luYHH2YFpE1aIK8sd9hcOP03w
+  servername: www.apple.com
+  client-fingerprint: safari
+- name: 🇰🇷 韩国 (South Korea) 35 - xiaohe
+  server: 152.70.237.123
+  port: 2053
   udp: true
   type: hysteria2
-  password: 3d7634af8cb2c6cb4bac1c0efad8b43d
-  sni: 152.67.200.82
+  password: maintell
+  sni: bing.comsocks5://152.70.237.238:3128
   alpn:
   - h3
   skip-cert-verify: true
-- name: 🇰🇷 韩国 (South Korea) 34 - xiaohe
+- name: 🇰🇷 韩国 (South Korea) 36 - xiaohe
+  server: kr.kefenhuimin.com
+  port: 9001
+  udp: true
+  type: vless
+  uuid: dda82e57-02c8-4d0b-9c6c-c2945e5509e5
+  tls: true
+  skip-cert-verify: true
+  reality-opts:
+    public-key: Ep_RxUq0kSY2xhXtVRHJNQPgl3V_T4UGhTzOYXVPQEk
+  servername: www.apple.com
+  client-fingerprint: random
+- name: 🇰🇷 韩国 (South Korea) 37 - xiaohe
+  server: 152.69.231.175
+  port: 50160
+  udp: true
+  type: hysteria2
+  password: 1beb216e3f60aea9555dae60d219a5ca
+  sni: 152.69.231.175
+  alpn:
+  - h3
+  skip-cert-verify: true
+- name: 🇰🇷 韩国 (South Korea) 38 - xiaohe
   server: 151.245.106.49
   port: 2053
   udp: true
@@ -314,56 +355,27 @@ proxies:
   reality-opts:
     public-key: x5_irOppHeO29eglqk9Nia4vHuYNEtzl6hSaSJlG_nY
   servername: www.cloudflare.com
-  client-fingerprint: ios
-- name: 🇰🇷 韩国 (South Korea) 35 - xiaohe
-  server: 152.70.237.123
-  port: 2053
+  client-fingerprint: firefox
+- name: 🇰🇷 韩国 (South Korea) 39 - xiaohe
+  server: 152.67.200.82
+  port: 50160
   udp: true
   type: hysteria2
-  password: maintell
-  sni: bing.comsocks5%3a%2f%2f152.70.237.238%3a3128
+  password: 3d7634af8cb2c6cb4bac1c0efad8b43d
+  sni: vk.com
   alpn:
   - h3
   skip-cert-verify: true
-- name: 🇰🇷 韩国 (South Korea) 36 - xiaohe
+- name: 🇰🇷 韩国 (South Korea) 40 - xiaohe
   server: 152-69-231-175.liao.kdns.fr
   port: 50160
   udp: true
   type: hysteria2
   password: 1beb216e3f60aea9555dae60d219a5ca
-  sni: 127.0.0.1
+  sni: 152-69-231-175.liao.kdns.fr
   alpn:
   - h3
   skip-cert-verify: true
-- name: 🇰🇷 韩国 (South Korea) 37 - xiaohe
-  server: 211.233.33.228
-  port: 8388
-  udp: true
-  type: ss
-  cipher: aes-256-gcm
-  password: qpowi_vip_tunnel_2026_secure
-- name: 🇰🇷 韩国 (South Korea) 38 - xiaohe
-  server: 132.145.80.230
-  port: 80
-  udp: true
-  type: vmess
-  uuid: 5155860e-d07d-46c3-9128-3afbd84626c7
-  alterId: 0
-  cipher: auto
-  tls: false
-  skip-cert-verify: true
-  network: ws
-  ws-opts:
-    path: /cctv13.m3u8
-    headers:
-      Host: 132.145.80.230
-- name: 🇰🇷 韩国 (South Korea) 39 - xiaohe
-  server: 203.236.144.48
-  port: 8388
-  udp: true
-  type: ss
-  cipher: aes-256-gcm
-  password: NekoClaudeKorean2026!
 proxy-groups:
 - name: PROXIES
   type: select
@@ -399,7 +411,7 @@ proxy-groups:
   - 🇯🇵 日本 (Japan) 28 - xiaohe
   - 🇯🇵 日本 (Japan) 29 - xiaohe
   - 🇯🇵 日本 (Japan) 30 - xiaohe
-  - 🇰🇷 韩国 (South Korea) 31 - xiaohe
+  - 🇰🇷 韩国 (South Korea) 31 (家宽) - xiaohe
   - 🇰🇷 韩国 (South Korea) 32 - xiaohe
   - 🇰🇷 韩国 (South Korea) 33 - xiaohe
   - 🇰🇷 韩国 (South Korea) 34 - xiaohe
@@ -408,6 +420,7 @@ proxy-groups:
   - 🇰🇷 韩国 (South Korea) 37 - xiaohe
   - 🇰🇷 韩国 (South Korea) 38 - xiaohe
   - 🇰🇷 韩国 (South Korea) 39 - xiaohe
+  - 🇰🇷 韩国 (South Korea) 40 - xiaohe
 - name: AUTO
   type: url-test
   url: https://www.google.com/generate_204
@@ -443,7 +456,7 @@ proxy-groups:
   - 🇯🇵 日本 (Japan) 28 - xiaohe
   - 🇯🇵 日本 (Japan) 29 - xiaohe
   - 🇯🇵 日本 (Japan) 30 - xiaohe
-  - 🇰🇷 韩国 (South Korea) 31 - xiaohe
+  - 🇰🇷 韩国 (South Korea) 31 (家宽) - xiaohe
   - 🇰🇷 韩国 (South Korea) 32 - xiaohe
   - 🇰🇷 韩国 (South Korea) 33 - xiaohe
   - 🇰🇷 韩国 (South Korea) 34 - xiaohe
@@ -452,5 +465,6 @@ proxy-groups:
   - 🇰🇷 韩国 (South Korea) 37 - xiaohe
   - 🇰🇷 韩国 (South Korea) 38 - xiaohe
   - 🇰🇷 韩国 (South Korea) 39 - xiaohe
+  - 🇰🇷 韩国 (South Korea) 40 - xiaohe
 rules:
 - MATCH,PROXIES
