@@ -1,205 +1,208 @@
 {
-  "generated_at": "2026-12-12T00:39:07+00:00",
+  "generated_at": "2026-12-12T06:41:14+00:00",
   "counts": {
-    "alive": 32,
+    "alive": 36,
     "residential": 0,
     "countries": 4,
-    "dropped_total": 6379
+    "dropped_total": 7895
   },
   "protocols": {
-    "vmess": 10,
+    "ss": 10,
+    "vmess": 9,
+    "hysteria2": 8,
     "vless": 8,
-    "ss": 8,
-    "hysteria2": 4,
-    "trojan": 2
+    "trojan": 1
   },
   "countries": {
-    "HK": 10,
     "US": 10,
     "JP": 10,
-    "KR": 2
+    "HK": 9,
+    "KR": 7
   },
   "residential_countries": {},
   "quota": {
     "HK": {
       "target": 10,
-      "available": 10,
-      "selected": 10,
+      "available": 9,
+      "selected": 9,
       "residential": 0
     },
     "US": {
       "target": 10,
-      "available": 120,
+      "available": 151,
       "selected": 10,
       "residential": 0
     },
     "JP": {
       "target": 10,
-      "available": 29,
+      "available": 54,
       "selected": 10,
       "residential": 0
     },
     "KR": {
       "target": 10,
-      "available": 2,
-      "selected": 2,
+      "available": 7,
+      "selected": 7,
       "residential": 0
     }
   },
   "delay_ms": {
-    "min": 27,
-    "p50": 466,
-    "p90": 1969,
-    "max": 4707
+    "min": 20,
+    "p50": 663,
+    "p90": 2027,
+    "max": 5959
   },
   "drop_reasons": {
-    "batch_config_invalid": 2644,
-    "probe_failed:ConnectionError": 1550,
-    "candidate_duplicated": 707,
-    "probe_failed:SSLError": 434,
-    "probe_failed:ReadTimeout": 182,
-    "classify_datacenter_asn": 116,
-    "quota_overflow:US": 110,
+    "batch_config_invalid": 2926,
+    "probe_failed:ConnectionError": 1590,
+    "candidate_duplicated": 1468,
+    "probe_failed:SSLError": 477,
+    "probe_failed:ReadTimeout": 199,
+    "classify_datacenter_asn": 169,
+    "quota_overflow:US": 141,
+    "batch_isolated_bad_node": 124,
+    "candidate_rejected:ss": 97,
     "quota_country_excluded:NL": 90,
-    "batch_isolated_bad_node": 87,
-    "candidate_rejected:ss": 69,
-    "sb_probe_failed:ConnectTimeout": 63,
-    "ss_cipher_unresolvable": 57,
-    "quota_country_excluded:DE": 32,
-    "quota_country_excluded:FR": 20,
-    "quota_overflow:JP": 19,
-    "quota_country_excluded:GB": 17,
-    "probe_no_confirmed_exit_ip": 16,
-    "classify_unconfirmed_exit": 16,
-    "sb_probe_failed:ConnectionError": 15,
-    "quota_country_excluded:SG": 13,
-    "quota_country_excluded:IT": 12,
+    "sb_probe_failed:ConnectTimeout": 68,
+    "ss_cipher_unresolvable": 55,
+    "probe_no_confirmed_exit_ip": 51,
+    "classify_unconfirmed_exit": 51,
+    "quota_country_excluded:DE": 50,
+    "quota_overflow:JP": 44,
+    "quota_country_excluded:SG": 30,
+    "quota_country_excluded:GB": 25,
+    "quota_country_excluded:FR": 25,
+    "sb_probe_failed:ConnectionError": 16,
+    "ss_unsupported_cipher:2022-blake3-chacha20-poly1305": 14,
+    "quota_country_excluded:SE": 13,
+    "quota_country_excluded:IT": 13,
+    "quota_country_excluded:CH": 11,
+    "quota_country_excluded:PL": 11,
     "quota_country_excluded:CA": 9,
-    "quota_country_excluded:PL": 8,
-    "quota_country_excluded:CH": 8,
+    "ss_unsupported_cipher:aes-256-cfb": 8,
+    "probe_delay_out_of_range": 7,
+    "quota_country_excluded:RU": 7,
+    "quota_country_excluded:FI": 7,
+    "ss_unsupported_cipher:rc4-md5": 6,
     "hy2_bad_structure": 6,
     "candidate_rejected:hysteria2": 6,
-    "candidate_rejected:vless": 6,
-    "quota_country_excluded:FI": 6,
+    "quota_country_excluded:TR": 6,
     "vless_invalid_uuid": 5,
-    "ss_unsupported_cipher:ywvzlteyoc1ny206c2hhzg93c29ja3m": 4,
-    "quota_country_excluded:SC": 4,
-    "ss_unsupported_cipher:2022-blake3-chacha20-poly1305": 3,
+    "candidate_rejected:vless": 5,
+    "ss_unsupported_cipher:2022-blake3-aes-256-gcm": 5,
+    "ss_unsupported_cipher:ywvzlteyoc1ny206c2hhzg93c29ja3m": 5,
+    "quota_country_excluded:IN": 5,
+    "quota_country_excluded:AT": 5,
+    "quota_country_excluded:SC": 5,
+    "quota_country_excluded:ES": 4,
+    "quota_country_excluded:KZ": 4,
+    "quota_country_excluded:TW": 4,
     "candidate_rejected:vmess": 3,
-    "quota_country_excluded:SE": 3,
-    "quota_country_excluded:RS": 3,
     "quota_country_excluded:ZA": 3,
-    "quota_country_excluded:HR": 3,
+    "quota_country_excluded:BG": 3,
+    "ss_unsupported_cipher:ywvzlti1ni1ny206axr6dnbuqdmymq": 2,
     "vmess_missing_address_or_id": 2,
-    "ss_unsupported_cipher:rc4-md5": 2,
-    "quota_country_excluded:AT": 2,
-    "quota_country_excluded:IL": 2,
-    "quota_country_excluded:BG": 2,
-    "quota_country_excluded:IN": 2,
+    "quota_country_excluded:LV": 2,
     "quota_country_excluded:AE": 2,
-    "quota_country_excluded:RU": 2,
-    "quota_country_excluded:TW": 2,
-    "quota_country_excluded:BR": 2,
-    "ss_unsupported_cipher:aes-256-cfb": 1,
-    "vmess_invalid_uuid": 1,
+    "quota_country_excluded:RO": 2,
+    "quota_country_excluded:IL": 2,
     "ss_unsupported_cipher:chacha20-poly1305": 1,
-    "vless_bad_structure": 1,
-    "ss_unsupported_cipher:ywvzlti1ni1ny206axr6dnbuqdmymq": 1,
-    "probe_delay_out_of_range": 1,
-    "quota_country_excluded:ES": 1,
-    "quota_country_excluded:RO": 1,
+    "vmess_invalid_uuid": 1,
+    "ss_bad_structure": 1,
+    "quota_country_excluded:BY": 1,
     "quota_country_excluded:OTHER": 1,
-    "quota_country_excluded:MD": 1
+    "quota_country_excluded:EE": 1,
+    "quota_country_excluded:BR": 1
   },
   "stages": {
-    "fetch_sec": 0.6,
-    "setup_sec": 2.8,
-    "probe_xray_sec": 1586.5,
-    "probe_singbox_sec": 16.8,
-    "classify_sec": 11.2,
+    "fetch_sec": 0.4,
+    "setup_sec": 2.1,
+    "probe_xray_sec": 1979.0,
+    "probe_singbox_sec": 18.7,
+    "classify_sec": 11.3,
     "export_sec": 0.0,
-    "total_sec": 1618.3
+    "total_sec": 2012.3
   },
   "sources": {
     "https://wild-cloud-9893.heleimail.workers.dev": {
       "total_success": 0,
-      "total_failure": 223,
-      "consecutive_failures": 223,
+      "total_failure": 224,
+      "consecutive_failures": 224,
       "last_node_count": 0,
       "last_error": "HTTP 404",
       "last_success_at": ""
     },
     "https://github.com/Au1rxx/free-vpn-subscriptions/raw/main/output/by-country/v2ray-base64-TW.txt": {
-      "total_success": 222,
+      "total_success": 223,
       "total_failure": 1,
       "consecutive_failures": 0,
-      "last_node_count": 1,
+      "last_node_count": 12,
       "last_error": "ConnectionError: HTTPSConnectionPool(host='github.com', port=443): Max retries exceeded with url: /Au1rxx/free-vpn-subscriptions/raw/main/output/by-country/v2ray-base64-TW.txt (Caused by ReadTimeoutEr",
-      "last_success_at": "2026-12-12T00:12:09+00:00"
+      "last_success_at": "2026-12-12T06:07:42+00:00"
     },
     "https://raw.githubusercontent.com/ShatakVPN/ConfigForge-V2Ray/main/configs/all.txt": {
-      "total_success": 223,
+      "total_success": 224,
       "total_failure": 0,
       "consecutive_failures": 0,
       "last_node_count": 721,
       "last_error": "",
-      "last_success_at": "2026-12-12T00:12:09+00:00"
+      "last_success_at": "2026-12-12T06:07:42+00:00"
     },
     "https://raw.githubusercontent.com/10ium/HiN-VPN/main/subscription/base64/mix": {
-      "total_success": 223,
+      "total_success": 224,
       "total_failure": 0,
       "consecutive_failures": 0,
-      "last_node_count": 652,
+      "last_node_count": 644,
       "last_error": "",
-      "last_success_at": "2026-12-12T00:12:09+00:00"
+      "last_success_at": "2026-12-12T06:07:42+00:00"
     },
     "https://raw.githubusercontent.com/10ium/telegram-configs-collector/main/protocols/hysteria": {
-      "total_success": 223,
+      "total_success": 224,
       "total_failure": 0,
       "consecutive_failures": 0,
       "last_node_count": 13,
       "last_error": "",
-      "last_success_at": "2026-12-12T00:12:09+00:00"
+      "last_success_at": "2026-12-12T06:07:42+00:00"
     },
     "https://raw.githubusercontent.com/10ium/telegram-configs-collector/main/security/tls": {
-      "total_success": 223,
+      "total_success": 224,
       "total_failure": 0,
       "consecutive_failures": 0,
       "last_node_count": 2114,
       "last_error": "",
-      "last_success_at": "2026-12-12T00:12:09+00:00"
+      "last_success_at": "2026-12-12T06:07:42+00:00"
     },
     "https://github.com/Au1rxx/free-vpn-subscriptions/raw/main/output/v2ray-base64.txt": {
-      "total_success": 222,
+      "total_success": 223,
       "total_failure": 1,
       "consecutive_failures": 0,
-      "last_node_count": 224,
+      "last_node_count": 1347,
       "last_error": "ConnectionError: HTTPSConnectionPool(host='github.com', port=443): Max retries exceeded with url: /Au1rxx/free-vpn-subscriptions/raw/main/output/v2ray-base64.txt (Caused by ReadTimeoutError(\"HTTPSConn",
-      "last_success_at": "2026-12-12T00:12:09+00:00"
+      "last_success_at": "2026-12-12T06:07:42+00:00"
     },
     "https://raw.githubusercontent.com/freefq/free/master/v2": {
-      "total_success": 223,
+      "total_success": 224,
       "total_failure": 0,
       "consecutive_failures": 0,
       "last_node_count": 15,
       "last_error": "",
-      "last_success_at": "2026-12-12T00:12:09+00:00"
+      "last_success_at": "2026-12-12T06:07:42+00:00"
     },
     "https://open.heleimail.workers.dev/": {
       "total_success": 0,
-      "total_failure": 223,
-      "consecutive_failures": 223,
+      "total_failure": 224,
+      "consecutive_failures": 224,
       "last_node_count": 0,
       "last_error": "HTTP 404",
       "last_success_at": ""
     },
     "https://www.ermao.net/sub/v2ray/ermao.net": {
-      "total_success": 223,
+      "total_success": 224,
       "total_failure": 0,
       "consecutive_failures": 0,
-      "last_node_count": 57,
+      "last_node_count": 54,
       "last_error": "",
-      "last_success_at": "2026-12-12T00:12:09+00:00"
+      "last_success_at": "2026-12-12T06:07:42+00:00"
     }
   }
 }
