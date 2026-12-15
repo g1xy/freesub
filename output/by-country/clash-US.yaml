@@ -5,32 +5,26 @@ mode: rule
 log-level: info
 proxies:
 - name: 🇺🇸 美国 (United States) 01 - xiaohe
-  server: 129.146.77.248
-  port: 39495
-  udp: true
-  type: vmess
-  uuid: f836c736-87fc-4fde-aabc-00857ecdff3e
-  alterId: 0
-  cipher: auto
-  tls: false
-  skip-cert-verify: true
-  network: ws
-  ws-opts:
-    path: /cctv13.m3u8
-- name: 🇺🇸 美国 (United States) 02 - xiaohe
   server: 108.181.9.202
   port: 443
   udp: true
   type: ss
   cipher: chacha20-ietf-poly1305
   password: G5p6ww4o67HB
-- name: 🇺🇸 美国 (United States) 03 - xiaohe
-  server: 173.244.56.6
+- name: 🇺🇸 美国 (United States) 02 - xiaohe
+  server: 173.244.56.9
   port: 443
   udp: true
   type: ss
   cipher: aes-128-gcm
   password: shadowsocks
+- name: 🇺🇸 美国 (United States) 03 - xiaohe
+  server: 23.150.152.38
+  port: 19999
+  udp: true
+  type: ss
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
 - name: 🇺🇸 美国 (United States) 04 - xiaohe
   server: 95.215.201.18
   port: 19999
@@ -52,26 +46,41 @@ proxies:
   servername: www.cloudflare.com
   client-fingerprint: chrome
 - name: 🇺🇸 美国 (United States) 06 - xiaohe
-  server: 23.150.152.38
+  server: 192.204.51.69
+  port: 37555
+  udp: true
+  type: vmess
+  uuid: 9fe7c766-6bb7-40b2-d53a-3f8209c11722
+  alterId: 0
+  cipher: auto
+  tls: false
+  skip-cert-verify: true
+  network: ws
+  ws-opts:
+    path: /
+- name: 🇺🇸 美国 (United States) 07 - xiaohe
+  server: 137.184.89.151
   port: 19999
   udp: true
   type: ss
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-- name: 🇺🇸 美国 (United States) 07 - xiaohe
-  server: 38.76.150.25
-  port: 443
-  udp: true
-  type: vless
-  uuid: 8d87ed9f-5bca-4414-ad98-34ed9ffc7c21
-  tls: true
-  skip-cert-verify: true
-  flow: xtls-rprx-vision
-  reality-opts:
-    public-key: R8irQvIV58UTtGbhyoIzctvFl9-Q6jW32FjVWffk2CA
-  servername: gateway.icloud.com
-  client-fingerprint: chrome
 - name: 🇺🇸 美国 (United States) 08 - xiaohe
+  server: 154.9.249.77
+  port: 20244
+  udp: true
+  type: vmess
+  uuid: b085d8e6-42c1-4d24-9d88-f55ec5b68842
+  alterId: 0
+  cipher: auto
+  tls: false
+  skip-cert-verify: true
+  network: ws
+  ws-opts:
+    path: /b085d8e6
+    headers:
+      Host: 154.9.249.77
+- name: 🇺🇸 美国 (United States) 09 - xiaohe
   server: 23.150.152.65
   port: 1270
   udp: true
@@ -82,25 +91,13 @@ proxies:
   tls: true
   skip-cert-verify: true
   servername: xmfhlpy.com
-- name: 🇺🇸 美国 (United States) 09 - xiaohe
-  server: 173.244.56.9
+- name: 🇺🇸 美国 (United States) 10 - xiaohe
+  server: 108.181.88.2
   port: 443
   udp: true
   type: ss
-  cipher: aes-128-gcm
-  password: shadowsocks
-- name: 🇺🇸 美国 (United States) 10 - xiaohe
-  server: 38.80.191.149
-  port: 8443
-  udp: true
-  type: vless
-  uuid: f448f3c8-65c9-47eb-acbb-b4ab47efd5f3
-  tls: true
-  skip-cert-verify: true
-  reality-opts:
-    public-key: tpkG9f00gC7PB6wsxkFobYtbEN3bUpR5PQSxEUiTsgE
-  servername: www.tesla.com
-  client-fingerprint: chrome
+  cipher: chacha20-ietf-poly1305
+  password: 6yzcGxLalx0T
 proxy-groups:
 - name: PROXIES
   type: select
