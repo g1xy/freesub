@@ -15,7 +15,7 @@ proxies:
   reality-opts:
     public-key: sHpcftFhtFlGhECuIQAzBTu2Cu2mrKF2Gs6rpSKIsUE
   servername: cloudflare.com
-  client-fingerprint: firefox
+  client-fingerprint: chrome
 - name: 🇯🇵 日本 (Japan) 02 (家宽) - xiaohe
   server: 216.144.233.50
   port: 23103
