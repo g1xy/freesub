@@ -5,6 +5,27 @@ mode: rule
 log-level: info
 proxies:
 - name: 🇰🇷 韩国 (South Korea) 01 - xiaohe
+  server: 141.164.37.134
+  port: 19999
+  udp: true
+  type: ss
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+- name: 🇰🇷 韩国 (South Korea) 02 - xiaohe
+  server: 158.247.233.85
+  port: 19999
+  udp: true
+  type: ss
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+- name: 🇰🇷 韩国 (South Korea) 03 - xiaohe
+  server: 141.164.34.105
+  port: 19999
+  udp: true
+  type: ss
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+- name: 🇰🇷 韩国 (South Korea) 04 - xiaohe
   server: 129.154.61.196
   port: 800
   udp: true
@@ -14,49 +35,19 @@ proxies:
   cipher: auto
   tls: false
   skip-cert-verify: true
-- name: 🇰🇷 韩国 (South Korea) 02 - xiaohe
-  server: 141.164.37.134
-  port: 19999
-  udp: true
-  type: ss
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-- name: 🇰🇷 韩国 (South Korea) 03 - xiaohe
-  server: 158.247.233.85
-  port: 19999
-  udp: true
-  type: ss
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-- name: 🇰🇷 韩国 (South Korea) 04 - xiaohe
-  server: 141.164.34.105
-  port: 19999
-  udp: true
-  type: ss
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
 - name: 🇰🇷 韩国 (South Korea) 05 - xiaohe
-  server: 152.69.231.175
-  port: 50160
+  server: 141.164.34.105
+  port: 1270
   udp: true
-  type: hysteria2
-  password: 1beb216e3f60aea9555dae60d219a5ca
-  sni: 'off'
-  alpn:
-  - h3
+  type: vmess
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  tls: true
   skip-cert-verify: true
+  servername: xmfhlpy.com
 - name: 🇰🇷 韩国 (South Korea) 06 - xiaohe
-  server: 103.115.109.49
-  port: 443
-  udp: true
-  type: hysteria2
-  password: H7mP2xY9kJ4nQ8wR5tF6vB3z
-  sni: https
-  alpn:
-  - h3
-  skip-cert-verify: true
-- name: 🇰🇷 韩国 (South Korea) 07 - xiaohe
-  server: 141.164.54.56
+  server: 158.247.233.85
   port: 11371
   udp: true
   type: vmess
@@ -66,7 +57,7 @@ proxies:
   tls: true
   skip-cert-verify: true
   servername: xmfhlpy.com
-- name: 🇰🇷 韩国 (South Korea) 08 - xiaohe
+- name: 🇰🇷 韩国 (South Korea) 07 - xiaohe
   server: 141.164.37.134
   port: 1270
   udp: true
@@ -77,8 +68,8 @@ proxies:
   tls: true
   skip-cert-verify: true
   servername: xmfhlpy.com
-- name: 🇰🇷 韩国 (South Korea) 09 - xiaohe
-  server: 158.247.233.85
+- name: 🇰🇷 韩国 (South Korea) 08 - xiaohe
+  server: 141.164.54.56
   port: 11371
   udp: true
   type: vmess
@@ -88,8 +79,8 @@ proxies:
   tls: true
   skip-cert-verify: true
   servername: xmfhlpy.com
-- name: 🇰🇷 韩国 (South Korea) 10 - xiaohe
-  server: 141.164.34.105
+- name: 🇰🇷 韩国 (South Korea) 09 - xiaohe
+  server: 158.247.225.206
   port: 1270
   udp: true
   type: vmess
@@ -113,7 +104,6 @@ proxy-groups:
   - 🇰🇷 韩国 (South Korea) 07 - xiaohe
   - 🇰🇷 韩国 (South Korea) 08 - xiaohe
   - 🇰🇷 韩国 (South Korea) 09 - xiaohe
-  - 🇰🇷 韩国 (South Korea) 10 - xiaohe
 - name: AUTO
   type: url-test
   url: https://www.google.com/generate_204
@@ -128,6 +118,5 @@ proxy-groups:
   - 🇰🇷 韩国 (South Korea) 07 - xiaohe
   - 🇰🇷 韩国 (South Korea) 08 - xiaohe
   - 🇰🇷 韩国 (South Korea) 09 - xiaohe
-  - 🇰🇷 韩国 (South Korea) 10 - xiaohe
 rules:
 - MATCH,PROXIES
