@@ -30,26 +30,17 @@ proxies:
   skip-cert-verify: true
   servername: xmfhlpy.com
 - name: 🇭🇰 中国香港 (Hong Kong) 04 - xiaohe
-  server: 156.226.168.118
-  port: 56045
-  udp: true
-  type: vless
-  uuid: d482e657-ef11-45d1-8fc9-1533a26ae35a
-  tls: true
-  skip-cert-verify: true
-  servername: 156.226.168.118
-- name: 🇭🇰 中国香港 (Hong Kong) 05 - xiaohe
   server: 151.247.44.6
   port: 11371
   udp: true
   type: vmess
   uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
   alterId: 0
-  cipher: auto
+  cipher: none
   tls: true
   skip-cert-verify: true
   servername: xmfhlpy.com
-- name: 🇭🇰 中国香港 (Hong Kong) 06 - xiaohe
+- name: 🇭🇰 中国香港 (Hong Kong) 05 - xiaohe
   server: 151.247.44.15
   port: 11371
   udp: true
@@ -60,17 +51,26 @@ proxies:
   tls: true
   skip-cert-verify: true
   servername: xmfhlpy.com
-- name: 🇭🇰 中国香港 (Hong Kong) 07 - xiaohe
-  server: 151.247.44.8
-  port: 1270
+- name: 🇭🇰 中国香港 (Hong Kong) 06 - xiaohe
+  server: 202.146.222.29
+  port: 443
   udp: true
-  type: vmess
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: 0
-  cipher: auto
-  tls: true
+  type: hysteria2
+  password: H7mP2xY9kJ4nQ8wR5tF6vB3z
+  sni: 202.146.222.29
+  alpn:
+  - h3
   skip-cert-verify: true
-  servername: xmfhlpy.com
+- name: 🇭🇰 中国香港 (Hong Kong) 07 - xiaohe
+  server: 202.146.222.89
+  port: 443
+  udp: true
+  type: hysteria2
+  password: H7mP2xY9kJ4nQ8wR5tF6vB3z
+  sni: https%253a%252f%252ft.me%252fclashv8
+  alpn:
+  - h3
+  skip-cert-verify: true
 - name: 🇭🇰 中国香港 (Hong Kong) 08 - xiaohe
   server: 87.83.171.8
   port: 1270
@@ -83,18 +83,18 @@ proxies:
   skip-cert-verify: true
   servername: xmfhlpy.com
 - name: 🇭🇰 中国香港 (Hong Kong) 09 - xiaohe
-  server: 151.247.44.7
-  port: 52014
+  server: 187.54.52.254
+  port: 15670
   udp: true
   type: vless
-  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  uuid: 601cb3b6-a056-40cb-a8fe-90832111fca2
   tls: true
   skip-cert-verify: true
   flow: xtls-rprx-vision
   reality-opts:
-    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
-  servername: cloudflare.com
-  client-fingerprint: random
+    public-key: V-qxCxy3KTQMAPQiZm638mbZXVpxVw1VOCUDcvLdY3Q
+  servername: www.lovelive-anime.jp
+  client-fingerprint: ios
 proxy-groups:
 - name: PROXIES
   type: select
