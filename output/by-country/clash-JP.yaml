@@ -5,79 +5,82 @@ mode: rule
 log-level: info
 proxies:
 - name: 🇯🇵 日本 (Japan) 01 - xiaohe
-  server: 84.247.155.196
+  server: 172.235.51.71
   port: 443
   udp: true
-  type: ss
-  cipher: aes-256-gcm
-  password: 3eOFeNssde7PYYMv
+  type: vless
+  uuid: 3c17ead6-201a-4fba-8246-6327b911a1be
+  tls: true
+  skip-cert-verify: true
+  servername: itunes.apple.com
+  network: ws
+  ws-opts:
+    path: /wsflow=
+    headers:
+      Host: itunes.apple.com
 - name: 🇯🇵 日本 (Japan) 02 - xiaohe
-  server: 8.216.18.173
-  port: 5555
+  server: 8.216.7.10
+  port: 6666
   udp: true
   type: ss
   cipher: aes-256-gcm
   password: '123456'
 - name: 🇯🇵 日本 (Japan) 03 - xiaohe
-  server: 163.8.44.9
-  port: 19999
+  server: 8.216.14.94
+  port: 5555
   udp: true
   type: ss
   cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  password: '123456'
 - name: 🇯🇵 日本 (Japan) 04 - xiaohe
-  server: 163.8.44.18
-  port: 19999
+  server: 8.216.11.25
+  port: 5555
   udp: true
   type: ss
   cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  password: '123456'
 - name: 🇯🇵 日本 (Japan) 05 - xiaohe
-  server: 8.216.14.14
+  server: 8.216.9.154
   port: 5555
   udp: true
   type: ss
   cipher: aes-256-gcm
   password: '123456'
 - name: 🇯🇵 日本 (Japan) 06 - xiaohe
-  server: 8.216.9.190
+  server: 8.216.8.185
   port: 5555
   udp: true
   type: ss
   cipher: aes-256-gcm
   password: '123456'
 - name: 🇯🇵 日本 (Japan) 07 - xiaohe
-  server: 185.184.223.135
-  port: 443
+  server: 8.211.154.126
+  port: 5555
   udp: true
-  type: hysteria2
-  password: 9df5fd4683520f3ca1b87bf140efd3e3
-  sni: 'off'
-  alpn:
-  - h3
-  skip-cert-verify: true
+  type: ss
+  cipher: aes-256-gcm
+  password: '123456'
 - name: 🇯🇵 日本 (Japan) 08 - xiaohe
-  server: 8.216.0.168
+  server: 47.74.18.249
   port: 5555
   udp: true
   type: ss
   cipher: aes-256-gcm
   password: '123456'
 - name: 🇯🇵 日本 (Japan) 09 - xiaohe
-  server: 84.247.155.196
-  port: 80
+  server: 8.216.18.189
+  port: 5555
   udp: true
   type: ss
   cipher: aes-256-gcm
-  password: 3eOFeNssde7PYYMv
+  password: '123456'
 - name: 🇯🇵 日本 (Japan) 10 - xiaohe
-  server: logical-kodiak.otter826.click
-  port: 443
+  server: 8.209.198.176
+  port: 5555
   udp: true
-  type: trojan
-  password: UX82473651
-  sni: logical-kodiak.otter826.click
-  skip-cert-verify: true
+  type: ss
+  cipher: aes-256-gcm
+  password: '123456'
 proxy-groups:
 - name: PROXIES
   type: select
