@@ -5,24 +5,21 @@ mode: rule
 log-level: info
 proxies:
 - name: 🇯🇵 日本 (Japan) 01 - xiaohe
-  server: 116.206.92.180
-  port: 443
-  udp: true
-  type: vmess
-  uuid: a7e26545-0fb8-4d50-94bc-3740d57a33e8
-  alterId: 0
-  cipher: auto
-  tls: false
-  skip-cert-verify: true
-- name: 🇯🇵 日本 (Japan) 02 - xiaohe
   server: 149.88.103.207
   port: 19999
   udp: true
   type: ss
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+- name: 🇯🇵 日本 (Japan) 02 - xiaohe
+  server: 8.216.9.15
+  port: 5555
+  udp: true
+  type: ss
+  cipher: aes-256-gcm
+  password: '123456'
 - name: 🇯🇵 日本 (Japan) 03 - xiaohe
-  server: 47.91.2.13
+  server: 8.216.9.42
   port: 5555
   udp: true
   type: ss
@@ -36,27 +33,45 @@ proxies:
   cipher: aes-256-gcm
   password: '123456'
 - name: 🇯🇵 日本 (Japan) 05 - xiaohe
-  server: 8.216.4.146
-  port: 5555
+  server: 8.216.7.10
+  port: 6666
   udp: true
   type: ss
   cipher: aes-256-gcm
   password: '123456'
 - name: 🇯🇵 日本 (Japan) 06 - xiaohe
-  server: 82.47.148.9
+  server: 82.47.148.18
   port: 19999
   udp: true
   type: ss
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
 - name: 🇯🇵 日本 (Japan) 07 - xiaohe
-  server: 163.8.44.9
-  port: 19999
+  server: 140.245.91.236
+  port: 52923
   udp: true
-  type: ss
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  type: vless
+  uuid: f6c628d0-209d-48cd-bf99-627e96138b8e
+  tls: false
+  skip-cert-verify: true
+  network: ws
+  ws-opts:
+    path: /
 - name: 🇯🇵 日本 (Japan) 08 - xiaohe
+  server: 38.207.136.179
+  port: 443
+  udp: true
+  type: vless
+  uuid: aadf7985-9cc4-456b-b8ec-7cdd7d5f11a6
+  tls: true
+  skip-cert-verify: true
+  flow: xtls-rprx-vision
+  reality-opts:
+    public-key: qU5Hj4zl68gH-PoXoM8mFW0Ow0HT0xbxsbwgk5aQ0Co
+    short-id: e60808a5876b245d
+  servername: www.apple.com
+  client-fingerprint: firefox
+- name: 🇯🇵 日本 (Japan) 09 - xiaohe
   server: 158.101.151.157
   port: 443
   udp: true
@@ -69,28 +84,21 @@ proxies:
     public-key: 99eQkMBHqOEKororOWKFlmH8M0o9VaVpV9w1vQIxhz8
     short-id: 684c7531e599dec0
   servername: www.microsoft.com
-  client-fingerprint: firefox
-- name: 🇯🇵 日本 (Japan) 09 - xiaohe
-  server: 140.245.91.236
-  port: 52923
-  udp: true
-  type: vless
-  uuid: f6c628d0-209d-48cd-bf99-627e96138b8e
-  tls: false
-  skip-cert-verify: true
-  network: ws
-  ws-opts:
-    path: /
+  client-fingerprint: random
 - name: 🇯🇵 日本 (Japan) 10 - xiaohe
-  server: 8.211.175.236
+  server: 35.213.73.162
   port: 8443
   udp: true
-  type: hysteria2
-  password: u63SxILNwtrQZ7Y1ZrFaZfsA
-  sni: 8.211.175.236,jp
-  alpn:
-  - h3
+  type: vless
+  uuid: 42fef488-b331-4982-9ac3-5fd7c99488e4
+  tls: true
   skip-cert-verify: true
+  flow: xtls-rprx-vision
+  reality-opts:
+    public-key: 6UNSN4hLXOl_meGB4VbOLvV8MdrJex-UqTrfQ2iT2xY
+    short-id: a93c74ba2bd41e5f
+  servername: www.microsoft.com
+  client-fingerprint: firefox
 proxy-groups:
 - name: PROXIES
   type: select
