@@ -82,6 +82,40 @@ jobs:
           echo "--- sing-box log tail ---"
           tail -30 /tmp/sb.log || true
 
+          # 逐协议单独校验：避免某个协议导出坏掉后被其他协议掩盖
+          python - <<'PY'
+          import yaml
+          d = yaml.safe_load(open('output/clash.yaml', encoding='utf-8'))
+          for proto in ('vless', 'vmess', 'ss', 'trojan', 'hysteria2'):
+              proxies = [p for p in d['proxies'] if p.get('type') == proto]
+              if not proxies:
+                  continue
+              cfg = dict(d)
+              cfg['proxies'] = proxies
+              cfg['port'] = 17890
+              cfg['socks-port'] = 17891
+              cfg['proxy-groups'] = [{
+                  'name': 'PROXIES', 'type': 'url-test',
+                  'url': 'https://www.google.com/generate_204',
+                  'interval': 60,
+                  'proxies': [p['name'] for p in proxies],
+              }]
+              cfg['rules'] = ['MATCH,PROXIES']
+              yaml.safe_dump(cfg, open(f'/tmp/clash_{proto}.yaml', 'w', encoding='utf-8'),
+                             allow_unicode=True, sort_keys=False)
+          PY
+          for proto in vless vmess ss trojan hysteria2; do
+            [ -f /tmp/clash_$proto.yaml ] || continue
+            /tmp/mihomo -d /tmp/mihomo-home -f /tmp/clash_$proto.yaml > /tmp/mihomo_$proto.log 2>&1 &
+            pid=$!
+            sleep 5
+            code=$(curl -sS -x http://127.0.0.1:17890 -m 20 -o /dev/null \
+              -w "%{http_code}" https://www.google.com/generate_204 || true)
+            echo "clash_${proto}_http=$code"
+            kill $pid 2>/dev/null || true
+            wait $pid 2>/dev/null || true
+          done
+
       - name: Commit and Push Results
         run: |
           git config --global user.name "github-actions[bot]"
