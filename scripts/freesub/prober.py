@@ -12,6 +12,7 @@ from __future__ import annotations
 
 import json
 import os
+import re
 import socket
 import subprocess
 import tempfile
@@ -24,7 +25,8 @@ import requests
 from . import config
 from .logutil import get_logger, record_drop
 from .parse import (
-    is_kernel_probeable, kernel_incompatibility, parse_node, strip_private_keys,
+    is_kernel_probeable, kernel_incompatibility, parse_node,
+    to_kernel_outbound,
 )
 
 log = get_logger("probe")
@@ -33,6 +35,7 @@ NodeTuple = Tuple[str, str, int, str]
 AliveNode = Tuple[str, str, int, str, str, int, bool]
 
 _XRAY_BIN = config.XRAY_BIN
+_KERNEL_FORMAT_CACHE: Dict[str, bool] = {}
 
 
 def _xray_path() -> str:
@@ -59,6 +62,27 @@ def temp_config_path(prefix: str = "xray") -> str:
 def set_xray_binary(path: str) -> None:
     global _XRAY_BIN
     _XRAY_BIN = path
+    _KERNEL_FORMAT_CACHE.clear()
+
+
+def kernel_uses_flat_outbound() -> bool:
+    """当前内核是否要求平铺 settings（Xray 26.12+ 移除 vnext/servers 包装）
+
+    26.3.x 两种格式都接受，1.8.x 只认旧包装，因此按主版本号选择：
+    26+ 用平铺格式，1.x 用旧格式。可用 XRAY_OUTBOUND_FORMAT=flat|legacy 覆盖。
+    """
+    override = os.environ.get("XRAY_OUTBOUND_FORMAT", "auto").strip().lower()
+    if override in ("flat", "legacy"):
+        return override == "flat"
+    path = _xray_path()
+    cached = _KERNEL_FORMAT_CACHE.get(path)
+    if cached is not None:
+        return cached
+    version = xray_version()
+    match = re.search(r"Xray\s+(\d+)\.", version)
+    flat = int(match.group(1)) >= 26 if match else True
+    _KERNEL_FORMAT_CACHE[path] = flat
+    return flat
 
 
 # ---------------------------------------------------------------- 端口与进程
@@ -134,6 +158,7 @@ def build_batch_config(batch: List[NodeTuple], ports: List[int]
     outbounds: List[Dict[str, Any]] = []
     rules: List[Dict[str, Any]] = []
     pairs: List[Tuple[NodeTuple, int]] = []
+    flat = kernel_uses_flat_outbound()
 
     for idx, (item, socks_port) in enumerate(zip(batch, ports)):
         outbound, _, _, _ = parse_node(item[0])
@@ -148,7 +173,7 @@ def build_batch_config(batch: List[NodeTuple], ports: List[int]
             "tag": in_tag, "port": socks_port, "listen": "127.0.0.1",
             "protocol": "socks", "settings": {"udp": True, "auth": "noauth"},
         })
-        ob = strip_private_keys(outbound)
+        ob = to_kernel_outbound(outbound, flat=flat)
         ob["tag"] = out_tag
         outbounds.append(ob)
         rules.append({"type": "field", "inboundTag": [in_tag], "outboundTag": out_tag})
@@ -370,7 +395,7 @@ def probe_single_node(node_tuple: NodeTuple) -> Optional[AliveNode]:
         "log": {"loglevel": "none"},
         "inbounds": [{"port": socks_port, "listen": "127.0.0.1",
                       "protocol": "socks", "settings": {"udp": True, "auth": "noauth"}}],
-        "outbounds": [strip_private_keys(outbound)],
+        "outbounds": [to_kernel_outbound(outbound, flat=kernel_uses_flat_outbound())],
     }
     with open(cfg_path, "w", encoding="utf-8") as f:
         json.dump(config_dict, f)

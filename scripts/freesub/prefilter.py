@@ -23,7 +23,7 @@ import base64
 import json
 import re
 import urllib.parse
-from typing import Dict, List
+from typing import Callable, Dict, List, Optional
 
 from . import config
 from .logutil import get_logger
@@ -66,9 +66,32 @@ def detect_region_hint(link: str) -> str:
     return hits[0] if len(hits) == 1 else ""
 
 
+def candidate_region(link: str, server: str = "",
+                     server_country_fn: Optional[Callable[[str], str]] = None) -> str:
+    """候选的地区先验：优先链接备注，其次 server IP 的 GeoIP。
+
+    备注在部分源上覆盖率会骤降（实测某轮 4668 个候选里仅 93 个带目标地区标注），
+    此时用 server IP 的 GeoIP 作为补充信号。server 地区与真实出口国家并非一一对应，
+    但用于「先测谁」的排序足够有效（排序不改变最终配额挑选）。
+    """
+    cc = detect_region_hint(link)
+    if cc:
+        return cc
+    if server_country_fn is not None and server:
+        try:
+            cc = str(server_country_fn(server) or "").upper()
+        except Exception:  # noqa: BLE001
+            return ""
+        if cc:
+            return cc
+    return ""
+
+
 def rank_candidates(candidates: List[NodeTuple],
-                    quota: Dict[str, int]) -> List[NodeTuple]:
-    """把标注为配额地区的候选前置并轮转交错，其余候选保持原序排在后面。
+                    quota: Dict[str, int],
+                    server_country_fn: Optional[Callable[[str], str]] = None,
+                    ) -> List[NodeTuple]:
+    """把可能属于配额地区的候选前置并轮转交错，其余候选保持原序排在后面。
 
     轮转（HK,US,JP,KR,HK,US,…）保证每个批次都覆盖所有目标地区，
     早停才不会被"前几批恰好全是 US"拖住。
@@ -79,7 +102,7 @@ def rank_candidates(candidates: List[NodeTuple],
     buckets: Dict[str, List[NodeTuple]] = {cc: [] for cc in quota}
     rest: List[NodeTuple] = []
     for item in candidates:
-        cc = detect_region_hint(item[0])
+        cc = candidate_region(item[0], item[1], server_country_fn)
         if cc in buckets:
             buckets[cc].append(item)
         else:
@@ -99,6 +122,6 @@ def rank_candidates(candidates: List[NodeTuple],
             break
 
     detail = ", ".join(f"{cc}={len(v)}" for cc, v in buckets.items())
-    log.info("按地区标注重排候选：命中目标 %d 个（%s），其余 %d 个后置",
+    log.info("按地区先验（备注+server GeoIP）重排候选：命中目标 %d 个（%s），其余 %d 个后置",
              len(ordered), detail, len(rest))
     return ordered + rest

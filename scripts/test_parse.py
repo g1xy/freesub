@@ -37,6 +37,7 @@ from freesub.fetcher import SourceHealth, dedup_nodes, extract_nodes_from_text  
 from freesub.logutil import record_drop, report_drop_stats, reset_drops, snapshot_drops  # noqa: E402
 from freesub.parse import (  # noqa: E402
     clear_cache, is_kernel_probeable, parse_node, strip_private_keys,
+    to_kernel_outbound,
 )
 from freesub.prober import _probe_with_isolation, build_batch_config, probe_batch, validate_config  # noqa: E402
 from freesub.reporter import write_meta  # noqa: E402
@@ -47,7 +48,8 @@ VLESS = (f"vless://{UUID}@5.6.7.8:443?encryption=none&security=tls&sni=a.com"
          "&type=ws&path=%2Fws#node")
 VLESS_GRPC = (f"vless://{UUID}@5.6.7.8:443?security=reality&pbk=PUBKEY&sid=ab"
               "&fp=chrome&type=grpc&serviceName=gsvc&mode=gun&authority=auth.com#grpc")
-VLESS_HTTPUP = f"vless://{UUID}@5.6.7.8:8443?type=httpupgrade&path=%2Fup&host=h.com#hu"
+VLESS_HTTPUP = (f"vless://{UUID}@5.6.7.8:8443?type=httpupgrade&path=%2Fup&host=h.com"
+                "&security=tls&sni=h.com#hu")
 VLESS_XHTTP = (f"vless://{UUID}@5.6.7.8:443?type=xhttp&path=%2Fxh&host=x.com"
                "&security=tls&sni=x.com#xh")
 VMESS = "vmess://" + base64.b64encode(json.dumps({
@@ -506,9 +508,13 @@ def test_invalid_batch_config_isolates_bad_node():
 
     def fake_validate(cfg, path):
         # 只要批次里包含被标记为坏的节点，就判定整批非法
-        return bad_host not in cfg["outbounds"][0]["settings"]["vnext"][0]["address"] \
-            if False else all(o["settings"]["vnext"][0]["address"] != bad_host
-                              for o in cfg["outbounds"] if o["protocol"] == "vless")
+        def addr(o):
+            s = o.get("settings") or {}
+            if "address" in s:
+                return s["address"]
+            return s["vnext"][0]["address"]
+        return all(addr(o) != bad_host
+                   for o in cfg["outbounds"] if o["protocol"] == "vless")
 
     def fake_probe(item, port):
         probed.append(item[1])
@@ -1565,7 +1571,7 @@ def test_xray_rejects_none_of_our_kernel_configs():
         SS,
         VMESS,
         VMESS_GRPC,
-        f"vless://{UUID}@5.6.7.8:443?type=tcp&headerType=http&host=a.com&path=%2Fp#t",
+        f"vless://{UUID}@5.6.7.8:443?security=tls&sni=a.com&type=tcp&headerType=http&host=a.com&path=%2Fp#t",
         f"vless://{UUID}@5.6.7.8:443?security=reality&pbk={pk}&flow=xtls-rprx-vision&type=tcp#n",
     ]
     failures = []
@@ -1666,6 +1672,175 @@ def test_reality_with_allowed_transports_kept():
         link = f"vless://{UUID}@1.1.1.1:443?security=reality&pbk={pk}&type={typ}#r"
         outbound, _, _, _ = parse_node(link)
         assert is_kernel_probeable(outbound) is True, f"REALITY+{typ} 应可测活"
+
+
+def test_flat_outbound_conversion_for_xray_2612():
+    """Xray 26.12+ 移除了 vnext/servers 包装，内核配置必须平铺 settings
+
+    内部结构保持不变（导出与测试依赖），只在写内核配置时转换；
+    转换不得破坏缓存中的旧结构。
+    """
+    for link in (VLESS, VMESS, TROJAN, SS):
+        outbound, _, _, _ = parse_node(link)
+        flat = to_kernel_outbound(outbound, flat=True)
+        settings = flat["settings"]
+        assert "vnext" not in settings and "servers" not in settings, \
+            f"{link[:24]} 平铺后仍残留包装字段"
+        assert settings.get("address"), f"{link[:24]} 平铺后缺少 address"
+        assert "port" in settings, f"{link[:24]} 平铺后缺少 port"
+        # 原内部结构不能被修改
+        assert "vnext" in outbound["settings"] or "servers" in outbound["settings"]
+
+    legacy = to_kernel_outbound(parse_node(VLESS)[0], flat=False)
+    assert legacy["settings"]["vnext"][0]["address"] == "5.6.7.8"
+
+
+def test_kernel_flat_format_detected_by_major_version():
+    """1.8.x 只认旧包装，26.x 用平铺格式"""
+    import freesub.prober as prober_mod
+
+    with patch.object(prober_mod, "xray_version", return_value="Xray 26.12.31 (Xray)"):
+        prober_mod._KERNEL_FORMAT_CACHE.clear()
+        assert prober_mod.kernel_uses_flat_outbound() is True
+    with patch.object(prober_mod, "xray_version", return_value="Xray 1.8.24 (Xray)"):
+        prober_mod._KERNEL_FORMAT_CACHE.clear()
+        assert prober_mod.kernel_uses_flat_outbound() is False
+    prober_mod._KERNEL_FORMAT_CACHE.clear()
+
+
+def test_vless_no_tls_non_private_routed_to_singbox():
+    """Xray 26.12+ 拒绝无 TLS 且非私网地址的 VLESS，提前分流避免整批校验失败"""
+    from freesub.parse import kernel_incompatibility
+
+    link = f"vless://{UUID}@1.1.1.1:443?security=none&type=ws#x"
+    outbound, _, _, _ = parse_node(link)
+    assert is_kernel_probeable(outbound) is False
+    assert "vless_no_tls" in kernel_incompatibility(outbound)
+
+    # 私网地址是内核允许的例外，仍走 Xray 批量测活
+    private, _, _, _ = parse_node(
+        f"vless://{UUID}@10.0.0.1:443?security=none&type=ws#x")
+    assert is_kernel_probeable(private) is True
+
+
+def test_unknown_vless_flow_dropped_but_valid_flows_kept():
+    """26.12+ 会拒绝未知 flow（实测 xtls-rprx-vision-udp443-udp443）"""
+    bad = (f"vless://{UUID}@1.1.1.1:443?security=tls&sni=a.com"
+           "&flow=xtls-rprx-vision-udp443-udp443&type=tcp#x")
+    outbound, _, _, _ = parse_node(bad)
+    assert "flow" not in outbound["settings"]["vnext"][0]["users"][0]
+
+    ok = (f"vless://{UUID}@1.1.1.1:443?security=tls&sni=a.com"
+          "&flow=xtls-rprx-vision-udp443&type=tcp#x")
+    outbound2, _, _, _ = parse_node(ok)
+    assert outbound2["settings"]["vnext"][0]["users"][0]["flow"] == "xtls-rprx-vision-udp443"
+
+
+def test_rank_candidates_uses_server_geo_when_remark_missing():
+    """备注缺失时用 server IP GeoIP 作为补充先验（仅影响排序）"""
+    from freesub.prefilter import candidate_region, rank_candidates
+
+    base = f"vless://{UUID}@1.1.1.1:443?security=tls&sni=a.com#"
+    cands = [
+        (base + "node1", "8.8.8.8", 443, "vless"),
+        (base + "node2", "9.9.9.9", 443, "vless"),
+        (base + "node3", "1.1.1.1", 443, "vless"),
+    ]
+    geo = {"8.8.8.8": "HK", "9.9.9.9": "US", "1.1.1.1": "DE"}
+    lookup = lambda ip: geo.get(ip, "")  # noqa: E731
+    ranked = rank_candidates(cands, {"HK": 10, "US": 10}, lookup)
+    assert [x[1] for x in ranked[:2]] == ["8.8.8.8", "9.9.9.9"]
+    assert candidate_region(base + "x", "8.8.8.8", lookup) == "HK"
+
+
+def test_country_progress_region_fn_counts_tested_budget():
+    """带 server GeoIP 先验时，进度统计与预算判定必须使用同一个 region_fn"""
+    from freesub.quota import CountryProgress
+
+    prog = CountryProgress({"HK": 2}, factor=2.0, region_fn=lambda item: "HK")
+    prog.bind_budget({"HK": 2})
+
+    def node(ip):
+        return ("link", "s", 443, "vless", ip, 100, True)
+
+    with patch("freesub.classifier.exit_country", side_effect=lambda ip: ip):
+        assert prog.feed([node("HK")] * 2, [("x", "8.8.8.8", 443, "vless")] * 2) is True
+    assert prog.tested["HK"] == 2
+
+
+def test_mirror_url_renders_and_cache_busts():
+    """镜像模板渲染：{repo}/{path} 替换 + ?v= 破缓存"""
+    from freesub.reporter import mirror_url
+
+    tpl = "https://gh-proxy.com/https://raw.githubusercontent.com/{repo}/main/{path}"
+    assert mirror_url(tpl, "a/b", "output/v2ray.txt") == \
+        "https://gh-proxy.com/https://raw.githubusercontent.com/a/b/main/output/v2ray.txt"
+    assert mirror_url(tpl, "a/b", "output/v2ray.txt", 123).endswith("v2ray.txt?v=123")
+    # 已带 query 时用 & 追加
+    assert mirror_url("https://x.cn/{repo}?a=1&path={path}", "a/b", "p", 9).endswith("&v=9")
+
+
+def test_probe_mirrors_falls_back_offline():
+    """镜像全挂（离线/被墙）时不能把直链栏清空，回退到配置前几条"""
+    import freesub.reporter as reporter_mod
+
+    with patch.object(reporter_mod, "_mirror_alive", lambda *a, **k: False), \
+         patch.object(config, "CDN_MIRRORS", ["https://m1/{repo}/{path}",
+                                              "https://m2/{repo}/{path}",
+                                              "https://m3/{repo}/{path}"]), \
+         patch.object(config, "CDN_MIRROR_TABLE_LIMIT", 2):
+        usable = reporter_mod.probe_mirrors("a/b")
+    assert usable == ["https://m1/{repo}/{path}", "https://m2/{repo}/{path}"]
+
+
+def test_probe_mirrors_keeps_only_reachable():
+    """只把实测可用的镜像写进 README（jsDelivr 被墙时应被剔除）"""
+    import freesub.reporter as reporter_mod
+
+    ok = "https://good/{repo}/{path}"
+    bad = "https://cdn.jsdelivr.net/gh/{repo}@main/{path}"
+    with patch.object(reporter_mod, "_mirror_alive",
+                      lambda tpl, *a, **k: tpl == ok), \
+         patch.object(config, "CDN_MIRRORS", [bad, ok]):
+        usable = reporter_mod.probe_mirrors("a/b")
+    assert usable == [ok]
+
+
+def test_readme_contains_mirror_links_for_all_formats():
+    """README 总订阅表必须给出可用直连（而非只有 jsDelivr 单线路）"""
+    from freesub import reporter as reporter_mod
+
+    old_mirrors = config.CDN_MIRRORS
+    old_readme = config.README_FILE
+    try:
+        config.CDN_MIRRORS = ["https://m1/{repo}/{path}", "https://m2/{repo}/{path}"]
+        config.README_FILE = os.path.join(_TMP, "README_mirror.md")
+        with patch.object(reporter_mod, "_mirror_alive", lambda *a, **k: True):
+            reporter_mod.update_readme()
+        text = open(config.README_FILE, encoding="utf-8").read()
+    finally:
+        config.CDN_MIRRORS = old_mirrors
+        config.README_FILE = old_readme
+
+    for filename in ("clash.yaml", "v2ray.txt", "singbox.json"):
+        assert f"https://m1/g1xy/freesub/output/{filename}" in text \
+            or f"https://m1/" in text, f"{filename} 缺少主线路直链"
+        assert filename in text
+    assert "https://m2/" in text, "缺少备用线路"
+    assert "raw.githubusercontent.com" in text, "缺少官方 Raw 直链"
+    # 镜像清单区块
+    assert "国内直连线路清单" in text
+
+
+def test_country_table_has_mirror_and_raw():
+    """分国家表格同样要带镜像直链，不能只剩 Raw"""
+    from freesub.reporter import _country_table
+
+    table = _country_table({"HK": 3}, "a/b", "by-country", 111,
+                           ["https://m1/{repo}/{path}", "https://m2/{repo}/{path}"])
+    assert "https://m1/a/b/output/by-country/clash-HK.yaml" in table
+    assert "https://m2/a/b/output/by-country/HK.txt" in table
+    assert "https://raw.githubusercontent.com/a/b/main/output/by-country/singbox-HK.json" in table
 
 
 # ================================================================ 运行器

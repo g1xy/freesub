@@ -301,3 +301,63 @@ classify 阶段用的是同一份 mmdb + 同一个 exit_ip，判定只会更全�
 所以 `CountryProgress` 加了条件 B：**某国标注候选已全部测完、且存活数已达 target**
 就收尾（`bind_budget` 由 main 传入各国标注候选总数）。它不会少给 ——
 只有真的拿到 target 个才允许提前结束。
+
+## ⚡ 2027-01-02 测活耗时排查与 Xray 26.12 适配
+
+**现象**：最新一轮 `probe_xray_sec = 2252s`（约 37.5 分钟），早停没有生效；
+`meta.json` 里 `batch_config_invalid` 高达 2600。
+
+### 根因一：早停先验失效
+当前源上链接备注的地区标注覆盖率骤降：4668 个候选中只有 93 个命中目标地区
+（HK 仅 4 个），而实测存活 HK 有 12 个。原 `rank_candidates` 只依赖备注，
+导致目标地区候选没有前置；`bind_budget` 又只统计到 4 个 HK，
+稀缺国家永远等不到 1.5 倍缓冲，最终跑满全部 24 批直到时间预算耗尽。
+
+### 根因二：Xray 26.12.31 又一次破坏性变更
+- vless/vmess 的 `settings.vnext`、trojan/ss 的 `settings.servers` 全部被移除，
+  要求平铺 `address/port/id/password/method`；否则 `xray -test` 直接失败
+- 无 TLS 且非私网地址的 VLESS 被禁止
+- 未知 VLESS flow（如 `xtls-rprx-vision-udp443-udp443`）被拒绝
+
+这三条导致几乎每个批次都过不了校验，触发二分隔离与重复校验，
+既拖慢测活又让 `batch_config_invalid` 虚高。
+
+### 修复
+1. **平铺配置转换**：`parse.to_kernel_outbound()` 在写内核配置时转换，内部结构
+   与 Clash/sing-box 导出保持不变；`prober.kernel_uses_flat_outbound()` 按内核
+   主版本选择（26+ 平铺、1.x 旧包装，`XRAY_OUTBOUND_FORMAT=flat|legacy` 可覆盖）。
+2. **地区先验双通道**：`prefilter.candidate_region()` 先看备注，缺失时回退
+   server IP 的 GeoIP（复用 `Country.mmdb`）；`rank_candidates`、`bind_budget`
+   与 `CountryProgress.feed` 统一使用同一个 `region_fn`，避免预算与统计口径不一致。
+3. **提前分流**：无 TLS 非私网 VLESS 标记为内核不可测活，交给 sing-box 补充测活；
+   VLESS flow 增加白名单（`xtls-rprx-vision` / `xtls-rprx-vision-udp443`）。
+
+### 验证结果（当前源实测）
+- 4423 个可测活节点按 200 一批校验：**0 个批次非法**（修复前仅平铺化后仍有
+  9 个批次 / 1700 个节点非法，原始日志 2600 条 `batch_config_invalid`）
+- 目标地区先验分布：HK 27 个全部落在前 105 位、KR 37 个在前 138 位、
+  JP 95 个在前 254 位，US 1558 个轮转交错在前；首批评测即可覆盖全部稀缺地区
+- 真实内核冒烟：5 节点批次启动并完成测活耗时 3.38s（配置校验通过）
+- 测试规模 88 → **94 项**（新增平铺转换、版本判定、无 TLS 分流、flow 白名单、
+  server GeoIP 排序、进度统计口径 6 项回归）
+
+## 🛰️ 2027-01-02 国内直连失效修复（README 订阅链接）
+
+**现象**：README 里的「免翻 CDN 订阅直链」在国内网络下打不开 —— 全部指向
+`cdn.jsdelivr.net` 单条线路，该域名在国内常被污染/拦截，单点故障即等于没有直连。
+
+**修复**（`config.CDN_MIRRORS` + `reporter.probe_mirrors`）：
+1. **改用 gh-proxy 反代**：国内直连线路统一换成 `gh-proxy` 系列
+   （`gh-proxy.com` 主线路 + `ghproxy.net` 备线路），回源官方 Raw、内容完全一致，
+   jsDelivr 全系入口已从默认线路池移除。模板占位符 `{repo}` / `{path}`，
+   可用环境变量 `CDN_MIRRORS` 覆盖（置空则退回仅官方的 Raw 直链）。
+2. **每轮实测后再写 README**：`probe_mirrors()` 并发拉取 `output/meta.json`
+   校验状态码与内容，只发布实测可用的线路；坏线路自动下线、恢复后自动回归；
+   全部失败（离线环境）时回退到配置前 2 条，保证直链栏不会为空。
+3. **表格结构**：总订阅表变成「主线路 · 备线路 · 官方 Raw」，
+   并新增「🛰️ 国内直连线路清单（gh-proxy）」（线路 × 三种格式的完整矩阵），
+   分国家/家宽表格同样带主/备直连链接。
+
+**实测**：两条 gh-proxy 线路均可用，三份订阅经反代取回内容与 Raw 完全一致
+（v2ray.txt 9932B、clash.yaml 12229B、singbox.json 17628B）；README 中已无任何
+`cdn.jsdelivr.net` 订阅链接。README 已按新逻辑重新生成，测试 99 项全部通过。

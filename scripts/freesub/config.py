@@ -115,6 +115,26 @@ README_FILE = os.environ.get("README_FILE", "README.md")
 
 DEFAULT_REPO = os.environ.get("FREESUB_REPO", "g1xy/freesub")
 
+# ---------------------------------------------------------------- 国内直连镜像
+# 原先的「免翻 CDN 直链」统一指向 cdn.jsdelivr.net，该域名在国内网络下常被
+# 污染/拦截，等于没有直链。现改用 gh-proxy 系列反代作为国内直连线路：
+# 它们回源 raw.githubusercontent.com，国内可直连且内容与 Raw 完全一致。
+# 运行时仍会实测可用性，坏线路自动下线、恢复后自动回归。
+# 模板占位符：{repo} = owner/repo，{path} = output/xxx
+DEFAULT_CDN_MIRRORS: List[str] = [
+    "https://gh-proxy.com/https://raw.githubusercontent.com/{repo}/main/{path}",
+    "https://ghproxy.net/https://raw.githubusercontent.com/{repo}/main/{path}",
+]
+# 环境变量 CDN_MIRRORS 覆盖（逗号分隔）；置空字符串表示只保留官方 Raw 直链
+_CDN_MIRRORS_ENV = os.environ.get("CDN_MIRRORS")
+CDN_MIRRORS: List[str] = (
+    [m.strip() for m in _CDN_MIRRORS_ENV.split(",") if m.strip()]
+    if _CDN_MIRRORS_ENV is not None else list(DEFAULT_CDN_MIRRORS)
+)
+# 镜像探测：单线路超时（秒）与 README 主表展示的线路数
+CDN_MIRROR_TIMEOUT = float(os.environ.get("CDN_MIRROR_TIMEOUT", "6"))
+CDN_MIRROR_TABLE_LIMIT = int(os.environ.get("CDN_MIRROR_TABLE_LIMIT", "2"))
+
 
 def ensure_directories() -> None:
     """仅在真正要写盘时调用（原先在 import 时建目录属于副作用）"""

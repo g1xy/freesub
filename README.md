@@ -1,7 +1,7 @@
 # 🚀 免费节点自动测活订阅池 (含真实家宽/住宅IP甄选)
 
 > 👤 **定制规范命名**: 所有订阅节点均重命名为 `国旗 地区 序号 (家宽) - xiaohe`  
-> ⚡ **真实可用保障**: 所有节点由 `Xray-core` 建立实际代理隧道并完成真实 HTTPS 双向传输握手，拒绝虚假通畅与死节点。无论是通过免翻 CDN 直链还是官方原生 Raw 直链拉取，节点命名格式完全一致。  
+> ⚡ **真实可用保障**: 所有节点由 `Xray-core` 建立实际代理隧道并完成真实 HTTPS 双向传输握手，拒绝虚假通畅与死节点。无论是通过 gh-proxy 国内直连还是官方原生 Raw 直链拉取，节点命名格式完全一致。  
 > 🧩 **协议与传输层**: 支持 vless / vmess / trojan / shadowsocks / hysteria2，覆盖 tcp、ws、grpc、httpupgrade、xhttp 传输层与 Reality 加密；QUIC / H2 / mKCP 节点经内核降级后仍可正常测活并原样导出。  
 > 🔬 **双内核真实测活**: Xray-core 负责绝大多数节点；Xray 26.x 已移除内核级 hysteria2，由 sing-box 补充测活，所有入池节点均完成真实 HTTPS 双向传输握手。  
 > 🎯 **出库配额**: 仅发布 🇭🇰 中国香港 (Hong Kong) `10`、🇺🇸 美国 (United States) `10`、🇯🇵 日本 (Japan) `10`、🇰🇷 韩国 (South Korea) `10`，合计上限 `40` 个节点（家宽优先、同类按延迟升序）；其他地区及超出配额的节点不导出。  
@@ -11,11 +11,27 @@
 
 ## 📌 全部节点总订阅链接
 
-| 客户端 / 格式类型 | 节点总数 | 免翻 CDN 订阅直链 (国内直连) | 官方原生 Raw 直链 (开启代理) |
-| :--- | :---: | :--- | :--- |
-| 🚀 **Clash (YAML 格式)** | `40` | [🚀 免翻 CDN 直链](https://cdn.jsdelivr.net/gh/g1xy/freesub@main/output/clash.yaml?v=1798591674) | [🌐 官方 Raw 直链](https://raw.githubusercontent.com/g1xy/freesub/main/output/clash.yaml) |
-| ⚡ **V2RayN (Base64 格式)** | `40` | [⚡ 免翻 CDN 直链](https://cdn.jsdelivr.net/gh/g1xy/freesub@main/output/v2ray.txt?v=1798591674) | [🌐 官方 Raw 直链](https://raw.githubusercontent.com/g1xy/freesub/main/output/v2ray.txt) |
-| 📦 **sing-box (JSON 格式)** | `40` | [📦 免翻 CDN 直链](https://cdn.jsdelivr.net/gh/g1xy/freesub@main/output/singbox.json?v=1798591674) | [🌐 官方 Raw 直链](https://raw.githubusercontent.com/g1xy/freesub/main/output/singbox.json) |
+> 🛰️ **国内直连线路**：已用 `gh-proxy` 系列反代替代原先的 `cdn.jsdelivr.net`（该 CDN 在国内常被污染/拦截），
+> 反代回源官方 Raw、内容完全一致，国内可直接拉取。每条线路在每轮更新时都会**实测可用性**
+> 后才写进下表（坏线路自动下线、恢复后自动回归）；主线路不通时换备线路即可。
+
+| 客户端 / 格式类型 | 节点总数 | 国内直连 / 官方直链 |
+| :--- | :---: | :--- |
+| 🚀 **Clash (YAML 格式)** | `40` | [🚀 主线路](https://gh-proxy.com/https://raw.githubusercontent.com/g1xy/freesub/main/output/clash.yaml?v=1798865262) · [🚀 备线路1](https://ghproxy.net/https://raw.githubusercontent.com/g1xy/freesub/main/output/clash.yaml?v=1798865262) · [🌐 官方 Raw 直链](https://raw.githubusercontent.com/g1xy/freesub/main/output/clash.yaml) |
+| ⚡ **V2RayN (Base64 格式)** | `40` | [⚡ 主线路](https://gh-proxy.com/https://raw.githubusercontent.com/g1xy/freesub/main/output/v2ray.txt?v=1798865262) · [⚡ 备线路1](https://ghproxy.net/https://raw.githubusercontent.com/g1xy/freesub/main/output/v2ray.txt?v=1798865262) · [🌐 官方 Raw 直链](https://raw.githubusercontent.com/g1xy/freesub/main/output/v2ray.txt) |
+| 📦 **sing-box (JSON 格式)** | `40` | [📦 主线路](https://gh-proxy.com/https://raw.githubusercontent.com/g1xy/freesub/main/output/singbox.json?v=1798865262) · [📦 备线路1](https://ghproxy.net/https://raw.githubusercontent.com/g1xy/freesub/main/output/singbox.json?v=1798865262) · [🌐 官方 Raw 直链](https://raw.githubusercontent.com/g1xy/freesub/main/output/singbox.json) |
+
+---
+
+## 🛰️ 国内直连线路清单（gh-proxy）
+
+> 本轮实测可用的 `gh-proxy` 线路如下（按可用性排序，第 1 条为主线路）。任一条都指向同一份订阅内容，
+> 客户端里拉取失败时换一条即可；线路池可用环境变量 `CDN_MIRRORS` 自定义（逗号分隔，占位符 `{repo}` / `{path}`）。
+
+| # | 线路域名 | Clash | V2RayN | sing-box |
+| :---: | :--- | :--- | :--- | :--- |
+| 1 | `gh-proxy.com` | [🚀 下载](https://gh-proxy.com/https://raw.githubusercontent.com/g1xy/freesub/main/output/clash.yaml?v=1798865262) | [⚡ 下载](https://gh-proxy.com/https://raw.githubusercontent.com/g1xy/freesub/main/output/v2ray.txt?v=1798865262) | [📦 下载](https://gh-proxy.com/https://raw.githubusercontent.com/g1xy/freesub/main/output/singbox.json?v=1798865262) |
+| 2 | `ghproxy.net` | [🚀 下载](https://ghproxy.net/https://raw.githubusercontent.com/g1xy/freesub/main/output/clash.yaml?v=1798865262) | [⚡ 下载](https://ghproxy.net/https://raw.githubusercontent.com/g1xy/freesub/main/output/v2ray.txt?v=1798865262) | [📦 下载](https://ghproxy.net/https://raw.githubusercontent.com/g1xy/freesub/main/output/singbox.json?v=1798865262) |
 
 ---
 
@@ -24,8 +40,8 @@
 
 | 家宽地区 | 节点数 | V2RayN 专属订阅 | Clash 专属订阅 | sing-box 专属订阅 |
 | :--- | :---: | :--- | :--- | :--- |
-| 🇭🇰 中国香港 (Hong Kong) | 1 | [CDN 直链](https://cdn.jsdelivr.net/gh/g1xy/freesub@main/output/residential-by-country/HK.txt?v=1798591674) · [Raw 直链](https://raw.githubusercontent.com/g1xy/freesub/main/output/residential-by-country/HK.txt) | [CDN 直链](https://cdn.jsdelivr.net/gh/g1xy/freesub@main/output/residential-by-country/clash-HK.yaml?v=1798591674) · [Raw 直链](https://raw.githubusercontent.com/g1xy/freesub/main/output/residential-by-country/clash-HK.yaml) | [CDN 直链](https://cdn.jsdelivr.net/gh/g1xy/freesub@main/output/residential-by-country/singbox-HK.json?v=1798591674) · [Raw 直链](https://raw.githubusercontent.com/g1xy/freesub/main/output/residential-by-country/singbox-HK.json) |
-| 🇯🇵 日本 (Japan) | 1 | [CDN 直链](https://cdn.jsdelivr.net/gh/g1xy/freesub@main/output/residential-by-country/JP.txt?v=1798591674) · [Raw 直链](https://raw.githubusercontent.com/g1xy/freesub/main/output/residential-by-country/JP.txt) | [CDN 直链](https://cdn.jsdelivr.net/gh/g1xy/freesub@main/output/residential-by-country/clash-JP.yaml?v=1798591674) · [Raw 直链](https://raw.githubusercontent.com/g1xy/freesub/main/output/residential-by-country/clash-JP.yaml) | [CDN 直链](https://cdn.jsdelivr.net/gh/g1xy/freesub@main/output/residential-by-country/singbox-JP.json?v=1798591674) · [Raw 直链](https://raw.githubusercontent.com/g1xy/freesub/main/output/residential-by-country/singbox-JP.json) |
+| 🇭🇰 中国香港 (Hong Kong) | 1 | [🛰️ 直连](https://gh-proxy.com/https://raw.githubusercontent.com/g1xy/freesub/main/output/residential-by-country/HK.txt?v=1798865262) · [备用](https://ghproxy.net/https://raw.githubusercontent.com/g1xy/freesub/main/output/residential-by-country/HK.txt?v=1798865262) · [Raw](https://raw.githubusercontent.com/g1xy/freesub/main/output/residential-by-country/HK.txt) | [🛰️ 直连](https://gh-proxy.com/https://raw.githubusercontent.com/g1xy/freesub/main/output/residential-by-country/clash-HK.yaml?v=1798865262) · [备用](https://ghproxy.net/https://raw.githubusercontent.com/g1xy/freesub/main/output/residential-by-country/clash-HK.yaml?v=1798865262) · [Raw](https://raw.githubusercontent.com/g1xy/freesub/main/output/residential-by-country/clash-HK.yaml) | [🛰️ 直连](https://gh-proxy.com/https://raw.githubusercontent.com/g1xy/freesub/main/output/residential-by-country/singbox-HK.json?v=1798865262) · [备用](https://ghproxy.net/https://raw.githubusercontent.com/g1xy/freesub/main/output/residential-by-country/singbox-HK.json?v=1798865262) · [Raw](https://raw.githubusercontent.com/g1xy/freesub/main/output/residential-by-country/singbox-HK.json) |
+| 🇯🇵 日本 (Japan) | 1 | [🛰️ 直连](https://gh-proxy.com/https://raw.githubusercontent.com/g1xy/freesub/main/output/residential-by-country/JP.txt?v=1798865262) · [备用](https://ghproxy.net/https://raw.githubusercontent.com/g1xy/freesub/main/output/residential-by-country/JP.txt?v=1798865262) · [Raw](https://raw.githubusercontent.com/g1xy/freesub/main/output/residential-by-country/JP.txt) | [🛰️ 直连](https://gh-proxy.com/https://raw.githubusercontent.com/g1xy/freesub/main/output/residential-by-country/clash-JP.yaml?v=1798865262) · [备用](https://ghproxy.net/https://raw.githubusercontent.com/g1xy/freesub/main/output/residential-by-country/clash-JP.yaml?v=1798865262) · [Raw](https://raw.githubusercontent.com/g1xy/freesub/main/output/residential-by-country/clash-JP.yaml) | [🛰️ 直连](https://gh-proxy.com/https://raw.githubusercontent.com/g1xy/freesub/main/output/residential-by-country/singbox-JP.json?v=1798865262) · [备用](https://ghproxy.net/https://raw.githubusercontent.com/g1xy/freesub/main/output/residential-by-country/singbox-JP.json?v=1798865262) · [Raw](https://raw.githubusercontent.com/g1xy/freesub/main/output/residential-by-country/singbox-JP.json) |
 
 ---
 
@@ -33,10 +49,10 @@
 
 | 地区/国家 | 节点数 | V2RayN 专属订阅 | Clash 专属订阅 | sing-box 专属订阅 |
 | :--- | :---: | :--- | :--- | :--- |
-| 🇰🇷 韩国 (South Korea) | 10 | [CDN 直链](https://cdn.jsdelivr.net/gh/g1xy/freesub@main/output/by-country/KR.txt?v=1798591674) · [Raw 直链](https://raw.githubusercontent.com/g1xy/freesub/main/output/by-country/KR.txt) | [CDN 直链](https://cdn.jsdelivr.net/gh/g1xy/freesub@main/output/by-country/clash-KR.yaml?v=1798591674) · [Raw 直链](https://raw.githubusercontent.com/g1xy/freesub/main/output/by-country/clash-KR.yaml) | [CDN 直链](https://cdn.jsdelivr.net/gh/g1xy/freesub@main/output/by-country/singbox-KR.json?v=1798591674) · [Raw 直链](https://raw.githubusercontent.com/g1xy/freesub/main/output/by-country/singbox-KR.json) |
-| 🇺🇸 美国 (United States) | 10 | [CDN 直链](https://cdn.jsdelivr.net/gh/g1xy/freesub@main/output/by-country/US.txt?v=1798591674) · [Raw 直链](https://raw.githubusercontent.com/g1xy/freesub/main/output/by-country/US.txt) | [CDN 直链](https://cdn.jsdelivr.net/gh/g1xy/freesub@main/output/by-country/clash-US.yaml?v=1798591674) · [Raw 直链](https://raw.githubusercontent.com/g1xy/freesub/main/output/by-country/clash-US.yaml) | [CDN 直链](https://cdn.jsdelivr.net/gh/g1xy/freesub@main/output/by-country/singbox-US.json?v=1798591674) · [Raw 直链](https://raw.githubusercontent.com/g1xy/freesub/main/output/by-country/singbox-US.json) |
-| 🇭🇰 中国香港 (Hong Kong) | 9 | [CDN 直链](https://cdn.jsdelivr.net/gh/g1xy/freesub@main/output/by-country/HK.txt?v=1798591674) · [Raw 直链](https://raw.githubusercontent.com/g1xy/freesub/main/output/by-country/HK.txt) | [CDN 直链](https://cdn.jsdelivr.net/gh/g1xy/freesub@main/output/by-country/clash-HK.yaml?v=1798591674) · [Raw 直链](https://raw.githubusercontent.com/g1xy/freesub/main/output/by-country/clash-HK.yaml) | [CDN 直链](https://cdn.jsdelivr.net/gh/g1xy/freesub@main/output/by-country/singbox-HK.json?v=1798591674) · [Raw 直链](https://raw.githubusercontent.com/g1xy/freesub/main/output/by-country/singbox-HK.json) |
-| 🇯🇵 日本 (Japan) | 9 | [CDN 直链](https://cdn.jsdelivr.net/gh/g1xy/freesub@main/output/by-country/JP.txt?v=1798591674) · [Raw 直链](https://raw.githubusercontent.com/g1xy/freesub/main/output/by-country/JP.txt) | [CDN 直链](https://cdn.jsdelivr.net/gh/g1xy/freesub@main/output/by-country/clash-JP.yaml?v=1798591674) · [Raw 直链](https://raw.githubusercontent.com/g1xy/freesub/main/output/by-country/clash-JP.yaml) | [CDN 直链](https://cdn.jsdelivr.net/gh/g1xy/freesub@main/output/by-country/singbox-JP.json?v=1798591674) · [Raw 直链](https://raw.githubusercontent.com/g1xy/freesub/main/output/by-country/singbox-JP.json) |
+| 🇰🇷 韩国 (South Korea) | 10 | [🛰️ 直连](https://gh-proxy.com/https://raw.githubusercontent.com/g1xy/freesub/main/output/by-country/KR.txt?v=1798865262) · [备用](https://ghproxy.net/https://raw.githubusercontent.com/g1xy/freesub/main/output/by-country/KR.txt?v=1798865262) · [Raw](https://raw.githubusercontent.com/g1xy/freesub/main/output/by-country/KR.txt) | [🛰️ 直连](https://gh-proxy.com/https://raw.githubusercontent.com/g1xy/freesub/main/output/by-country/clash-KR.yaml?v=1798865262) · [备用](https://ghproxy.net/https://raw.githubusercontent.com/g1xy/freesub/main/output/by-country/clash-KR.yaml?v=1798865262) · [Raw](https://raw.githubusercontent.com/g1xy/freesub/main/output/by-country/clash-KR.yaml) | [🛰️ 直连](https://gh-proxy.com/https://raw.githubusercontent.com/g1xy/freesub/main/output/by-country/singbox-KR.json?v=1798865262) · [备用](https://ghproxy.net/https://raw.githubusercontent.com/g1xy/freesub/main/output/by-country/singbox-KR.json?v=1798865262) · [Raw](https://raw.githubusercontent.com/g1xy/freesub/main/output/by-country/singbox-KR.json) |
+| 🇺🇸 美国 (United States) | 10 | [🛰️ 直连](https://gh-proxy.com/https://raw.githubusercontent.com/g1xy/freesub/main/output/by-country/US.txt?v=1798865262) · [备用](https://ghproxy.net/https://raw.githubusercontent.com/g1xy/freesub/main/output/by-country/US.txt?v=1798865262) · [Raw](https://raw.githubusercontent.com/g1xy/freesub/main/output/by-country/US.txt) | [🛰️ 直连](https://gh-proxy.com/https://raw.githubusercontent.com/g1xy/freesub/main/output/by-country/clash-US.yaml?v=1798865262) · [备用](https://ghproxy.net/https://raw.githubusercontent.com/g1xy/freesub/main/output/by-country/clash-US.yaml?v=1798865262) · [Raw](https://raw.githubusercontent.com/g1xy/freesub/main/output/by-country/clash-US.yaml) | [🛰️ 直连](https://gh-proxy.com/https://raw.githubusercontent.com/g1xy/freesub/main/output/by-country/singbox-US.json?v=1798865262) · [备用](https://ghproxy.net/https://raw.githubusercontent.com/g1xy/freesub/main/output/by-country/singbox-US.json?v=1798865262) · [Raw](https://raw.githubusercontent.com/g1xy/freesub/main/output/by-country/singbox-US.json) |
+| 🇭🇰 中国香港 (Hong Kong) | 9 | [🛰️ 直连](https://gh-proxy.com/https://raw.githubusercontent.com/g1xy/freesub/main/output/by-country/HK.txt?v=1798865262) · [备用](https://ghproxy.net/https://raw.githubusercontent.com/g1xy/freesub/main/output/by-country/HK.txt?v=1798865262) · [Raw](https://raw.githubusercontent.com/g1xy/freesub/main/output/by-country/HK.txt) | [🛰️ 直连](https://gh-proxy.com/https://raw.githubusercontent.com/g1xy/freesub/main/output/by-country/clash-HK.yaml?v=1798865262) · [备用](https://ghproxy.net/https://raw.githubusercontent.com/g1xy/freesub/main/output/by-country/clash-HK.yaml?v=1798865262) · [Raw](https://raw.githubusercontent.com/g1xy/freesub/main/output/by-country/clash-HK.yaml) | [🛰️ 直连](https://gh-proxy.com/https://raw.githubusercontent.com/g1xy/freesub/main/output/by-country/singbox-HK.json?v=1798865262) · [备用](https://ghproxy.net/https://raw.githubusercontent.com/g1xy/freesub/main/output/by-country/singbox-HK.json?v=1798865262) · [Raw](https://raw.githubusercontent.com/g1xy/freesub/main/output/by-country/singbox-HK.json) |
+| 🇯🇵 日本 (Japan) | 9 | [🛰️ 直连](https://gh-proxy.com/https://raw.githubusercontent.com/g1xy/freesub/main/output/by-country/JP.txt?v=1798865262) · [备用](https://ghproxy.net/https://raw.githubusercontent.com/g1xy/freesub/main/output/by-country/JP.txt?v=1798865262) · [Raw](https://raw.githubusercontent.com/g1xy/freesub/main/output/by-country/JP.txt) | [🛰️ 直连](https://gh-proxy.com/https://raw.githubusercontent.com/g1xy/freesub/main/output/by-country/clash-JP.yaml?v=1798865262) · [备用](https://ghproxy.net/https://raw.githubusercontent.com/g1xy/freesub/main/output/by-country/clash-JP.yaml?v=1798865262) · [Raw](https://raw.githubusercontent.com/g1xy/freesub/main/output/by-country/clash-JP.yaml) | [🛰️ 直连](https://gh-proxy.com/https://raw.githubusercontent.com/g1xy/freesub/main/output/by-country/singbox-JP.json?v=1798865262) · [备用](https://ghproxy.net/https://raw.githubusercontent.com/g1xy/freesub/main/output/by-country/singbox-JP.json?v=1798865262) · [Raw](https://raw.githubusercontent.com/g1xy/freesub/main/output/by-country/singbox-JP.json) |
 
 ---
 
@@ -116,4 +132,6 @@ export default {
    - **Clash / Clash Verge / Mihomo Party**：直接复制上方表格中的 **Clash 专属订阅** 链接。
    - **v2rayN / v2rayNG**：直接复制上方表格中的 **V2RayN 专属订阅** 链接。
    - **sing-box**：直接使用上方 **sing-box 专属订阅** 链接。
-3. **运行统计**：每轮运行的协议分布、国家分布、延迟分位与丢弃原因见 `output/meta.json`，各节点源健康度见 `output/sources_status.json`。
+3. **订阅拉取失败时**：`gh-proxy` 线路偶发抖动，换用「国内直连线路清单」里的备线路即可；
+   线路池可用仓库环境变量 `CDN_MIRRORS` 自定义（逗号分隔，模板占位符 `{repo}` / `{path}`）。
+4. **运行统计**：每轮运行的协议分布、国家分布、延迟分位与丢弃原因见 `output/meta.json`，各节点源健康度见 `output/sources_status.json`。

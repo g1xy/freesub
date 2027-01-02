@@ -189,21 +189,137 @@ def _country_counts(directory: str) -> Dict[str, int]:
     return counts
 
 
-def _country_table(counts: Dict[str, int], repo_name: str, subdir: str, cache_bust: int) -> str:
+# ---------------------------------------------------------------- 国内直连线路
+
+def mirror_url(template: str, repo_name: str, path: str, cache_bust: int = 0) -> str:
+    """把线路模板渲染成完整 URL；cache_bust>0 时追加 ?v= 破缓存"""
+    url = template.format(repo=repo_name, path=path)
+    if cache_bust:
+        url += f"{'&' if '?' in url else '?'}v={cache_bust}"
+    return url
+
+
+def _mirror_alive(template: str, repo_name: str, sample: str) -> bool:
+    """单条线路可用性探测：能取到非空内容即视为可用"""
+    import requests
+
+    url = mirror_url(template, repo_name, sample, cache_bust=0)
+    try:
+        resp = requests.get(url, timeout=config.CDN_MIRROR_TIMEOUT,
+                            headers={"User-Agent": "Mozilla/5.0"})
+        if resp.status_code != 200:
+            return False
+        return bool(resp.content)
+    except Exception:  # noqa: BLE001
+        return False
+
+
+def probe_mirrors(repo_name: str, sample: str = "output/meta.json") -> List[str]:
+    """并发探测各国内直连线路，返回可用模板（保持配置顺序）。
+
+    单一线路在国内网络下随时可能被拦截/抖动，因此每轮实测一遍再写进 README：
+    坏线路自动下线、恢复后自动回归。全部失败（如离线环境）时回退到前几条，
+    保证 README 不会因为探测不到而缺少直链。
+    """
+    from concurrent.futures import ThreadPoolExecutor
+
+    templates = list(config.CDN_MIRRORS)
+    if not templates:
+        return []
+    alive: List[bool] = [False] * len(templates)
+    try:
+        with ThreadPoolExecutor(max_workers=min(8, len(templates))) as executor:
+            for idx, ok in zip(range(len(templates)),
+                               executor.map(lambda t: _mirror_alive(t, repo_name, sample),
+                                            templates)):
+                alive[idx] = ok
+    except Exception as exc:  # noqa: BLE001
+        log.warning("国内直连线路探测异常（%s），沿用配置顺序", type(exc).__name__)
+
+    usable = [t for t, ok in zip(templates, alive) if ok]
+    if usable:
+        log.info("国内直连线路可用 %d/%d：%s", len(usable), len(templates),
+                 ", ".join(_mirror_host(t) for t in usable))
+        return usable
+    log.warning("国内直连线路全部探测失败，README 沿用配置前 %d 条线路",
+                max(1, config.CDN_MIRROR_TABLE_LIMIT))
+    return templates[:max(1, config.CDN_MIRROR_TABLE_LIMIT)]
+
+
+def _mirror_host(template: str) -> str:
+    """取线路域名，用于 README 里的线路名"""
+    tail = template.split("//", 1)[-1]
+    return tail.split("/", 1)[0]
+
+
+def _country_table(counts: Dict[str, int], repo_name: str, subdir: str,
+                   cache_bust: int, mirrors: Optional[List[str]] = None) -> str:
     rows: List[str] = []
+    mirrors = mirrors if mirrors is not None else config.CDN_MIRRORS[:1]
+    base_raw = f"https://raw.githubusercontent.com/{repo_name}/main/output/{subdir}"
     for cc in sorted(counts, key=lambda x: counts[x], reverse=True):
         flag = config.get_country_flag(cc)
         name = config.COUNTRY_NAMES.get(cc, cc)
-        base_cdn = f"https://cdn.jsdelivr.net/gh/{repo_name}@main/output/{subdir}"
-        base_raw = f"https://raw.githubusercontent.com/{repo_name}/main/output/{subdir}"
-        col_v2 = (f"[CDN 直链]({base_cdn}/{cc}.txt?v={cache_bust}) · "
-                  f"[Raw 直链]({base_raw}/{cc}.txt)")
-        col_clash = (f"[CDN 直链]({base_cdn}/clash-{cc}.yaml?v={cache_bust}) · "
-                     f"[Raw 直链]({base_raw}/clash-{cc}.yaml)")
-        col_sb = (f"[CDN 直链]({base_cdn}/singbox-{cc}.json?v={cache_bust}) · "
-                  f"[Raw 直链]({base_raw}/singbox-{cc}.json)")
+        col_v2 = _mirror_cell(mirrors, repo_name, f"output/{subdir}/{cc}.txt",
+                              cache_bust, f"{base_raw}/{cc}.txt")
+        col_clash = _mirror_cell(mirrors, repo_name, f"output/{subdir}/clash-{cc}.yaml",
+                                 cache_bust, f"{base_raw}/clash-{cc}.yaml")
+        col_sb = _mirror_cell(mirrors, repo_name, f"output/{subdir}/singbox-{cc}.json",
+                              cache_bust, f"{base_raw}/singbox-{cc}.json")
         rows.append(f"| {flag} {name} | {counts[cc]} | {col_v2} | {col_clash} | {col_sb} |")
     return "\n".join(rows) if rows else "| 暂无可用节点 | 0 | - | - | - |"
+
+
+def _mirror_cell(mirrors: List[str], repo_name: str, path: str,
+                 cache_bust: int, raw_url: str) -> str:
+    """主线路 + 备线路 + 原生 Raw 三段式链接单元"""
+    if not mirrors:
+        return f"[Raw 直链]({raw_url})"
+    primary = mirror_url(mirrors[0], repo_name, path, cache_bust)
+    cell = f"[🛰️ 直连]({primary})"
+    if len(mirrors) > 1:
+        backup = mirror_url(mirrors[1], repo_name, path, cache_bust)
+        cell += f" · [备用]({backup})"
+    return cell + f" · [Raw]({raw_url})"
+
+
+# 总订阅文件 -> 展示信息（图标、格式名）
+_SUB_FILES: Tuple[Tuple[str, str, str], ...] = (
+    ("clash.yaml", "🚀", "Clash (YAML 格式)"),
+    ("v2ray.txt", "⚡", "V2RayN (Base64 格式)"),
+    ("singbox.json", "📦", "sing-box (JSON 格式)"),
+)
+
+
+def _main_sub_table(mirrors: List[str], repo_name: str, cache_bust: int,
+                    total_count: int) -> str:
+    """总订阅表：只展示实测可用的国内直连线路（主 + 备）+ 官方 Raw"""
+    rows: List[str] = []
+    for filename, icon, label in _SUB_FILES:
+        path = f"output/{filename}"
+        raw_url = f"https://raw.githubusercontent.com/{repo_name}/main/{path}"
+        links: List[str] = []
+        for idx, template in enumerate(mirrors[:max(1, config.CDN_MIRROR_TABLE_LIMIT)]):
+            name = "主线路" if idx == 0 else f"备线路{idx}"
+            links.append(f"[{icon} {name}]({mirror_url(template, repo_name, path, cache_bust)})")
+        links.append(f"[🌐 官方 Raw 直链]({raw_url})")
+        rows.append(f"| {icon} **{label}** | `{total_count}` | {' · '.join(links)} |")
+    return "\n".join(rows)
+
+
+def _mirror_table(mirrors: List[str], repo_name: str, cache_bust: int) -> str:
+    """线路清单：每条线路 × 三种格式，便于按网络情况自行切换"""
+    if not mirrors:
+        return "| 暂无可用线路 | - | - | - | - |"
+    rows: List[str] = []
+    for idx, template in enumerate(mirrors, 1):
+        host = _mirror_host(template)
+        cells: List[str] = []
+        for filename, icon, _label in _SUB_FILES:
+            url = mirror_url(template, repo_name, f"output/{filename}", cache_bust)
+            cells.append(f"[{icon} 下载]({url})")
+        rows.append(f"| {idx} | `{host}` | " + " | ".join(cells) + " |")
+    return "\n".join(rows)
 
 
 _WORKER_TEMPLATE = """```javascript
@@ -271,15 +387,15 @@ def update_readme() -> Tuple[int, int]:
     res_counts = _country_counts(config.RESIDENTIAL_COUNTRY_DIR)
     normal_counts = _country_counts(config.COUNTRY_DIR)
 
-    cdn = f"https://cdn.jsdelivr.net/gh/{repo_name}@main/output"
-    raw = f"https://raw.githubusercontent.com/{repo_name}/main/output"
+    mirrors = probe_mirrors(repo_name)
+    mirror_table = _mirror_table(mirrors, repo_name, cache_bust)
     worker_code = _WORKER_TEMPLATE.replace("__OWNER__", owner).replace("__REPO__", repo)
     quota_line = _quota_line()
 
     content = f"""# 🚀 免费节点自动测活订阅池 (含真实家宽/住宅IP甄选)
 
 > 👤 **定制规范命名**: 所有订阅节点均重命名为 `国旗 地区 序号 (家宽) - xiaohe`  
-> ⚡ **真实可用保障**: 所有节点由 `Xray-core` 建立实际代理隧道并完成真实 HTTPS 双向传输握手，拒绝虚假通畅与死节点。无论是通过免翻 CDN 直链还是官方原生 Raw 直链拉取，节点命名格式完全一致。  
+> ⚡ **真实可用保障**: 所有节点由 `Xray-core` 建立实际代理隧道并完成真实 HTTPS 双向传输握手，拒绝虚假通畅与死节点。无论是通过 gh-proxy 国内直连还是官方原生 Raw 直链拉取，节点命名格式完全一致。  
 > 🧩 **协议与传输层**: 支持 vless / vmess / trojan / shadowsocks / hysteria2，覆盖 tcp、ws、grpc、httpupgrade、xhttp 传输层与 Reality 加密；QUIC / H2 / mKCP 节点经内核降级后仍可正常测活并原样导出。  
 > 🔬 **双内核真实测活**: Xray-core 负责绝大多数节点；Xray 26.x 已移除内核级 hysteria2，由 sing-box 补充测活，所有入池节点均完成真实 HTTPS 双向传输握手。  
 {quota_line}> ⚠️ **免责声明**: 节点均来自第三方公开渠道，本项目仅做测活与整理；节点运营方可观测经其转发的流量，请勿用于传输账号密码、密钥等敏感信息。
@@ -288,11 +404,24 @@ def update_readme() -> Tuple[int, int]:
 
 ## 📌 全部节点总订阅链接
 
-| 客户端 / 格式类型 | 节点总数 | 免翻 CDN 订阅直链 (国内直连) | 官方原生 Raw 直链 (开启代理) |
-| :--- | :---: | :--- | :--- |
-| 🚀 **Clash (YAML 格式)** | `{total_count}` | [🚀 免翻 CDN 直链]({cdn}/clash.yaml?v={cache_bust}) | [🌐 官方 Raw 直链]({raw}/clash.yaml) |
-| ⚡ **V2RayN (Base64 格式)** | `{total_count}` | [⚡ 免翻 CDN 直链]({cdn}/v2ray.txt?v={cache_bust}) | [🌐 官方 Raw 直链]({raw}/v2ray.txt) |
-| 📦 **sing-box (JSON 格式)** | `{total_count}` | [📦 免翻 CDN 直链]({cdn}/singbox.json?v={cache_bust}) | [🌐 官方 Raw 直链]({raw}/singbox.json) |
+> 🛰️ **国内直连线路**：已用 `gh-proxy` 系列反代替代原先的 `cdn.jsdelivr.net`（该 CDN 在国内常被污染/拦截），
+> 反代回源官方 Raw、内容完全一致，国内可直接拉取。每条线路在每轮更新时都会**实测可用性**
+> 后才写进下表（坏线路自动下线、恢复后自动回归）；主线路不通时换备线路即可。
+
+| 客户端 / 格式类型 | 节点总数 | 国内直连 / 官方直链 |
+| :--- | :---: | :--- |
+{_main_sub_table(mirrors, repo_name, cache_bust, total_count)}
+
+---
+
+## 🛰️ 国内直连线路清单（gh-proxy）
+
+> 本轮实测可用的 `gh-proxy` 线路如下（按可用性排序，第 1 条为主线路）。任一条都指向同一份订阅内容，
+> 客户端里拉取失败时换一条即可；线路池可用环境变量 `CDN_MIRRORS` 自定义（逗号分隔，占位符 `{{repo}}` / `{{path}}`）。
+
+| # | 线路域名 | Clash | V2RayN | sing-box |
+| :---: | :--- | :--- | :--- | :--- |
+{mirror_table}
 
 ---
 
@@ -301,7 +430,7 @@ def update_readme() -> Tuple[int, int]:
 
 | 家宽地区 | 节点数 | V2RayN 专属订阅 | Clash 专属订阅 | sing-box 专属订阅 |
 | :--- | :---: | :--- | :--- | :--- |
-{_country_table(res_counts, repo_name, "residential-by-country", cache_bust)}
+{_country_table(res_counts, repo_name, "residential-by-country", cache_bust, mirrors)}
 
 ---
 
@@ -309,7 +438,7 @@ def update_readme() -> Tuple[int, int]:
 
 | 地区/国家 | 节点数 | V2RayN 专属订阅 | Clash 专属订阅 | sing-box 专属订阅 |
 | :--- | :---: | :--- | :--- | :--- |
-{_country_table(normal_counts, repo_name, "by-country", cache_bust)}
+{_country_table(normal_counts, repo_name, "by-country", cache_bust, mirrors)}
 
 ---
 
@@ -353,7 +482,9 @@ def update_readme() -> Tuple[int, int]:
    - **Clash / Clash Verge / Mihomo Party**：直接复制上方表格中的 **Clash 专属订阅** 链接。
    - **v2rayN / v2rayNG**：直接复制上方表格中的 **V2RayN 专属订阅** 链接。
    - **sing-box**：直接使用上方 **sing-box 专属订阅** 链接。
-3. **运行统计**：每轮运行的协议分布、国家分布、延迟分位与丢弃原因见 `output/meta.json`，各节点源健康度见 `output/sources_status.json`。
+3. **订阅拉取失败时**：`gh-proxy` 线路偶发抖动，换用「国内直连线路清单」里的备线路即可；
+   线路池可用仓库环境变量 `CDN_MIRRORS` 自定义（逗号分隔，模板占位符 `{{repo}}` / `{{path}}`）。
+4. **运行统计**：每轮运行的协议分布、国家分布、延迟分位与丢弃原因见 `output/meta.json`，各节点源健康度见 `output/sources_status.json`。
 """
     with open(config.README_FILE, "w", encoding="utf-8") as f:
         f.write(content)

@@ -13,7 +13,7 @@
 from __future__ import annotations
 
 import math
-from typing import Any, Dict, Iterable, List, Optional, Tuple
+from typing import Any, Callable, Dict, Iterable, List, Optional, Tuple
 
 from . import config
 from .logutil import get_logger, record_drop
@@ -38,7 +38,8 @@ class CountryProgress:
     因此进度天然比 classify_and_filter 的最终结果更保守。
     """
 
-    def __init__(self, quota: Dict[str, int], factor: Optional[float] = None):
+    def __init__(self, quota: Dict[str, int], factor: Optional[float] = None,
+                 region_fn: Optional[Callable[[Any], str]] = None):
         self.quota = dict(quota)
         factor = config.PROBE_EARLY_STOP_FACTOR if factor is None else factor
         factor = max(1.0, float(factor))
@@ -46,6 +47,7 @@ class CountryProgress:
         self.have = {cc: 0 for cc in self.quota}
         self.budget: Dict[str, int] = {}
         self.tested: Dict[str, int] = {cc: 0 for cc in self.quota}
+        self.region_fn = region_fn
         self.satisfied = False
 
     def bind_budget(self, budget: Dict[str, int]) -> None:
@@ -60,7 +62,7 @@ class CountryProgress:
         if tested_batch:
             from .prefilter import detect_region_hint
             for item in tested_batch:
-                cc = detect_region_hint(item[0])
+                cc = self.region_fn(item) if self.region_fn else detect_region_hint(item[0])
                 if cc in self.tested:
                     self.tested[cc] += 1
 

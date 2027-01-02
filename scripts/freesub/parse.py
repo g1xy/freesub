@@ -38,6 +38,11 @@ _NETWORK_ALIASES = {
 
 _TLS_ALPN_KEYS = ("alpn",)
 
+# Xray 26.x 接受的 VLESS flow 白名单（实测 26.12.31）
+_VALID_VLESS_FLOWS: FrozenSet[str] = frozenset({
+    "xtls-rprx-vision", "xtls-rprx-vision-udp443",
+})
+
 
 def _u(value: Optional[str], default: str = "") -> str:
     """URL 解码，失败时返回默认值"""
@@ -331,9 +336,10 @@ def _parse_vless(node_str: str) -> ParseResult:
     # Xray 26.x 校验 flow：
     #   - security=none 时带 flow 会报 `VLESS users: "flow" doesn't support "none"`
     #   - flow 值为 "none" 本身也不被接受（源里存在 `flow=none` 的写法）
-    # 两种情况都会让**整批**配置启动失败，必须在解析阶段剔除。
+    #   - 26.12+ 还会拒绝未知 flow（如 `xtls-rprx-vision-udp443-udp443`）
+    # 这些都会让**整批**配置启动失败，必须在解析阶段剔除。
     flow = (params.get("flow") or "").strip()
-    if flow and flow.lower() != "none" and stream.get("security") in ("tls", "reality"):
+    if flow and flow in _VALID_VLESS_FLOWS and stream.get("security") in ("tls", "reality"):
         user["flow"] = flow
 
     outbound = {
@@ -570,15 +576,68 @@ def strip_private_keys(outbound: Dict[str, Any]) -> Dict[str, Any]:
 _strip_private_keys = strip_private_keys
 
 
+def outbound_address(outbound: Optional[Dict[str, Any]]) -> str:
+    """取 outbound 里的目标地址（兼容 vnext/servers 与 flat 两种 settings）"""
+    if not outbound:
+        return ""
+    settings = outbound.get("settings") or {}
+    if isinstance(settings.get("address"), str):
+        return settings["address"]
+    for key in ("vnext", "servers"):
+        items = settings.get(key)
+        if isinstance(items, list) and items and isinstance(items[0], dict):
+            return str(items[0].get("address") or "")
+    return ""
+
+
+def _is_private_ip_literal(host: str) -> bool:
+    """是否为私网 IP 字面量（域名与公网地址返回 False）"""
+    try:
+        ip = ipaddress.ip_address(host)
+    except ValueError:
+        return False
+    return bool(ip.is_private or ip.is_loopback or ip.is_unspecified or ip.is_multicast)
+
+
+def to_kernel_outbound(outbound: Dict[str, Any], flat: bool = True) -> Dict[str, Any]:
+    """把内部 outbound 转成 Xray 内核配置。
+
+    内部结构沿用 vnext / servers 包装（exporters 与测试依赖它）；
+    Xray 26.12+ 已移除这种包装，要求 settings 平铺 address/port/id 等字段，
+    而 1.8.x 只认旧包装（26.3.x 两者都认）。因此由调用方按内核版本选择格式。
+    """
+    ob = strip_private_keys(outbound)
+    if not flat:
+        return ob
+
+    protocol = ob.get("protocol")
+    settings = ob.get("settings") or {}
+    if protocol in ("vless", "vmess"):
+        vnext = settings.get("vnext")
+        if isinstance(vnext, list) and vnext:
+            node = dict(vnext[0])
+            users = node.pop("users", None) or []
+            user = dict(users[0]) if users and isinstance(users[0], dict) else {}
+            flat_settings = {"address": node.get("address"), "port": node.get("port")}
+            flat_settings.update(user)
+            ob["settings"] = flat_settings
+    elif protocol in ("trojan", "shadowsocks"):
+        servers = settings.get("servers")
+        if isinstance(servers, list) and servers:
+            ob["settings"] = dict(servers[0])
+    return ob
+
+
 def is_kernel_probeable(outbound: Optional[Dict[str, Any]]) -> bool:
     """该 outbound 能否交给 Xray 内核做真实测活。
 
     注意：QUIC / H2 / mKCP 传输已在 `_build_stream_settings` 阶段降级为 raw，
     并把原值暂存到 `_originalNetwork` 供 Clash/sing-box 导出使用；26.x 已移除的
-    ss cipher 已在解析阶段直接丢弃。因此这里只剩两类不可测活项：
+    ss cipher 已在解析阶段直接丢弃。因此这里只剩三类不可测活项：
 
       - 内核级 hysteria2 / tuic（26.x 返回 unknown config id）-> 交给 sing-box
       - REALITY 配了内核不接受的传输层（parse 已降级，这里是兜底）
+      - VLESS 无 TLS 且直连公网 IP（Xray 26.12+ 启动即拒绝）-> 交给 sing-box
     """
     if not outbound:
         return False
@@ -587,6 +646,10 @@ def is_kernel_probeable(outbound: Optional[Dict[str, Any]]) -> bool:
     stream = outbound.get("streamSettings") or {}
     if stream.get("security") == "reality" and \
             stream.get("network") not in config.REALITY_ALLOWED_NETWORKS:
+        return False
+    if outbound.get("protocol") == "vless" and \
+            (stream.get("security") or "none") == "none" and \
+            not _is_private_ip_literal(outbound_address(outbound)):
         return False
     return True
 
@@ -602,6 +665,10 @@ def kernel_incompatibility(outbound: Optional[Dict[str, Any]]) -> str:
     if stream.get("security") == "reality" and \
             network not in config.REALITY_ALLOWED_NETWORKS:
         return f"reality_unsupported_network:{network}"
+    if outbound.get("protocol") == "vless" and \
+            (stream.get("security") or "none") == "none" and \
+            not _is_private_ip_literal(outbound_address(outbound)):
+        return "kernel_unsupported:vless_no_tls_non_private"
     return ""
 
 

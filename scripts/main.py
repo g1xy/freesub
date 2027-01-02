@@ -25,7 +25,7 @@ if __package__ in (None, ""):
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 from freesub import config  # noqa: E402
-from freesub.classifier import classify_and_filter  # noqa: E402
+from freesub.classifier import classify_and_filter, exit_country  # noqa: E402
 from freesub.exporters import (  # noqa: E402  兼容旧引用路径
     convert_to_clash_dict, convert_to_singbox_outbound, export_clash_yaml,
     export_singbox_json, format_node_group, rename_node_link,
@@ -46,7 +46,7 @@ from freesub.prober import (  # noqa: E402
     validate_config,
 )
 from freesub.parse import is_kernel_probeable  # noqa: E402
-from freesub.prefilter import detect_region_hint, rank_candidates  # noqa: E402
+from freesub.prefilter import candidate_region, rank_candidates  # noqa: E402
 from freesub.quota import CountryProgress, apply_country_quota  # noqa: E402
 from freesub.reporter import (  # noqa: E402
     count_published_nodes, detect_repo_slug, export_subscriptions,
@@ -195,12 +195,13 @@ def main(argv: List[str] | None = None) -> int:
     progress: CountryProgress | None = None
     if quota_map and xray_candidates:
         if config.PROBE_EARLY_STOP:
-            xray_candidates = rank_candidates(xray_candidates, quota_map)
-            progress = CountryProgress(quota_map)
-            # 告知各国「标注候选总数」：某国标注候选全部测完且已够目标即收尾，
+            # 备注 + server IP GeoIP 双重先验；仅影响先测谁，不改变最终挑选
+            xray_candidates = rank_candidates(xray_candidates, quota_map, exit_country)
+            region_fn = lambda item: candidate_region(item[0], item[1], exit_country)  # noqa: E731
+            progress = CountryProgress(quota_map, region_fn=region_fn)
+            # 告知各国「先验候选总数」：某国先验候选全部测完且已够目标即收尾，
             # 避免稀缺国家（如 HK）死等 1.5 倍缓冲而把剩余批次全跑一遍
-            progress.bind_budget(Counter(
-                detect_region_hint(item[0]) for item in xray_candidates))
+            progress.bind_budget(Counter(region_fn(item) for item in xray_candidates))
             log.info("测活早停已启用：每国攒够 %s 个存活即停",
                      ", ".join(f"{cc}={v}" for cc, v in progress.need.items()))
         else:
