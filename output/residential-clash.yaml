@@ -15,6 +15,7 @@ proxies:
   flow: xtls-rprx-vision
   reality-opts:
     public-key: k3nlGRWkGBxBsj97xuUU2n50Z2tcSpwVwp343h-6f3A
+    short-id: e9d638b375f67e5b
   servername: fastcdn.hoyoverse.com
   client-fingerprint: ios
 - name: 🇭🇰 中国香港 (Hong Kong) 02 (家宽) - xiaohe
