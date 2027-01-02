@@ -100,6 +100,63 @@ def _pick_key(item: Dict[str, Any]) -> Tuple[int, int]:
     return (tier, delay) if config.QUOTA_PREFER_RESIDENTIAL else (0, delay)
 
 
+def _pick_diverse(pool: List[Dict[str, Any]], limit: int) -> List[Dict[str, Any]]:
+    """在延迟优先的基础上限制同协议/同端口扎堆，并尽量保留 443 等常用端口。
+
+    实测首轮 40 个节点里 11 个都是 ss:19999、6 个是 ss:5555；如果用户所在网络
+    只放行 443/8443 或对 ss 协议敏感，就会表现为"全部超时"。这里每国每种
+    (协议, 端口) 最多 3 个、每协议最多 6 个，并在有货时保证至少 2 个常用端口。
+    """
+    if limit <= 0 or not pool:
+        return []
+    # 测试/旧数据没有 proto/port 时保持原来的纯排序行为
+    if not any(item.get("proto") and item.get("port") for item in pool):
+        return pool[:limit]
+
+    picked: List[Dict[str, Any]] = []
+    skipped: List[Dict[str, Any]] = []
+    group_count: Dict[Tuple[str, Any], int] = {}
+    proto_count: Dict[str, int] = {}
+    for item in pool:
+        proto = str(item.get("proto") or "?")
+        port = item.get("port")
+        key = (proto, port)
+        if (len(picked) < limit and group_count.get(key, 0) < 3
+                and proto_count.get(proto, 0) < 6):
+            picked.append(item)
+            group_count[key] = group_count.get(key, 0) + 1
+            proto_count[proto] = proto_count.get(proto, 0) + 1
+        else:
+            skipped.append(item)
+
+    # 常用 TLS 端口兜底：至少保留 2 个 443/8443/2053/80 节点
+    common_ports = {443, 8443, 2053, 80}
+    if limit >= 4:
+        have_common = sum(1 for item in picked if item.get("port") in common_ports)
+        need = 2 - have_common
+        if need > 0:
+            candidates = [item for item in skipped
+                          if item.get("port") in common_ports
+                          and item not in picked]
+            for cand in candidates[:need]:
+                # 替换掉一个非家宽、非 443 的已选节点，避免破坏家宽优先
+                replaceable = [i for i, item in enumerate(picked)
+                               if not item.get("is_residential")
+                               and item.get("port") not in common_ports]
+                if not replaceable:
+                    break
+                idx = replaceable[-1]
+                picked[idx] = cand
+                skipped.remove(cand)
+
+    for item in skipped:
+        if len(picked) >= limit:
+            break
+        picked.append(item)
+    picked.sort(key=_pick_key)
+    return picked[:limit]
+
+
 def apply_country_quota(
     nodes: List[Dict[str, Any]],
     quota: Optional[Dict[str, int]] = None,
@@ -128,7 +185,7 @@ def apply_country_quota(
     report: Dict[str, Dict[str, int]] = {}
     for cc, limit in quota_map.items():
         pool = sorted(buckets[cc], key=_pick_key)
-        picked = pool[:limit]
+        picked = _pick_diverse(pool, limit)
         overflow = len(pool) - len(picked)
         if overflow > 0:
             record_drop(f"quota_overflow:{cc}", overflow)

@@ -32,7 +32,9 @@ for _name in ("requests", "requests.adapters", "urllib3", "urllib3.util",
 import main  # noqa: E402
 from freesub import config, logutil  # noqa: E402
 from freesub.classifier import classify_and_filter  # noqa: E402
-from freesub.exporters import format_node_group, to_clash_proxy, to_singbox_outbound  # noqa: E402
+from freesub.exporters import (  # noqa: E402
+    format_node_group, rename_node_link, to_clash_proxy, to_singbox_outbound,
+)
 from freesub.fetcher import SourceHealth, dedup_nodes, extract_nodes_from_text  # noqa: E402
 from freesub.logutil import record_drop, report_drop_stats, reset_drops, snapshot_drops  # noqa: E402
 from freesub.parse import (  # noqa: E402
@@ -81,6 +83,27 @@ def test_trojan_convert_not_dropped():
     assert proxy["type"] == "trojan"
     assert proxy["password"] == "mypassword"
     assert proxy["sni"] == "hello.com"
+
+
+def test_vmess_link_normalized_for_v2rayn():
+    """V2RayN 对 vmess JSON 的 null 字段、raw 网络名和 base64 后 #fragment 很敏感"""
+    raw = {
+        "add": "1.2.3.4", "aid": "0", "alpn": None, "fp": None, "host": "",
+        "id": UUID, "name": "old", "net": "raw", "path": "/", "port": 443,
+        "ps": "old", "scy": "auto", "sni": "a.com", "tls": "tls",
+        "type": None, "v": None,
+    }
+    b64 = base64.b64encode(json.dumps(raw).encode()).decode()
+    link = f"vmess://{b64}#legacy-fragment"
+    renamed = rename_node_link(link, "🇭🇰 香港 01 - xiaohe")
+    assert renamed.startswith("vmess://") and "#" not in renamed
+    data = json.loads(base64.b64decode(renamed[8:]).decode())
+    assert data["ps"] == "🇭🇰 香港 01 - xiaohe"
+    assert data["net"] == "tcp"
+    assert data["type"] == "none"
+    assert data["v"] == "2"
+    assert data["alpn"] == "" and data["fp"] == ""
+    assert data["insecure"] == "1"
 
 
 def test_singbox_outbounds_are_defined():
@@ -1012,6 +1035,37 @@ def test_country_quota_prefers_residential_when_enabled():
         assert picked[0]["is_residential"] is False
     finally:
         config.QUOTA_PREFER_RESIDENTIAL = old
+
+
+def test_country_quota_diversifies_protocol_port():
+    """避免 10 个配额全被同协议同端口占满，并保留常用 443 端口"""
+    from freesub.quota import apply_country_quota
+    reset_drops()
+    nodes = []
+    for i in range(10):
+        n = _quota_node("HK", delay=10 + i, tag=f"ss19999-{i}")
+        n.update(proto="ss", port=19999)
+        nodes.append(n)
+    for i in range(5):
+        n = _quota_node("HK", delay=100 + i, tag=f"ss5555-{i}")
+        n.update(proto="ss", port=5555)
+        nodes.append(n)
+    for i in range(5):
+        n = _quota_node("HK", delay=200 + i, tag=f"vmess-{i}")
+        n.update(proto="vmess", port=1270)
+        nodes.append(n)
+    for i in range(5):
+        n = _quota_node("HK", delay=500 + i, tag=f"vless443-{i}")
+        n.update(proto="vless", port=443)
+        nodes.append(n)
+
+    picked, _ = apply_country_quota(nodes, {"HK": 10})
+    assert len(picked) == 10
+    same_group = sum(1 for n in picked if n["proto"] == "ss" and n["port"] == 19999)
+    assert same_group <= 3, f"ss:19999 不应超过 3 个，实际 {same_group}"
+    common = sum(1 for n in picked if n["port"] == 443)
+    assert common >= 2, f"应保留至少 2 个 443 节点，实际 {common}"
+    assert len({n["proto"] for n in picked}) >= 3, "协议应多样化"
 
 
 def test_country_quota_config_parsing():

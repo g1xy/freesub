@@ -7,6 +7,7 @@
 from __future__ import annotations
 
 import json
+import urllib.parse
 from typing import Any, Dict, List, Optional, Tuple
 
 import yaml
@@ -378,17 +379,48 @@ def export_singbox_json(sb_outbounds: List[Dict[str, Any]], filepath: str) -> No
 
 # ---------------------------------------------------------------- 命名与分组
 
+def _clean_vmess_data(data: Dict[str, Any]) -> Dict[str, Any]:
+    """清理源 vmess JSON 里的 null/异常字段，避免 V2RayN 等客户端解析失败"""
+    cleaned = dict(data)
+    for key in ("alpn", "fp", "host", "name", "path", "pcs", "sni", "vcn", "scy"):
+        if cleaned.get(key) is None:
+            cleaned[key] = ""
+    if cleaned.get("type") is None:
+        cleaned["type"] = "none"
+    if cleaned.get("v") is None:
+        cleaned["v"] = "2"
+    net = str(cleaned.get("net") or "tcp").lower()
+    if net in ("raw", "none"):
+        cleaned["net"] = "tcp"
+    if not cleaned.get("scy"):
+        cleaned["scy"] = "auto"
+    # 与 Clash(skip-cert-verify) / sing-box(insecure) 保持一致：
+    # 免费节点普遍自签或证书过期，V2RayN 默认会校验证书导致全部 TLS 节点超时
+    if str(cleaned.get("tls") or "").lower() in ("tls", "1", "true"):
+        cleaned["insecure"] = "1"
+    return cleaned
+
+
 def rename_node_link(raw_link: str, new_name: str) -> str:
+    """重命名节点并输出规范链接。
+
+    vmess 需要先去掉可能附在 base64 末尾的 `#fragment` 再解码，否则 JSON 解析失败、
+    节点会保留源里的旧名字/异常 null 字段，部分客户端（如 V2RayN）会直接解析失败。
+    """
     import base64
     try:
+        encoded_name = urllib.parse.quote(new_name, safe="")
         if raw_link.startswith("vmess://"):
-            b64 = raw_link[8:]
+            b64 = raw_link[8:].split("#", 1)[0].strip()
             b64 += "=" * (-len(b64) % 4)
             data = json.loads(base64.b64decode(b64).decode("utf-8", errors="ignore"))
+            if not isinstance(data, dict):
+                return raw_link
+            data = _clean_vmess_data(data)
             data["ps"] = new_name
             new_b64 = base64.b64encode(json.dumps(data, ensure_ascii=False).encode()).decode()
             return f"vmess://{new_b64}"
-        return f"{raw_link.split('#')[0].strip()}#{new_name}"
+        return f"{raw_link.split('#')[0].strip()}#{encoded_name}"
     except Exception:
         return raw_link
 
