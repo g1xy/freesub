@@ -216,6 +216,18 @@ def test_grpc_settings_content():
     assert reality["shortId"] == "ab"
 
 
+def test_clash_export_keeps_reality_short_id_and_tls_alpn():
+    """Clash 导出必须带上 Reality short-id 与 TLS alpn，否则测活通过但客户端握手失败"""
+    proxy = to_clash_proxy(VLESS_GRPC, "X")
+    assert proxy["reality-opts"]["short-id"] == "ab"
+    assert proxy["reality-opts"]["public-key"] == "PUBKEY"
+
+    link = (f"vless://{UUID}@1.1.1.1:443?security=tls&sni=a.com"
+            "&alpn=h2,http/1.1&type=tcp#x")
+    proxy = to_clash_proxy(link, "X")
+    assert proxy["alpn"] == ["h2", "http/1.1"]
+
+
 def test_reality_requires_public_key():
     """缺少 pbk 的 reality 节点无法工作，应在解析阶段就丢弃而非白跑测活"""
     link = f"vless://{UUID}@1.1.1.1:443?security=reality&sni=a.com&type=tcp#x"
@@ -250,8 +262,10 @@ def test_tcp_http_header_request():
     # Clash 侧必须能还原出等价的 http-opts，否则客户端连不上
     proxy = to_clash_proxy(link, "X")
     assert proxy["network"] == "tcp"
-    method, path, headers = proxy["http-opts"]
-    assert method == "GET" and path == "/p" and headers["Host"] == ["a.com"]
+    opts = proxy["http-opts"]
+    assert opts["method"] == "GET"
+    assert opts["path"] == ["/p"]
+    assert opts["headers"]["Host"] == ["a.com"]
 
 
 def test_transports_mapped_to_all_three_clients():

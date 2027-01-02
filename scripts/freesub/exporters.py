@@ -100,8 +100,11 @@ def _clash_transport(stream: Dict[str, Any]) -> Dict[str, Any]:
             hosts = (request.get("headers") or {}).get("Host") or []
             paths = request.get("path") or ["/"]
             out["network"] = "tcp"
-            out["http-opts"] = [request.get("method", "GET"), paths[0],
-                                {"Host": hosts or [""]}]
+            out["http-opts"] = {
+                "method": request.get("method", "GET"),
+                "path": [paths[0]],
+                "headers": {"Host": hosts or [""]},
+            }
     return out
 
 def to_clash_proxy(node_str: str, name: str) -> Optional[Dict[str, Any]]:
@@ -125,12 +128,18 @@ def to_clash_proxy(node_str: str, name: str) -> Optional[Dict[str, Any]]:
             if sec == "reality":
                 r = stream.get("realitySettings", {})
                 proxy["reality-opts"] = {
-                    "public-key": r.get("password") or r.get("publicKey", "")
+                    "public-key": r.get("password") or r.get("publicKey", ""),
+                    "short-id": r.get("shortId", ""),
                 }
+                if r.get("spiderX"):
+                    proxy["reality-opts"]["spider-x"] = r["spiderX"]
                 proxy["servername"] = r.get("serverName", server)
                 proxy["client-fingerprint"] = r.get("fingerprint", "chrome")
             elif sec == "tls":
-                proxy["servername"] = stream.get("tlsSettings", {}).get("serverName", server)
+                tls = stream.get("tlsSettings", {})
+                proxy["servername"] = tls.get("serverName", server)
+                if tls.get("alpn"):
+                    proxy["alpn"] = tls["alpn"]
         elif proto == "vmess":
             user = outbound["settings"]["vnext"][0]["users"][0]
             proxy = {
@@ -139,14 +148,20 @@ def to_clash_proxy(node_str: str, name: str) -> Optional[Dict[str, Any]]:
                 "tls": sec == "tls", "skip-cert-verify": True,
             }
             if sec == "tls":
-                proxy["servername"] = stream.get("tlsSettings", {}).get("serverName", server)
+                tls = stream.get("tlsSettings", {})
+                proxy["servername"] = tls.get("serverName", server)
+                if tls.get("alpn"):
+                    proxy["alpn"] = tls["alpn"]
         elif proto == "trojan":
             srv = outbound["settings"]["servers"][0]
+            tls = stream.get("tlsSettings", {})
             proxy = {
                 **base, "type": "trojan", "password": srv["password"],
-                "sni": stream.get("tlsSettings", {}).get("serverName", server),
+                "sni": tls.get("serverName", server),
                 "skip-cert-verify": True,
             }
+            if tls.get("alpn"):
+                proxy["alpn"] = tls["alpn"]
         elif proto == "ss":
             srv = outbound["settings"]["servers"][0]
             proxy = {**base, "type": "ss", "cipher": srv["method"], "password": srv["password"]}

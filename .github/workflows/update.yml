@@ -57,6 +57,31 @@ jobs:
         run: |
           python scripts/main.py --debug
 
+      - name: Validate exported configs with real clients
+        run: |
+          set -e
+          curl -sSL -o /tmp/mihomo.gz \
+            https://github.com/MetaCubeX/mihomo/releases/download/v1.19.12/mihomo-linux-amd64-compatible-v1.19.12.gz
+          gunzip -c /tmp/mihomo.gz > /tmp/mihomo
+          chmod +x /tmp/mihomo
+          mkdir -p /tmp/mihomo-home
+          /tmp/mihomo -d /tmp/mihomo-home -f output/clash.yaml > /tmp/mihomo.log 2>&1 &
+          MH=$!
+          ./sing-box run -c output/singbox.json > /tmp/sb.log 2>&1 &
+          SB=$!
+          sleep 8
+          echo "--- clash smoke ---"
+          curl -sS -x http://127.0.0.1:7890 -m 20 -o /dev/null \
+            -w "clash_http=%{http_code}\n" https://www.google.com/generate_204 || true
+          echo "--- sing-box smoke ---"
+          curl -sS -x http://127.0.0.1:2080 -m 20 -o /dev/null \
+            -w "singbox_http=%{http_code}\n" https://www.google.com/generate_204 || true
+          kill $MH $SB 2>/dev/null || true
+          echo "--- mihomo log tail ---"
+          tail -30 /tmp/mihomo.log || true
+          echo "--- sing-box log tail ---"
+          tail -30 /tmp/sb.log || true
+
       - name: Commit and Push Results
         run: |
           git config --global user.name "github-actions[bot]"
