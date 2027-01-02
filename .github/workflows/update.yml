@@ -5,6 +5,12 @@ on:
     # 每天在 UTC 时间 0:00, 6:00, 12:00, 18:00 自动触发更新
     - cron: '0 */6 * * *'
   workflow_dispatch: # 支持手动点击运行
+  push:
+    # 修复脚本/工作流后立即触发一轮，避免线上订阅停留在旧产物
+    # （仅监听脚本与工作流本身，避免 output/README 的回写提交造成循环触发）
+    paths:
+      - 'scripts/**'
+      - '.github/workflows/update.yml'
 
 # 避免多轮运行并发写同一分支导致 push 冲突
 concurrency:
