@@ -385,7 +385,7 @@ def _clean_vmess_data(data: Dict[str, Any]) -> Dict[str, Any]:
     for key in ("alpn", "fp", "host", "name", "path", "pcs", "sni", "vcn", "scy"):
         if cleaned.get(key) is None:
             cleaned[key] = ""
-    if cleaned.get("type") is None:
+    if not cleaned.get("type"):
         cleaned["type"] = "none"
     if cleaned.get("v") is None:
         cleaned["v"] = "2"
@@ -420,6 +420,14 @@ def rename_node_link(raw_link: str, new_name: str) -> str:
             data["ps"] = new_name
             new_b64 = base64.b64encode(json.dumps(data, ensure_ascii=False).encode()).decode()
             return f"vmess://{new_b64}"
+        if raw_link.startswith("vless://"):
+            base = raw_link.split("#", 1)[0].strip()
+            body, _, query = base.partition("?")
+            params = urllib.parse.parse_qsl(query, keep_blank_values=True)
+            if not any(k == "encryption" for k, _ in params):
+                params.insert(0, ("encryption", "none"))
+            new_query = urllib.parse.urlencode(params, safe=",")
+            return f"{body}?{new_query}#{encoded_name}"
         return f"{raw_link.split('#')[0].strip()}#{encoded_name}"
     except Exception:
         return raw_link

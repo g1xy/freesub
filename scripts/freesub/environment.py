@@ -24,7 +24,9 @@ from .logutil import get_logger
 
 log = get_logger("env")
 
-FALLBACK_XRAY_VERSION = "v1.8.24"
+# GitHub API 未认证请求很容易被限流；回退版本必须与当前内核配置格式兼容，
+# 不能再用 1.8.x（它不认 26.x 的新字段，会导致整批 xray -test 失败）。
+FALLBACK_XRAY_VERSION = "v26.12.31"
 COUNTRY_URL = "https://github.com/P3TERX/GeoLite.mmdb/raw/download/GeoLite2-Country.mmdb"
 ASN_URL = "https://github.com/P3TERX/GeoLite.mmdb/raw/download/GeoLite2-ASN.mmdb"
 XRAY_RELEASE_API = "https://api.github.com/repos/XTLS/Xray-core/releases/latest"

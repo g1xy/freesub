@@ -106,6 +106,13 @@ def test_vmess_link_normalized_for_v2rayn():
     assert data["insecure"] == "1"
 
 
+def test_vless_link_adds_default_encryption():
+    link = rename_node_link(VLESS_GRPC, "香港 01")
+    assert "encryption=none" in link
+    assert "security=reality" in link and "sid=ab" in link
+    assert "#" in link and " " not in link.split("#", 1)[1]
+
+
 def test_singbox_outbounds_are_defined():
     """回归：singbox.json 曾只写 selector/urltest，引用的节点 tag 全部未定义"""
     nodes = [
